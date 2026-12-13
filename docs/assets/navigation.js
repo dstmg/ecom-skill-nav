@@ -1,10 +1,20 @@
 
 const LOGO = {"拼多多": "拼多", "淘宝": "淘宝", "京东": "京东", "抖音小店": "抖音", "小红书": "小红", "1688": "16", "快手": "快手", "闲鱼": "闲鱼", "Amazon": "AM", "Shopify": "SH", "TikTok Shop": "TS", "eBay": "EB", "Etsy": "ET", "Walmart": "WA", "Shopee": "SH", "Ozon": "OZ", "Mercado Libre": "ML", "Temu": "TE", "WooCommerce": "WO", "SHOPLINE": "SH", "Lazada": "LA", "AliExpress": "AL", "PrestaShop": "PR", "Magento": "MA", "Wildberries": "WI", "Wayfair": "WA", "SHEIN": "SH", "Google Shopping": "GS", "视频号": "视频"};
+const PLATFORM_ICON_URLS = {"拼多多":"https://www.yangkeduo.com/favicon.png","淘宝":"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f7/13/a5/f713a5cd-9316-f7f3-9802-fbad55762c04/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/60x60bb.jpg","京东":"https://www.jd.com/favicon.ico","抖音小店":"https://fxg.jinritemai.com/favicon.ico","小红书":"https://www.xiaohongshu.com/favicon.ico","1688":"https://www.1688.com/favicon.ico","快手":"https://www.kuaishou.com/favicon.ico","闲鱼":"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ed/bb/5d/edbb5dcf-20ea-9daa-827e-dd2e8e96b795/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg","Amazon":"https://www.amazon.com/favicon.ico","Shopify":"https://www.shopify.com/favicon.ico","TikTok Shop":"https://www.tiktok.com/favicon.ico","eBay":"https://www.ebay.com/favicon.ico","Etsy":"https://www.etsy.com/favicon.ico","Walmart":"https://www.walmart.com/favicon.ico","Shopee":"https://deo.shopeemobile.com/shopee/shopee-mobilemall-live-sg/assets/icon_favicon_1_96.47b45a82b9b054b7.png","Ozon":"https://static.rustore.ru/2026/6/30/b6/apk/514239/content/ICON/8a44b15d-a16e-41a4-b926-9088693015ca.png","Mercado Libre":"https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a4/3b/19/a43b19a9-4905-a605-52ab-ac3a7010cf40/iOS_Navidad_2026-0-0-1x_U007emarketing-0-6-0-85-220.png/100x100bb.jpg","Temu":"https://www.temu.com/favicon.ico","WooCommerce":"https://woocommerce.com/wp-content/uploads/2024/12/cropped-logo-w-favicon.png","SHOPLINE":"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/27/f4/72/27f47219-640e-6c51-7396-afc1340a677a/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.jpeg/100x100bb.jpg","Lazada":"https://lazada-com.oss-ap-southeast-1.aliyuncs.com/static/image/new-lazada-logo-small.png","AliExpress":"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b1/3a/75/b13a7585-aff6-006a-ce55-4a8ef83b3181/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/100x100bb.jpg","PrestaShop":"https://prestashop.com/favicon.ico","Magento":"https://avatars.githubusercontent.com/u/168457?v=4&s=80","Wildberries":"https://www.wildberries.ru/favicon.ico","Wayfair":"https://www.wayfair.com/favicon.ico","SHEIN":"https://www.shein.com/favicon.ico","Google Shopping":"https://www.gstatic.com/shopping/shoppingpage/casa/android/1x/home_60dp.png"};
 const DATA = window.SKILL_CATALOG;
 const originLabel = {reference:'开源参考库',reviewed:'已核对入口',own:'本站自有 Skill'};
 const S = DATA.skills, CATS = DATA.categories, HINT = DATA.category_hints || {};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Platform assets stay on the publisher’s server. Keep the text legible on network failure.
+document.addEventListener('load', e=>{
+ const img=e.target;
+ if(img instanceof HTMLImageElement && img.classList.contains('platform-external-icon'))img.dataset.ready='true';
+},true);
+const platformMark=name=>{
+ const src=PLATFORM_ICON_URLS[name];
+ return `<span class="platform-emblem" aria-hidden="true"><span class="platform-letter">${esc(LOGO[name])}</span>${src?`<img class="platform-external-icon" src="${esc(src)}" referrerpolicy="no-referrer" loading="lazy" decoding="async" alt="">`:''}</span>`;
+};
 const fmt = n => n.toLocaleString('en-US');
 const state = {view:'all', plat:'', cat:'', q:'', limit:60, gen:false, onlyNew:false,origin:''};
 const COLORS = ['#D9480F','#1B1A17','#2B6E4F','#3B5BDB','#9C36B5','#C2255C','#0B7285','#A07800','#5F3DC4','#087F5B','#E67700','#495057'];
@@ -25,7 +35,7 @@ $('sPlats').textContent = PLATS.filter(p => p!=='通用').length;
 $('sRepos').textContent = repos.size;
 { const show = [...LOCAL,...GLOBAL].filter(p => LOGO[p] && platCount[p]).slice(0,16);
   const rest = PLATS.filter(p => p!=='通用').length - show.length;
-  $('heroLogos').innerHTML = show.map(p => `<button data-p="${esc(p)}" title="${esc(p)}"><span class="platform-letter" aria-label="${esc(p)}">${esc(LOGO[p])}</span></button>`).join('') + (rest>0?`<button class="lmore" data-p="">+${rest} 个平台</button>`:'');
+  $('heroLogos').innerHTML = show.map(p => `<button data-p="${esc(p)}" title="${esc(p)}" aria-label="${esc(p)}">${platformMark(p)}</button>`).join('') + (rest>0?`<button class="lmore" data-p="">+${rest} 个平台</button>`:'');
   $('heroLogos').onclick = e => { const b = e.target.closest('button'); if (!b) return; const el = [...document.querySelectorAll('#plats .plat')].find(x => x.dataset.p === b.dataset.p); if (el) { el.click(); el.scrollIntoView({block:'nearest'}); } }; }
 $('vAll').textContent = fmt(S.length);
 $('vFlow').textContent = CATS.length + ' 步';
@@ -37,7 +47,7 @@ function renderPlats(){
   const row = (name,label,n) => {
     const selected = state.plat === name;
     const icon = LOGO[name]
-      ? `<b class="brand-mark" aria-hidden="true"><span class="platform-letter">${esc(LOGO[name])}</span></b>`
+      ? `<b class="brand-mark" aria-hidden="true">${platformMark(name)}</b>`
       : (name === '独立站' || !name) ? `<b class="brand-mark neutral" aria-hidden="true">${name ? siteIcon : allIcon}</b>` : '<b class="brand-mark" aria-hidden="true"></b>';
     return `<button class="plat${selected?' on':''}" aria-pressed="${selected}" data-p="${esc(name)}">${icon}<span>${esc(label)}</span><i>${fmt(n)}</i></button>`;
   };
@@ -128,7 +138,7 @@ function openDrawer(id, trigger){
   const installText = source ? promptFor(s,doc,repo,source) : '';
   const platform = p => {
     const label = p==='通用' ? '不限平台' : p;
-    const logo = Object.hasOwn(LOGO,p) ? `<span class="platform-letter" aria-hidden="true">${esc(LOGO[p])}</span>` : p==='独立站' ? siteIcon : '';
+    const logo = Object.hasOwn(LOGO,p) ? (PLATFORM_ICON_URLS[p] ? platformMark(p) : '') : p==='独立站' ? siteIcon : '';
     return `<span class="detail-platform">${logo}${esc(label)}</span>`;
   };
   $('dKind').textContent = 'Skill 详情';
