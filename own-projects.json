@@ -1,0 +1,905 @@
+{
+  "as_of": "2026-12-13",
+  "publisher": "电商腿毛哥",
+  "audited": 27,
+  "profile": "https://github.com/dstmg",
+  "categories": [
+    "经营数据与投放",
+    "竞品与商品监控",
+    "搜索关键词",
+    "买家洞察与商品内容",
+    "通用 AI 与知识工具",
+    "合集与配套"
+  ],
+  "entries": [
+    {
+      "repo": "taobao-data-download-helper",
+      "category": "经营数据与投放",
+      "kind": "浏览器扩展",
+      "platform": "淘宝、天猫",
+      "title": "淘宝商家数据下载助手",
+      "summary": "下载生意参谋、阿里妈妈和淘宝联盟商家报表，支持历史补采。",
+      "note": "使用有权限的商家账号；定时依赖浏览器保持运行。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/taobao-data-download-helper/blob/1ca407a19e0749e5535de824c51327b6257c9937/README.md",
+      "github": "https://github.com/dstmg/taobao-data-download-helper",
+      "commit": "1ca407a19e0749e5535de824c51327b6257c9937",
+      "skills": [],
+      "aliases": [
+        "导出报表",
+        "下载报表",
+        "取数",
+        "批量补采",
+        "阿里妈妈",
+        "生参"
+      ],
+      "badges": [
+        "Chrome / Edge",
+        "需要商家登录"
+      ],
+      "action": "extension",
+      "platforms": [
+        "淘宝",
+        "天猫"
+      ]
+    },
+    {
+      "repo": "taobao-promotion-diagnosis-dashboard",
+      "category": "经营数据与投放",
+      "kind": "本地看板 + Skill",
+      "platform": "淘宝、天猫",
+      "title": "淘宝推广诊断看板",
+      "summary": "把手头推广报表变成可筛选的本地 HTML 看板。",
+      "note": "不接店铺，不自动改投放；生成的 HTML 可能内嵌真实报表。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/taobao-promotion-diagnosis-dashboard/blob/1900ef6ba688436db861525c556551b7e3cc7c9a/README.md",
+      "github": "https://github.com/dstmg/taobao-promotion-diagnosis-dashboard",
+      "commit": "1900ef6ba688436db861525c556551b7e3cc7c9a",
+      "skills": [
+        {
+          "key": "taobao-promotion-diagnosis-dashboard",
+          "url": "https://github.com/dstmg/taobao-promotion-diagnosis-dashboard/blob/1900ef6ba688436db861525c556551b7e3cc7c9a/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "投放复盘",
+        "投产",
+        "ROI",
+        "广告诊断",
+        "测款",
+        "花费上涨",
+        "搜索词"
+      ],
+      "badges": [
+        "本地报表",
+        "不改投放"
+      ],
+      "action": "demo",
+      "platforms": [
+        "淘宝",
+        "天猫"
+      ]
+    },
+    {
+      "repo": "wanxiang-data-workbench",
+      "category": "经营数据与投放",
+      "kind": "本地工作台",
+      "platform": "淘宝、天猫",
+      "title": "万相台推广工作台",
+      "summary": "对照官方报表，记录修改，再复查结果。",
+      "note": "优先用仓库合成演示；不用它来自动调价或改预算。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/wanxiang-data-workbench/blob/1e5952371e618dfba74c9cbfbb1abbdb0da9b2df/README.md",
+      "github": "https://github.com/dstmg/wanxiang-data-workbench",
+      "commit": "1e5952371e618dfba74c9cbfbb1abbdb0da9b2df",
+      "skills": [],
+      "aliases": [
+        "投放复盘",
+        "改了没效果",
+        "复查结果",
+        "投放跟进",
+        "万相无界",
+        "加预算后复查"
+      ],
+      "badges": [
+        "Windows 为主",
+        "有合成演示"
+      ],
+      "action": "demo-guide",
+      "platforms": [
+        "淘宝",
+        "天猫"
+      ]
+    },
+    {
+      "repo": "jd-report-workbench",
+      "category": "经营数据与投放",
+      "kind": "本地工作台",
+      "platform": "京东",
+      "title": "京东推广工作台",
+      "summary": "整理京准通快车报表，按账户、计划、关键词、搜索词和地域复盘。",
+      "note": "Windows、Chrome；只使用本人获授权账号。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/jd-report-workbench/blob/037ec8baaefd7d32bfc9a75d7b8e57977766b179/README.md",
+      "github": "https://github.com/dstmg/jd-report-workbench",
+      "commit": "037ec8baaefd7d32bfc9a75d7b8e57977766b179",
+      "skills": [],
+      "aliases": [
+        "京准通",
+        "京准通快车",
+        "快车报表",
+        "京东报表",
+        "京东广告",
+        "投放复盘"
+      ],
+      "badges": [
+        "Windows",
+        "需获授权账号"
+      ],
+      "action": "setup",
+      "platforms": [
+        "京东"
+      ]
+    },
+    {
+      "repo": "pdd-report-workbench",
+      "category": "经营数据与投放",
+      "kind": "本地工作台",
+      "platform": "拼多多",
+      "title": "拼多多推广报表工作台",
+      "summary": "下载、校验和分析商品推广报表。",
+      "note": "真实自动下载目前支持商品推广；直播、明星店铺仅作演示。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/pdd-report-workbench/blob/f6903d77c411a15739fb75309409953b3977d382/README.md",
+      "github": "https://github.com/dstmg/pdd-report-workbench",
+      "commit": "f6903d77c411a15739fb75309409953b3977d382",
+      "skills": [],
+      "aliases": [
+        "拼多多报表",
+        "多多推广",
+        "商品推广",
+        "拼多多投放",
+        "投放复盘"
+      ],
+      "badges": [
+        "Windows",
+        "真实下载限商品推广"
+      ],
+      "action": "setup",
+      "platforms": [
+        "拼多多"
+      ]
+    },
+    {
+      "repo": "sycm-data-workbench",
+      "category": "经营数据与投放",
+      "kind": "参考框架",
+      "platform": "淘宝、天猫",
+      "title": "生意参谋数据工作台",
+      "summary": "用适配的生意参谋导出报表构建经营分析与行动记录。",
+      "note": "可运行参考框架，不是完整产品；与万相台工作台分开。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/sycm-data-workbench/blob/79affa392ed2bd972fda2a984d7060dceab58bbf/README.md",
+      "github": "https://github.com/dstmg/sycm-data-workbench",
+      "commit": "79affa392ed2bd972fda2a984d7060dceab58bbf",
+      "skills": [],
+      "aliases": [
+        "生参",
+        "经营看板",
+        "流量分析",
+        "店铺诊断",
+        "交易分析",
+        "生意参谋报表"
+      ],
+      "badges": [
+        "参考框架",
+        "只适配指定报表"
+      ],
+      "action": "guide",
+      "platforms": [
+        "淘宝",
+        "天猫"
+      ]
+    },
+    {
+      "repo": "wanxiangtai-wujie-skill",
+      "category": "经营数据与投放",
+      "kind": "Skill",
+      "platform": "淘宝、天猫",
+      "title": "万相台无界投放顾问",
+      "summary": "用公开专题查万相台功能与设置。",
+      "note": "操作指引，不读取报表；以当期官方说明为准。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/wanxiangtai-wujie-skill/blob/2f199c4b5322ec57b64b8d0ce4edc9499a12e69a/README.md",
+      "github": "https://github.com/dstmg/wanxiangtai-wujie-skill",
+      "commit": "2f199c4b5322ec57b64b8d0ce4edc9499a12e69a",
+      "skills": [
+        {
+          "key": "wanxiangtai-wujie",
+          "url": "https://github.com/dstmg/wanxiangtai-wujie-skill/blob/2f199c4b5322ec57b64b8d0ce4edc9499a12e69a/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "无界怎么用",
+        "活动助手",
+        "全站推广",
+        "营销操作",
+        "后台怎么操作",
+        "万相台设置"
+      ],
+      "badges": [
+        "操作指南",
+        "不读取店铺"
+      ],
+      "action": "skill",
+      "platforms": [
+        "淘宝",
+        "天猫"
+      ]
+    },
+    {
+      "repo": "taobao-trend-submit",
+      "category": "经营数据与投放",
+      "kind": "浏览器扩展",
+      "platform": "淘宝、天猫",
+      "title": "千牛趋势提报助手",
+      "summary": "整理千牛商机发现里的选品提报流程，并核对回执。",
+      "note": "会实际提交提报，不是只读工具；提交前核对商品与活动。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/taobao-trend-submit/blob/813b353731241936a3d91d9b417a3d73df55a9cb/README.md",
+      "github": "https://github.com/dstmg/taobao-trend-submit",
+      "commit": "813b353731241936a3d91d9b417a3d73df55a9cb",
+      "skills": [],
+      "aliases": [
+        "活动报名",
+        "活动提报",
+        "商机发现",
+        "趋势报名",
+        "千牛商机",
+        "新品提报"
+      ],
+      "badges": [
+        "需要千牛登录",
+        "会实际提交"
+      ],
+      "action": "extension",
+      "platforms": [
+        "淘宝",
+        "天猫"
+      ]
+    },
+    {
+      "repo": "taobao-tmall-sku-monitor",
+      "category": "竞品与商品监控",
+      "kind": "本地工作台",
+      "platform": "淘宝、天猫",
+      "title": "淘宝竞品 SKU 价格监控",
+      "summary": "留存竞品各规格的展示价并做历史对照。",
+      "note": "Windows x64；区分展示价、活动优惠和实际成交价。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/taobao-tmall-sku-monitor/blob/748c45c6b7cddc5e33638a9537b463e86552bb6e/README.md",
+      "github": "https://github.com/dstmg/taobao-tmall-sku-monitor",
+      "commit": "748c45c6b7cddc5e33638a9537b463e86552bb6e",
+      "skills": [],
+      "aliases": [
+        "竞品改价",
+        "竞品降价",
+        "价格监控",
+        "同规格比价",
+        "历史价格",
+        "监控SKU"
+      ],
+      "badges": [
+        "Windows x64",
+        "记录展示价"
+      ],
+      "action": "setup",
+      "platforms": [
+        "淘宝",
+        "天猫"
+      ]
+    },
+    {
+      "repo": "taobao-store-snapshot-monitor",
+      "category": "竞品与商品监控",
+      "kind": "浏览器扩展",
+      "platform": "淘宝、天猫",
+      "title": "淘宝店铺快照与异动监控",
+      "summary": "保存商品或店铺页面快照，对比两次观察的变化，并可导出素材。",
+      "note": "展示销量、首次发现不等于实际销量或上架日期。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/taobao-store-snapshot-monitor/blob/3136e18b95619ac126635dcf5d8e9f1bb9d4dfd0/README.md",
+      "github": "https://github.com/dstmg/taobao-store-snapshot-monitor",
+      "commit": "3136e18b95619ac126635dcf5d8e9f1bb9d4dfd0",
+      "skills": [],
+      "aliases": [
+        "竞品快照",
+        "店铺对比",
+        "竞品改价",
+        "商品快照",
+        "竞品素材",
+        "淘宝竞品"
+      ],
+      "badges": [
+        "浏览器扩展",
+        "记录页面展示"
+      ],
+      "action": "extension",
+      "platforms": [
+        "淘宝",
+        "天猫"
+      ]
+    },
+    {
+      "repo": "jd-store-snapshot-monitor",
+      "category": "竞品与商品监控",
+      "kind": "浏览器扩展",
+      "platform": "京东",
+      "title": "京东店铺快照与异动监控",
+      "summary": "记录店铺列表可见的商品、展示价和评价数，比较前后两次快照。",
+      "note": "适合从少量页面开始，不把展示数据当作后台数据。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/jd-store-snapshot-monitor/blob/193f0ed52f5c879d7b68d185f883d9a3ec04ec2e/README.md",
+      "github": "https://github.com/dstmg/jd-store-snapshot-monitor",
+      "commit": "193f0ed52f5c879d7b68d185f883d9a3ec04ec2e",
+      "skills": [],
+      "aliases": [
+        "京东竞品",
+        "竞品快照",
+        "店铺对比",
+        "京东比价",
+        "竞品改价"
+      ],
+      "badges": [
+        "浏览器扩展",
+        "记录页面展示"
+      ],
+      "action": "extension",
+      "platforms": [
+        "京东"
+      ]
+    },
+    {
+      "repo": "ecom-search-competitor-insight",
+      "category": "竞品与商品监控",
+      "kind": "Skill",
+      "platform": "电商通用",
+      "title": "搜索结果页竞品洞察",
+      "summary": "把商品列表样本整理成市场结构、价格带、头部爆款和核查线索。",
+      "note": "仅看搜索页不能得出完整单品诊断。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/ecom-search-competitor-insight/blob/6a8d3edf0d337218f54827a5a3cb6c53a77b35a9/README.md",
+      "github": "https://github.com/dstmg/ecom-search-competitor-insight",
+      "commit": "6a8d3edf0d337218f54827a5a3cb6c53a77b35a9",
+      "skills": [
+        {
+          "key": "ecom-search-competitor-insight",
+          "url": "https://github.com/dstmg/ecom-search-competitor-insight/blob/6a8d3edf0d337218f54827a5a3cb6c53a77b35a9/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "竞品分析",
+        "竞品拆解",
+        "搜索竞品",
+        "商品对标",
+        "市场分析",
+        "价格带"
+      ],
+      "badges": [
+        "需要竞品列表样本"
+      ],
+      "action": "skill",
+      "platforms": [
+        "电商通用"
+      ]
+    },
+    {
+      "repo": "taobao-keyword-skill",
+      "category": "搜索关键词",
+      "kind": "Skill",
+      "platform": "淘宝",
+      "title": "淘宝下拉词研究",
+      "summary": "人工输入优先，整理可见联想词、截图证据和离线扩词候选。",
+      "note": "联想词不是搜索量；遇验证或限制即停。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/taobao-keyword-skill/blob/ee7bcf356dc1bedd2fb83c7d2fd02b29aa55d36e/README.md",
+      "github": "https://github.com/dstmg/taobao-keyword-skill",
+      "commit": "ee7bcf356dc1bedd2fb83c7d2fd02b29aa55d36e",
+      "skills": [
+        {
+          "key": "taobao-keyword-skill",
+          "url": "https://github.com/dstmg/taobao-keyword-skill/blob/ee7bcf356dc1bedd2fb83c7d2fd02b29aa55d36e/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "淘宝搜索词",
+        "淘宝关键词",
+        "长尾词",
+        "联想词",
+        "选词",
+        "搜索下拉"
+      ],
+      "badges": [
+        "默认人工输入",
+        "联想词不是搜索量"
+      ],
+      "action": "skill",
+      "platforms": [
+        "淘宝"
+      ]
+    },
+    {
+      "repo": "douyin-keyword-skill",
+      "category": "搜索关键词",
+      "kind": "Skill",
+      "platform": "抖音",
+      "title": "抖音下拉关键词",
+      "summary": "对两层联想词留证，导出 Excel 与关键词研究报告。",
+      "note": "需浏览器能力，非独立爬虫；联想词不代表热度。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/douyin-keyword-skill/blob/021317d4a2abf824d184bc7133ba4561a4c7c23c/README.md",
+      "github": "https://github.com/dstmg/douyin-keyword-skill",
+      "commit": "021317d4a2abf824d184bc7133ba4561a4c7c23c",
+      "skills": [
+        {
+          "key": "yao-geo-douyin",
+          "url": "https://github.com/dstmg/douyin-keyword-skill/blob/021317d4a2abf824d184bc7133ba4561a4c7c23c/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "抖音搜索词",
+        "抖音关键词",
+        "联想词",
+        "长尾词",
+        "选题",
+        "搜索下拉"
+      ],
+      "badges": [
+        "需支持浏览器操作的 AI"
+      ],
+      "action": "skill",
+      "platforms": [
+        "抖音"
+      ]
+    },
+    {
+      "repo": "xiaohongshu-keyword-skill",
+      "category": "搜索关键词",
+      "kind": "Skill",
+      "platform": "小红书",
+      "title": "小红书下拉关键词",
+      "summary": "记录两层搜索联想词、截图和来源路径，输出 Excel。",
+      "note": "需浏览器能力；按平台许可与规则使用。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/xiaohongshu-keyword-skill/blob/7354a54b8e70a4e3a25e42ead91f1f46c5da51d6/README.md",
+      "github": "https://github.com/dstmg/xiaohongshu-keyword-skill",
+      "commit": "7354a54b8e70a4e3a25e42ead91f1f46c5da51d6",
+      "skills": [
+        {
+          "key": "yao-geo-xiaohongshu",
+          "url": "https://github.com/dstmg/xiaohongshu-keyword-skill/blob/7354a54b8e70a4e3a25e42ead91f1f46c5da51d6/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "小红书关键词",
+        "小红书搜索词",
+        "小红书选题",
+        "联想词",
+        "长尾词",
+        "搜索下拉"
+      ],
+      "badges": [
+        "需支持浏览器操作的 AI"
+      ],
+      "action": "skill",
+      "platforms": [
+        "小红书"
+      ]
+    },
+    {
+      "repo": "xianyu-keyword-skill",
+      "category": "搜索关键词",
+      "kind": "Skill",
+      "platform": "闲鱼",
+      "title": "闲鱼搜索下拉词",
+      "summary": "整理两层联想、截图、去重 Excel 和可追加的研究报告。",
+      "note": "需获授权的浏览器；联想词不是搜索量。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/xianyu-keyword-skill/blob/5b1fab229ea935d03765168fa2b62b13db47c044/README.md",
+      "github": "https://github.com/dstmg/xianyu-keyword-skill",
+      "commit": "5b1fab229ea935d03765168fa2b62b13db47c044",
+      "skills": [
+        {
+          "key": "xianyu-keyword-skill",
+          "url": "https://github.com/dstmg/xianyu-keyword-skill/blob/5b1fab229ea935d03765168fa2b62b13db47c044/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "闲鱼关键词",
+        "闲鱼搜索词",
+        "联想词",
+        "长尾词",
+        "选词",
+        "搜索下拉"
+      ],
+      "badges": [
+        "需已登录且获授权的浏览器"
+      ],
+      "action": "skill",
+      "platforms": [
+        "闲鱼"
+      ]
+    },
+    {
+      "repo": "ecom-voc-insight",
+      "category": "买家洞察与商品内容",
+      "kind": "Skill",
+      "platform": "电商通用",
+      "title": "评价与问大家洞察",
+      "summary": "把评价、追评和问大家转成主图、详情、客服的优化动作。",
+      "note": "使用自己有权处理的材料，先脱敏。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/ecom-voc-insight/blob/0fafdbcfa41baa6d43dedaa62603fc526e4e382a/README.md",
+      "github": "https://github.com/dstmg/ecom-voc-insight",
+      "commit": "0fafdbcfa41baa6d43dedaa62603fc526e4e382a",
+      "skills": [
+        {
+          "key": "ecom-voc-insight",
+          "url": "https://github.com/dstmg/ecom-voc-insight/blob/0fafdbcfa41baa6d43dedaa62603fc526e4e382a/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "买家反馈",
+        "差评分析",
+        "评论分析",
+        "评价分析",
+        "客服问答",
+        "问大家"
+      ],
+      "badges": [
+        "评价素材先脱敏"
+      ],
+      "action": "skill",
+      "platforms": [
+        "电商通用"
+      ]
+    },
+    {
+      "repo": "ecom-main-image-insight",
+      "category": "买家洞察与商品内容",
+      "kind": "Skill",
+      "platform": "电商通用",
+      "title": "电商主图洞察",
+      "summary": "拆主图第一眼信息、主卖点和信任证据，输出改图线索。",
+      "note": "图片只能提供观察，实际点击率用店铺报表验证。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/ecom-main-image-insight/blob/a8934a86634c63bcb7889f995042cbdce3e4888b/README.md",
+      "github": "https://github.com/dstmg/ecom-main-image-insight",
+      "commit": "a8934a86634c63bcb7889f995042cbdce3e4888b",
+      "skills": [
+        {
+          "key": "ecom-main-image-insight",
+          "url": "https://github.com/dstmg/ecom-main-image-insight/blob/a8934a86634c63bcb7889f995042cbdce3e4888b/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "改主图",
+        "看主图",
+        "主图优化",
+        "主图点击率",
+        "测图",
+        "主图诊断"
+      ],
+      "badges": [
+        "需要主图样本",
+        "不直接产成图"
+      ],
+      "action": "skill",
+      "platforms": [
+        "电商通用"
+      ]
+    },
+    {
+      "repo": "ecom-detail-page-brief-planner",
+      "category": "买家洞察与商品内容",
+      "kind": "Skill",
+      "platform": "电商通用",
+      "title": "详情页顾虑顺序 Brief",
+      "summary": "按买家疑问规划详情页顺序，输出可交给设计师的执行稿。",
+      "note": "输出策划稿，不自动上架。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/ecom-detail-page-brief-planner/blob/a3b2ffc34655db98f45a9a3499304eac2779cc9a/README.md",
+      "github": "https://github.com/dstmg/ecom-detail-page-brief-planner",
+      "commit": "a3b2ffc34655db98f45a9a3499304eac2779cc9a",
+      "skills": [
+        {
+          "key": "ecom-detail-page-brief-planner",
+          "url": "https://github.com/dstmg/ecom-detail-page-brief-planner/blob/a3b2ffc34655db98f45a9a3499304eac2779cc9a/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "改详情页",
+        "详情页设计",
+        "详情页文案",
+        "商详",
+        "卖点梳理",
+        "页面改版"
+      ],
+      "badges": [
+        "输出设计稿说明",
+        "不自动上架"
+      ],
+      "action": "skill",
+      "platforms": [
+        "电商通用"
+      ]
+    },
+    {
+      "repo": "doubao-buyer-insight",
+      "category": "买家洞察与商品内容",
+      "kind": "Skill",
+      "platform": "电商通用",
+      "title": "豆包问需 · 买家问询洞察",
+      "summary": "用仓库随附的问询快照找商品类目的典型问题，生成本地报告。",
+      "note": "数据范围与许可另见 DATA_NOTICE，不作为商品效果承诺。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/doubao-buyer-insight/blob/2fe6fc5940a060aad3ff95b6b0c847a5952cb77a/README.md",
+      "github": "https://github.com/dstmg/doubao-buyer-insight",
+      "commit": "2fe6fc5940a060aad3ff95b6b0c847a5952cb77a",
+      "skills": [
+        {
+          "key": "doubao-buyer-insight",
+          "url": "https://github.com/dstmg/doubao-buyer-insight/blob/2fe6fc5940a060aad3ff95b6b0c847a5952cb77a/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "买家问什么",
+        "用户顾虑",
+        "商品答疑",
+        "问询数据",
+        "需求洞察"
+      ],
+      "badges": [
+        "数据许可另见说明"
+      ],
+      "action": "skill",
+      "platforms": [
+        "电商通用"
+      ]
+    },
+    {
+      "repo": "customer-service-insights",
+      "category": "买家洞察与商品内容",
+      "kind": "工作台 + Skill",
+      "platform": "淘宝、天猫",
+      "title": "运营之旅 · 客服洞察",
+      "summary": "查看客服绩效报表，并用配套 Skill 分析脱敏聊天材料。",
+      "note": "仅限获授权数据，不上传未脱敏的会话。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/customer-service-insights/blob/d3bb8bc39e3f87619d722c1993f758d852d1566d/README.md",
+      "github": "https://github.com/dstmg/customer-service-insights",
+      "commit": "d3bb8bc39e3f87619d722c1993f758d852d1566d",
+      "skills": [
+        {
+          "key": "customer-chat-review",
+          "url": "https://github.com/dstmg/customer-service-insights/blob/d3bb8bc39e3f87619d722c1993f758d852d1566d/%E5%AE%A2%E6%9C%8D%E8%81%8A%E5%A4%A9%E5%88%86%E6%9E%90Skill/SKILL.md",
+          "path": "客服聊天分析Skill/SKILL.md"
+        }
+      ],
+      "aliases": [
+        "客服绩效",
+        "客服质检",
+        "聊天分析",
+        "售后原因",
+        "客服问题"
+      ],
+      "badges": [
+        "仅限授权数据",
+        "会话先脱敏"
+      ],
+      "action": "details",
+      "platforms": [
+        "淘宝",
+        "天猫"
+      ]
+    },
+    {
+      "repo": "personal-ai-workbench",
+      "category": "通用 AI 与知识工具",
+      "kind": "二次开发 · 工作台 + Skills",
+      "platform": "通用",
+      "title": "个人 AI 工作台",
+      "summary": "用本地 Markdown 管理知识、内容、任务与复盘，另有四个配套入口。",
+      "note": "基于 oyorf/person_dashboard；公开仓库仅含合成演示。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/personal-ai-workbench/blob/dd949fbd3866d33b1115e1ad7cd3957a16d5af99/README.md",
+      "github": "https://github.com/dstmg/personal-ai-workbench",
+      "commit": "dd949fbd3866d33b1115e1ad7cd3957a16d5af99",
+      "skills": [
+        {
+          "key": "douyin-account-data",
+          "url": "https://github.com/dstmg/personal-ai-workbench/blob/dd949fbd3866d33b1115e1ad7cd3957a16d5af99/skills/douyin-account-data/SKILL.md",
+          "path": "skills/douyin-account-data/SKILL.md"
+        },
+        {
+          "key": "research-social-insights",
+          "url": "https://github.com/dstmg/personal-ai-workbench/blob/dd949fbd3866d33b1115e1ad7cd3957a16d5af99/skills/research-social-insights/SKILL.md",
+          "path": "skills/research-social-insights/SKILL.md"
+        },
+        {
+          "key": "wechat-channels-account-data",
+          "url": "https://github.com/dstmg/personal-ai-workbench/blob/dd949fbd3866d33b1115e1ad7cd3957a16d5af99/skills/wechat-channels-account-data/SKILL.md",
+          "path": "skills/wechat-channels-account-data/SKILL.md"
+        },
+        {
+          "key": "xiaohongshu-account-data",
+          "url": "https://github.com/dstmg/personal-ai-workbench/blob/dd949fbd3866d33b1115e1ad7cd3957a16d5af99/skills/xiaohongshu-account-data/SKILL.md",
+          "path": "skills/xiaohongshu-account-data/SKILL.md"
+        }
+      ],
+      "aliases": [
+        "个人知识库",
+        "Obsidian",
+        "素材库",
+        "个人助手",
+        "账号数据",
+        "公众号知识管理"
+      ],
+      "badges": [
+        "基于上游二次开发",
+        "含 4 个 Skill"
+      ],
+      "action": "details",
+      "platforms": [
+        "通用"
+      ]
+    },
+    {
+      "repo": "Panelize-CN",
+      "category": "通用 AI 与知识工具",
+      "kind": "二次开发 · 浏览器扩展",
+      "platform": "通用",
+      "title": "Panelize 中文多模型对比台",
+      "summary": "并排查看多个 AI 的回答，核对原文后做对比。",
+      "note": "基于 Manho/Panelize，保留上游许可，不是上游官方版。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/Panelize-CN/blob/c1df6363f1c7ec542b28201d57d199adadc5575f/README.md",
+      "github": "https://github.com/dstmg/Panelize-CN",
+      "commit": "c1df6363f1c7ec542b28201d57d199adadc5575f",
+      "skills": [],
+      "aliases": [
+        "多模型",
+        "AI对比",
+        "模型对比",
+        "同屏问答",
+        "并排回答"
+      ],
+      "badges": [
+        "基于上游二次开发"
+      ],
+      "action": "extension",
+      "platforms": [
+        "通用"
+      ]
+    },
+    {
+      "repo": "local-video-distill",
+      "category": "通用 AI 与知识工具",
+      "kind": "本地工具 + Skill",
+      "platform": "通用",
+      "title": "商知 · 电商视频知识蒸馏",
+      "summary": "把本地视频整理为带时间戳的原稿、学习指南和证据索引。",
+      "note": "可选本地或云端流程；先确认素材权利和数据去向。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/local-video-distill/blob/adacb5b8fa531469e9c7fc9c649acc20a0e35b95/README.md",
+      "github": "https://github.com/dstmg/local-video-distill",
+      "commit": "adacb5b8fa531469e9c7fc9c649acc20a0e35b95",
+      "skills": [
+        {
+          "key": "local-video-distill",
+          "url": "https://github.com/dstmg/local-video-distill/blob/adacb5b8fa531469e9c7fc9c649acc20a0e35b95/SKILL.md",
+          "path": "SKILL.md"
+        }
+      ],
+      "aliases": [
+        "视频总结",
+        "视频转文字",
+        "视频转录",
+        "教程笔记",
+        "学习指南",
+        "视频知识库"
+      ],
+      "badges": [
+        "可选本地或云端"
+      ],
+      "action": "details",
+      "platforms": [
+        "通用"
+      ]
+    },
+    {
+      "repo": "search-keyword-skills",
+      "category": "合集与配套",
+      "kind": "合集索引",
+      "platform": "淘宝、抖音、小红书、闲鱼",
+      "title": "四平台下拉词 Skill 统一入口",
+      "summary": "四个独立 Skill 的导航与固定版本安装入口。",
+      "note": "来源仓库仍独立维护；这不是第五个 Skill。",
+      "license": "MIT",
+      "readme": "https://github.com/dstmg/search-keyword-skills/blob/0ac1487441a5ba29f9c4b2fc6d76c0d0cbd724e6/README.md",
+      "github": "https://github.com/dstmg/search-keyword-skills",
+      "commit": "0ac1487441a5ba29f9c4b2fc6d76c0d0cbd724e6",
+      "skills": [],
+      "aliases": [
+        "四平台",
+        "下拉词合集",
+        "联想词合集",
+        "关键词合集"
+      ],
+      "badges": [
+        "合集",
+        "不是独立 Skill"
+      ],
+      "action": "guide",
+      "platforms": [
+        "淘宝",
+        "抖音",
+        "小红书",
+        "闲鱼"
+      ]
+    },
+    {
+      "repo": "taobao-competitor-toolkit",
+      "category": "合集与配套",
+      "kind": "配套发布包",
+      "platform": "淘宝、天猫",
+      "title": "淘宝天猫竞品工具箱",
+      "summary": "把 SKU 采价与竞品监控放在同一个下载入口。",
+      "note": "与独立项目不重复计数；包内许可分别核对，不把整个仓库标成 MIT。",
+      "license": "分组件核对",
+      "readme": "https://github.com/dstmg/taobao-competitor-toolkit/blob/e55e2932aca0c77960feb4c159f1088a459cdf21/README.md",
+      "github": "https://github.com/dstmg/taobao-competitor-toolkit",
+      "commit": "e55e2932aca0c77960feb4c159f1088a459cdf21",
+      "skills": [],
+      "aliases": [
+        "竞品工具包",
+        "采价合集",
+        "监控合集",
+        "发布包"
+      ],
+      "badges": [
+        "配套发布包",
+        "按组件核对许可"
+      ],
+      "action": "guide",
+      "platforms": [
+        "淘宝",
+        "天猫"
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "scope": "自有开源工具箱；含独立项目与单列的合集，不包含第三方 Skill 总库。",
+  "platforms": [
+    "淘宝",
+    "天猫",
+    "京东",
+    "拼多多",
+    "抖音",
+    "小红书",
+    "闲鱼",
+    "电商通用",
+    "通用"
+  ]
+}

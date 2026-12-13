@@ -1,0 +1,1023 @@
+[
+  {
+    "id": "dstmg--taobao-promotion-diagnosis-dashboard--taobao-promotion-diagnosis-dashboard",
+    "t": "淘宝推广诊断看板",
+    "n": "taobao-promotion-diagnosis-dashboard",
+    "s": "把导出的推广报表变成本地 HTML 看板，可按商品、计划和投放维度复盘。",
+    "p": [
+      "淘宝"
+    ],
+    "c": "经营分析",
+    "r": "dstmg/taobao-promotion-diagnosis-dashboard",
+    "ru": "https://github.com/dstmg/taobao-promotion-diagnosis-dashboard",
+    "u": "https://github.com/dstmg/taobao-promotion-diagnosis-dashboard/blob/1900ef6ba688436db861525c556551b7e3cc7c9a/SKILL.md",
+    "dir": "",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要淘宝或天猫官方导出的报表；不接管店铺，也不修改投放。"
+  },
+  {
+    "id": "dstmg--wanxiangtai-wujie-skill--wanxiangtai-wujie",
+    "t": "万相台无界操作助手",
+    "n": "wanxiangtai-wujie",
+    "s": "查万相台无界各模块的操作路径，覆盖全站推广、人群和活动等场景。",
+    "p": [
+      "淘宝"
+    ],
+    "c": "广告投放",
+    "r": "dstmg/wanxiangtai-wujie-skill",
+    "ru": "https://github.com/dstmg/wanxiangtai-wujie-skill",
+    "u": "https://github.com/dstmg/wanxiangtai-wujie-skill/blob/2f199c4b5322ec57b64b8d0ce4edc9499a12e69a/SKILL.md",
+    "dir": "",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "操作指南，不自动调整计划。适用于淘宝、天猫。"
+  },
+  {
+    "id": "along-ai-tech--ecommerce-design-skill-pack--ecommerce-image-diagnosis",
+    "t": "电商主图与详情页诊断",
+    "n": "ecommerce-image-diagnosis",
+    "s": "用已有主图或详情页截图检查卖点、信任信息和画面层级，给出改图优先级。",
+    "p": [
+      "淘宝",
+      "京东",
+      "拼多多",
+      "抖音小店"
+    ],
+    "c": "图片设计",
+    "r": "along-ai-tech/ecommerce-design-skill-pack",
+    "ru": "https://github.com/along-ai-tech/ecommerce-design-skill-pack",
+    "u": "https://github.com/along-ai-tech/ecommerce-design-skill-pack/blob/f604a7f9e677d96fdf2a911bd7347751dcaa5ac3/skills/01_%E5%93%81%E7%89%8C%E4%B8%8E%E8%A7%86%E8%A7%89%E5%AE%9A%E4%BD%8D/%E7%AB%9E%E5%93%81%E8%AF%A6%E6%83%85%E9%A1%B5%E8%A7%86%E8%A7%89%E6%8B%86%E8%A7%A3/SKILL.md",
+    "dir": "skills/01_品牌与视觉定位/竞品详情页视觉拆解",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "只做视觉诊断；实际点击率需用店铺报表验证。"
+  },
+  {
+    "id": "along-ai-tech--ecommerce-design-skill-pack--taobao-listing-zh",
+    "t": "淘宝天猫详情页文案",
+    "n": "taobao-listing-zh",
+    "s": "按淘宝和天猫场景整理标题、首图卖点、详情页文案与问大家模板。",
+    "p": [
+      "淘宝"
+    ],
+    "c": "Listing 优化",
+    "r": "along-ai-tech/ecommerce-design-skill-pack",
+    "ru": "https://github.com/along-ai-tech/ecommerce-design-skill-pack",
+    "u": "https://github.com/along-ai-tech/ecommerce-design-skill-pack/blob/f604a7f9e677d96fdf2a911bd7347751dcaa5ac3/skills/02_%E6%96%87%E6%A1%88%E4%B8%8E%E5%8D%96%E7%82%B9%E7%AD%96%E5%88%92/%E6%B7%98%E5%AE%9D%E5%A4%A9%E7%8C%AB%E5%95%86%E5%93%81%E8%AF%A6%E6%83%85%E9%A1%B5%E6%96%87%E6%A1%88/SKILL.md",
+    "dir": "skills/02_文案与卖点策划/淘宝天猫商品详情页文案",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "along-ai-tech--ecommerce-design-skill-pack--ecommerce-copy-doctor",
+    "t": "电商详情页文案优化",
+    "n": "ecommerce-copy-doctor",
+    "s": "梳理商品卖点与证据，为首图到详情页的各张图划分信息。",
+    "p": [
+      "淘宝",
+      "京东",
+      "拼多多",
+      "抖音小店"
+    ],
+    "c": "Listing 优化",
+    "r": "along-ai-tech/ecommerce-design-skill-pack",
+    "ru": "https://github.com/along-ai-tech/ecommerce-design-skill-pack",
+    "u": "https://github.com/along-ai-tech/ecommerce-design-skill-pack/blob/f604a7f9e677d96fdf2a911bd7347751dcaa5ac3/skills/02_%E6%96%87%E6%A1%88%E4%B8%8E%E5%8D%96%E7%82%B9%E7%AD%96%E5%88%92/%E7%94%B5%E5%95%86%E8%AF%A6%E6%83%85%E9%A1%B5%E6%96%87%E6%A1%88%E4%BC%98%E5%8C%96%E5%B8%88/SKILL.md",
+    "dir": "skills/02_文案与卖点策划/电商详情页文案优化师",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "along-ai-tech--ecommerce-design-skill-pack--live-commerce-script-studio",
+    "t": "直播排品与话术工作台",
+    "n": "live-commerce-script-studio",
+    "s": "把排品清单写成一场直播的时间表、商品讲解稿和场控提示。",
+    "p": [
+      "抖音小店",
+      "视频号",
+      "淘宝",
+      "快手",
+      "小红书"
+    ],
+    "c": "内容创作",
+    "r": "along-ai-tech/ecommerce-design-skill-pack",
+    "ru": "https://github.com/along-ai-tech/ecommerce-design-skill-pack",
+    "u": "https://github.com/along-ai-tech/ecommerce-design-skill-pack/blob/f604a7f9e677d96fdf2a911bd7347751dcaa5ac3/skills/02_%E6%96%87%E6%A1%88%E4%B8%8E%E5%8D%96%E7%82%B9%E7%AD%96%E5%88%92/%E7%9B%B4%E6%92%AD%E5%B8%A6%E8%B4%A7%E8%84%9A%E6%9C%AC%E5%B7%A5%E4%BD%9C%E5%8F%B0/SKILL.md",
+    "dir": "skills/02_文案与卖点策划/直播带货脚本工作台",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "不自动开播；外部语音或渲染依赖以作者说明为准。"
+  },
+  {
+    "id": "along-ai-tech--ecommerce-design-skill-pack--product-image-suite",
+    "t": "同款商品套图生成策划",
+    "n": "product-image-suite",
+    "s": "按一个 SKU 规划白底、场景、尺寸和本地化图片。",
+    "p": [
+      "通用"
+    ],
+    "c": "图片设计",
+    "r": "along-ai-tech/ecommerce-design-skill-pack",
+    "ru": "https://github.com/along-ai-tech/ecommerce-design-skill-pack",
+    "u": "https://github.com/along-ai-tech/ecommerce-design-skill-pack/blob/f604a7f9e677d96fdf2a911bd7347751dcaa5ac3/skills/03_%E5%95%86%E5%93%81%E5%9B%BE%E7%94%9F%E6%88%90/%E5%9C%BA%E6%99%AF%E5%9B%BE%E4%B8%8E%E6%A8%A1%E7%89%B9%E5%9B%BE%E7%94%9F%E6%88%90/SKILL.md",
+    "dir": "skills/03_商品图生成/场景图与模特图生成",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "作者工作流使用 AI Hive / Nano Banana Pro；需核对服务与费用。保留真实包装和规格。"
+  },
+  {
+    "id": "along-ai-tech--ecommerce-design-skill-pack--background-removal",
+    "t": "商品白底图抠图",
+    "n": "background-removal",
+    "s": "用 BiRefNet 去除背景，供商品图与透明底素材制作。",
+    "p": [
+      "通用"
+    ],
+    "c": "图片设计",
+    "r": "along-ai-tech/ecommerce-design-skill-pack",
+    "ru": "https://github.com/along-ai-tech/ecommerce-design-skill-pack",
+    "u": "https://github.com/along-ai-tech/ecommerce-design-skill-pack/blob/f604a7f9e677d96fdf2a911bd7347751dcaa5ac3/skills/03_%E5%95%86%E5%93%81%E5%9B%BE%E7%94%9F%E6%88%90/%E7%99%BD%E5%BA%95%E6%8A%A0%E5%9B%BE%E4%B8%8E%E5%8E%BB%E8%83%8C%E6%99%AF/SKILL.md",
+    "dir": "skills/03_商品图生成/白底抠图与去背景",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "实际处理需要模型运行环境；先核对依赖，不自动上传原图。"
+  },
+  {
+    "id": "along-ai-tech--ecommerce-design-skill-pack--ecommerce-poster-toolkit-expert-600029",
+    "t": "平台大促海报工具包",
+    "n": "ecommerce-poster-toolkit-expert-600029",
+    "s": "按平台输出大促海报、直播贴片和详情首屏的视觉方案。",
+    "p": [
+      "淘宝",
+      "京东",
+      "拼多多",
+      "抖音小店",
+      "快手"
+    ],
+    "c": "图片设计",
+    "r": "along-ai-tech/ecommerce-design-skill-pack",
+    "ru": "https://github.com/along-ai-tech/ecommerce-design-skill-pack",
+    "u": "https://github.com/along-ai-tech/ecommerce-design-skill-pack/blob/f604a7f9e677d96fdf2a911bd7347751dcaa5ac3/skills/04_%E8%90%A5%E9%94%80%E5%9B%BE%E4%B8%8EBanner/%E7%94%B5%E5%95%86%E7%9A%84%E6%B4%BB%E5%8A%A8%E6%B5%B7%E6%8A%A5%E5%BF%AB%E9%80%9F%E7%94%9F%E6%88%90%E4%B8%93%E7%94%A8%E5%B7%A5%E5%85%B7%E5%8C%85%E4%B8%93%E5%AE%B6/SKILL.md",
+    "dir": "skills/04_营销图与Banner/电商的活动海报快速生成专用工具包专家",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "核对当前平台尺寸；单独标注需外接的生图能力。"
+  },
+  {
+    "id": "along-ai-tech--ecommerce-design-skill-pack--top-banner-generator",
+    "t": "独立站公告栏设计",
+    "n": "top-banner-generator",
+    "s": "为店铺顶部促销公告设计位置、文案和移动端展示。",
+    "p": [
+      "独立站"
+    ],
+    "c": "独立站建设",
+    "r": "along-ai-tech/ecommerce-design-skill-pack",
+    "ru": "https://github.com/along-ai-tech/ecommerce-design-skill-pack",
+    "u": "https://github.com/along-ai-tech/ecommerce-design-skill-pack/blob/f604a7f9e677d96fdf2a911bd7347751dcaa5ac3/skills/04_%E8%90%A5%E9%94%80%E5%9B%BE%E4%B8%8EBanner/%E9%A1%B6%E9%83%A8%E5%85%AC%E5%91%8A%E6%A0%8F%E7%94%9F%E6%88%90/SKILL.md",
+    "dir": "skills/04_营销图与Banner/顶部公告栏生成",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "along-ai-tech--ecommerce-design-skill-pack--image-composite-export",
+    "t": "电商图片拼接与导出",
+    "n": "image-composite-export",
+    "s": "把商品素材拼版，导出适合不同渠道的尺寸。",
+    "p": [
+      "通用"
+    ],
+    "c": "图片设计",
+    "r": "along-ai-tech/ecommerce-design-skill-pack",
+    "ru": "https://github.com/along-ai-tech/ecommerce-design-skill-pack",
+    "u": "https://github.com/along-ai-tech/ecommerce-design-skill-pack/blob/f604a7f9e677d96fdf2a911bd7347751dcaa5ac3/skills/05_%E8%AF%A6%E6%83%85%E9%A1%B5%E6%8B%BC%E5%90%88%E5%88%B6%E4%BD%9C/%E5%A4%9A%E5%9B%BE%E5%90%88%E6%88%90%E4%B8%8E%E5%AF%BC%E5%87%BA/SKILL.md",
+    "dir": "skills/05_详情页拼合制作/多图合成与导出",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "along-ai-tech--ecommerce-design-skill-pack--ecom-listing-doctor",
+    "t": "商品页转化诊断",
+    "n": "ecom-listing-doctor",
+    "s": "检查标题、主图、卖点与信任信息，整理测试方案。",
+    "p": [
+      "通用"
+    ],
+    "c": "Listing 优化",
+    "r": "along-ai-tech/ecommerce-design-skill-pack",
+    "ru": "https://github.com/along-ai-tech/ecommerce-design-skill-pack",
+    "u": "https://github.com/along-ai-tech/ecommerce-design-skill-pack/blob/f604a7f9e677d96fdf2a911bd7347751dcaa5ac3/skills/06_%E8%B4%A8%E6%A3%80%E4%B8%8E%E4%BA%A4%E4%BB%98/%E8%AF%A6%E6%83%85%E9%A1%B5%E8%BD%AC%E5%8C%96%E5%8C%BB%E7%94%9F%C2%B7%E5%85%88%E8%AF%8A%E6%96%AD%E5%86%8D%E5%BC%80%E6%96%B9/SKILL.md",
+    "dir": "skills/06_质检与交付/详情页转化医生·先诊断再开方",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "不保证提升转化；用实际流量数据验证。"
+  },
+  {
+    "id": "liush2yuxjtu--douyin-video-skill--viral-topic-picking",
+    "t": "短视频选题评估",
+    "n": "viral-topic-picking",
+    "s": "按作者整理的四个问题筛选短视频选题，改进标题和开场。",
+    "p": [
+      "抖音小店",
+      "小红书",
+      "视频号"
+    ],
+    "c": "内容创作",
+    "r": "liush2yuxjtu/douyin-video-skill",
+    "ru": "https://github.com/liush2yuxjtu/douyin-video-skill",
+    "u": "https://github.com/liush2yuxjtu/douyin-video-skill/blob/5c6414f3e74fcb52ab361e5ca9d0a89c7e6cd613/skills/viral-topic-picking/SKILL.md",
+    "dir": "skills/viral-topic-picking",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "itemperor--cn-ecommerce-search--cn-ecommerce-search",
+    "t": "国内商品跨平台检索",
+    "n": "cn-ecommerce-search",
+    "s": "按关键词或商品链接查多平台商品信息，适合做初步比价和货源调研。",
+    "p": [
+      "淘宝",
+      "京东",
+      "拼多多",
+      "1688",
+      "抖音小店",
+      "小红书",
+      "AliExpress"
+    ],
+    "c": "选品调研",
+    "r": "ITemperor/cn-ecommerce-search",
+    "ru": "https://github.com/ITemperor/cn-ecommerce-search",
+    "u": "https://github.com/ITemperor/cn-ecommerce-search/blob/cdce1ac6147ba49653739357ea7db41e886e6895/SKILL.md",
+    "dir": "",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "依赖 Shopme MCP；结果以平台页复核，不接入店铺账号。"
+  },
+  {
+    "id": "zhouzilai626--ecommerce-detail-page-generator--ecommerce-detail-page-generator-zh",
+    "t": "电商详情页逐屏策划",
+    "n": "ecommerce-detail-page-generator-zh",
+    "s": "把商品资料拆成购买决策、卖点证据和逐屏详情页脚本。",
+    "p": [
+      "淘宝",
+      "拼多多",
+      "抖音小店",
+      "小红书",
+      "Amazon"
+    ],
+    "c": "图片设计",
+    "r": "zhouzilai626/ecommerce-detail-page-generator",
+    "ru": "https://github.com/zhouzilai626/ecommerce-detail-page-generator",
+    "u": "https://github.com/zhouzilai626/ecommerce-detail-page-generator/blob/8855cbd3fcae1445fb9479323da8abbc9a5a3e56/SKILL.md",
+    "dir": "",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "导出前核对商品事实，不自动上架。"
+  },
+  {
+    "id": "whichmen--dxl-commerce-agent--kefu-core",
+    "t": "电商客服问题分流",
+    "n": "kefu-core",
+    "s": "区分咨询、物流、售后与退款问题，输出风险分级和建议回复。",
+    "p": [
+      "通用"
+    ],
+    "c": "客户服务",
+    "r": "whichmen/dxl-commerce-agent",
+    "ru": "https://github.com/whichmen/dxl-commerce-agent",
+    "u": "https://github.com/whichmen/dxl-commerce-agent/blob/639b3a67b929dbac2f2c3d3929fc941a109bfdc1/openclaw/workspace-kefu-ops/skills/kefu-core/SKILL.md",
+    "dir": "openclaw/workspace-kefu-ops/skills/kefu-core",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "接订单或退款工具需另行授权；先按草稿模式使用。"
+  },
+  {
+    "id": "aa279889822-droid--tg-ecommerce-skills--tg-amazon-listing-visual-builder",
+    "t": "Amazon 商品主图与 A+ 策划",
+    "n": "tg-amazon-listing-visual-builder",
+    "s": "为跨境商品规划主图、补充图与 A+ 内容的视觉顺序。",
+    "p": [
+      "Amazon",
+      "TikTok Shop"
+    ],
+    "c": "图片设计",
+    "r": "aa279889822-droid/tg-ecommerce-skills",
+    "ru": "https://github.com/aa279889822-droid/tg-ecommerce-skills",
+    "u": "https://github.com/aa279889822-droid/tg-ecommerce-skills/blob/a0efcca93c362624f2f3461e0093defa3c93b48c/skills/tg-amazon-listing-visual-builder/SKILL.md",
+    "dir": "skills/tg-amazon-listing-visual-builder",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "aa279889822-droid--tg-ecommerce-skills--tg-product-ugc-video",
+    "t": "跨境商品 UGC 短视频脚本",
+    "n": "tg-product-ugc-video",
+    "s": "用商品资料写 UGC 风格分镜、镜头与口播方案。",
+    "p": [
+      "TikTok Shop",
+      "抖音小店",
+      "小红书"
+    ],
+    "c": "视频制作",
+    "r": "aa279889822-droid/tg-ecommerce-skills",
+    "ru": "https://github.com/aa279889822-droid/tg-ecommerce-skills",
+    "u": "https://github.com/aa279889822-droid/tg-ecommerce-skills/blob/a0efcca93c362624f2f3461e0093defa3c93b48c/skills/tg-product-ugc-video/SKILL.md",
+    "dir": "skills/tg-product-ugc-video",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "生成脚本，不等于真实买家见证。"
+  },
+  {
+    "id": "waytoaic--ecommerce-content-compliance-review--ecommerce-content-compliance-review",
+    "t": "跨境商品文案合规初筛",
+    "n": "ecommerce-content-compliance-review",
+    "s": "扫描标题、描述、图中文字与关键词，列出疑点和改法。",
+    "p": [
+      "通用"
+    ],
+    "c": "合规检查",
+    "r": "WaytoAIC/ecommerce-content-compliance-review",
+    "ru": "https://github.com/WaytoAIC/ecommerce-content-compliance-review",
+    "u": "https://github.com/WaytoAIC/ecommerce-content-compliance-review/blob/3b6e2c571f647f9716d1f79483c1fbe3aa7761f9/SKILL.md",
+    "dir": "",
+    "l": "Apache-2.0",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "只做初筛；以对应平台当期规则为准。"
+  },
+  {
+    "id": "xjli360--sealeap-amazon-skills--sealeap-amazon-catalog-contribution-audit",
+    "t": "Amazon 商品目录字段差异核查",
+    "n": "sealeap-amazon-catalog-contribution-audit",
+    "s": "对照提交回执、商品目录与买家页，整理字段冲突和支持工单材料。",
+    "p": [
+      "Amazon"
+    ],
+    "c": "Listing 优化",
+    "r": "xjli360/sealeap-amazon-skills",
+    "ru": "https://github.com/xjli360/sealeap-amazon-skills",
+    "u": "https://github.com/xjli360/sealeap-amazon-skills/blob/9b84c9dbcb156b32cc544c6e552b93e580cd32aa/amazon-skills/public-research/sealeap-amazon-catalog-contribution-audit/SKILL.md",
+    "dir": "amazon-skills/public-research/sealeap-amazon-catalog-contribution-audit",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "xjli360--sealeap-amazon-skills--sealeap-amazon-postal-delivery-coverage",
+    "t": "Amazon 配送覆盖抽查",
+    "n": "sealeap-amazon-postal-delivery-coverage",
+    "s": "按地区抽查前台配送承诺，结合库存和 FBA 分仓判断覆盖差异。",
+    "p": [
+      "Amazon"
+    ],
+    "c": "库存履约",
+    "r": "xjli360/sealeap-amazon-skills",
+    "ru": "https://github.com/xjli360/sealeap-amazon-skills",
+    "u": "https://github.com/xjli360/sealeap-amazon-skills/blob/9b84c9dbcb156b32cc544c6e552b93e580cd32aa/amazon-skills/public-research/sealeap-amazon-postal-delivery-coverage/SKILL.md",
+    "dir": "amazon-skills/public-research/sealeap-amazon-postal-delivery-coverage",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "xjli360--sealeap-ecommerce-skills--sealeap-shopify-dual-provider-reconciliation",
+    "t": "Shopify 双支付渠道对账",
+    "n": "sealeap-shopify-dual-provider-reconciliation",
+    "s": "区分收款、退款、费用与打款，按支付渠道生成订单差异。",
+    "p": [
+      "Shopify"
+    ],
+    "c": "经营分析",
+    "r": "xjli360/sealeap-ecommerce-skills",
+    "ru": "https://github.com/xjli360/sealeap-ecommerce-skills",
+    "u": "https://github.com/xjli360/sealeap-ecommerce-skills/blob/fd89dce8d1cd55522e19c6ced4fe2c1ce61ada3d/sealeap-amazon-skills/shopify/sealeap-shopify-dual-provider-reconciliation/SKILL.md",
+    "dir": "sealeap-amazon-skills/shopify/sealeap-shopify-dual-provider-reconciliation",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "xjli360--sealeap-ecommerce-skills--sealeap-shopify-pos-invoice-receiving",
+    "t": "Shopify POS 采购发票与实收核对",
+    "n": "sealeap-shopify-pos-invoice-receiving",
+    "s": "对比采购单、发票与分批实收，复核箱规、成本和毛利。",
+    "p": [
+      "Shopify"
+    ],
+    "c": "库存履约",
+    "r": "xjli360/sealeap-ecommerce-skills",
+    "ru": "https://github.com/xjli360/sealeap-ecommerce-skills",
+    "u": "https://github.com/xjli360/sealeap-ecommerce-skills/blob/fd89dce8d1cd55522e19c6ced4fe2c1ce61ada3d/sealeap-amazon-skills/shopify/sealeap-shopify-pos-invoice-receiving/SKILL.md",
+    "dir": "sealeap-amazon-skills/shopify/sealeap-shopify-pos-invoice-receiving",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "xjli360--sealeap-ecommerce-skills--sealeap-walmart-final-settlement-audit",
+    "t": "Walmart 末次结算核查",
+    "n": "sealeap-walmart-final-settlement-audit",
+    "s": "对比结算、保留款、调整与库存记录，整理差异项。",
+    "p": [
+      "Walmart"
+    ],
+    "c": "经营分析",
+    "r": "xjli360/sealeap-ecommerce-skills",
+    "ru": "https://github.com/xjli360/sealeap-ecommerce-skills",
+    "u": "https://github.com/xjli360/sealeap-ecommerce-skills/blob/fd89dce8d1cd55522e19c6ced4fe2c1ce61ada3d/sealeap-amazon-skills/walmart/sealeap-walmart-final-settlement-audit/SKILL.md",
+    "dir": "sealeap-amazon-skills/walmart/sealeap-walmart-final-settlement-audit",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "yuyang2230--taobao-shop-growth--taobao-shop-growth",
+    "t": "千牛小店诊断与获客",
+    "n": "taobao-shop-growth",
+    "s": "从商品标题、类目属性和内容入口检查千牛店铺的获客问题。",
+    "p": [
+      "淘宝"
+    ],
+    "c": "经营分析",
+    "r": "yuyang2230/taobao-shop-growth",
+    "ru": "https://github.com/yuyang2230/taobao-shop-growth",
+    "u": "https://github.com/yuyang2230/taobao-shop-growth/blob/129c63d956d78de1fedcb2c33d8c88812f7b3571/SKILL.md",
+    "dir": "",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "建议先用手动诊断方案；不自动启用浏览器控制或批量改商品。"
+  },
+  {
+    "id": "kumagt--price-monitor--price-monitor",
+    "t": "电商商品价格变化跟踪",
+    "n": "price-monitor",
+    "s": "记录选定商品的价格变化，辅助促销调研和竞品观察。",
+    "p": [
+      "淘宝",
+      "京东",
+      "拼多多",
+      "抖音小店",
+      "快手"
+    ],
+    "c": "选品调研",
+    "r": "Kumagt/price-monitor",
+    "ru": "https://github.com/Kumagt/price-monitor",
+    "u": "https://github.com/Kumagt/price-monitor/blob/fbdae4b06222228015e9b6eda1cc1364291c240f/SKILL.md",
+    "dir": "",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要核对数据源和 API 配额；安装不等于授权自动监控。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-wb-1688-sourcing",
+    "t": "1688 热销榜与以图找货",
+    "n": "linkfox-wb-1688-sourcing",
+    "s": "按关键词或参考图片找货源，结合榜单与商品详情筛选供应商。",
+    "p": [
+      "1688"
+    ],
+    "c": "找货采购",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-wb-1688-sourcing/SKILL.md",
+    "dir": "skills/linkfox-wb-1688-sourcing",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-chuhaijiang-tiktok-ads",
+    "t": "TikTok 公开广告素材研究",
+    "n": "linkfox-chuhaijiang-tiktok-ads",
+    "s": "查找公开广告素材，梳理关联商品和创意分镜。",
+    "p": [
+      "TikTok Shop"
+    ],
+    "c": "广告投放",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-chuhaijiang-tiktok-ads/SKILL.md",
+    "dir": "skills/linkfox-chuhaijiang-tiktok-ads",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "仅用于研究，不启动投放。 需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-chuhaijiang-tiktok-live",
+    "t": "TikTok 公开直播选品调研",
+    "n": "linkfox-chuhaijiang-tiktok-live",
+    "s": "筛选公开直播场次，查看直播间关联的带货商品。",
+    "p": [
+      "TikTok Shop"
+    ],
+    "c": "选品调研",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-chuhaijiang-tiktok-live/SKILL.md",
+    "dir": "skills/linkfox-chuhaijiang-tiktok-live",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-kalodata-tiktok-shop",
+    "t": "TikTok Shop 店铺与渠道对比",
+    "n": "linkfox-kalodata-tiktok-shop",
+    "s": "用 Kalodata 看店铺排行，拆分自营、达人和商城渠道的表现。",
+    "p": [
+      "TikTok Shop"
+    ],
+    "c": "经营分析",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-kalodata-tiktok-shop/SKILL.md",
+    "dir": "skills/linkfox-kalodata-tiktok-shop",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-kalodata-tiktok-video",
+    "t": "TikTok Shop 带货视频趋势",
+    "n": "linkfox-kalodata-tiktok-video",
+    "s": "按市场和时间查看带货视频表现，供创作选题参考。",
+    "p": [
+      "TikTok Shop"
+    ],
+    "c": "内容创作",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-kalodata-tiktok-video/SKILL.md",
+    "dir": "skills/linkfox-kalodata-tiktok-video",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-tiktok-shop-product-detail",
+    "t": "TikTok Shop 公开商品对照",
+    "n": "linkfox-tiktok-shop-product-detail",
+    "s": "用商品链接或 ID 查当前商品信息，核对规格、价格和公开评论。",
+    "p": [
+      "TikTok Shop"
+    ],
+    "c": "选品调研",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-tiktok-shop-product-detail/SKILL.md",
+    "dir": "skills/linkfox-tiktok-shop-product-detail",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-etsy-category-search",
+    "t": "Etsy 类目定位",
+    "n": "linkfox-etsy-category-search",
+    "s": "检索类目库，核对类目编号及父子关系。",
+    "p": [
+      "Etsy"
+    ],
+    "c": "Listing 优化",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-etsy-category-search/SKILL.md",
+    "dir": "skills/linkfox-etsy-category-search",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-etsy-product-query",
+    "t": "Etsy 商品选品筛查",
+    "n": "linkfox-etsy-product-query",
+    "s": "用关键词、价格区间、评论等条件筛选候选商品。",
+    "p": [
+      "Etsy"
+    ],
+    "c": "选品调研",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-etsy-product-query/SKILL.md",
+    "dir": "skills/linkfox-etsy-product-query",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-etsy-store-query",
+    "t": "Etsy 店铺对标",
+    "n": "linkfox-etsy-store-query",
+    "s": "对照同类店铺的商品量、开店时间和数据变化。",
+    "p": [
+      "Etsy"
+    ],
+    "c": "经营分析",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-etsy-store-query/SKILL.md",
+    "dir": "skills/linkfox-etsy-store-query",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-temu-category-search",
+    "t": "Temu 中英文类目对照",
+    "n": "linkfox-temu-category-search",
+    "s": "按关键词找类目名、编号及父子层级。",
+    "p": [
+      "Temu"
+    ],
+    "c": "Listing 优化",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-temu-category-search/SKILL.md",
+    "dir": "skills/linkfox-temu-category-search",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-temu-store-query",
+    "t": "Temu 店铺对标",
+    "n": "linkfox-temu-store-query",
+    "s": "按站点、类目及托管模式筛选店铺，对照经营指标。",
+    "p": [
+      "Temu"
+    ],
+    "c": "经营分析",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-temu-store-query/SKILL.md",
+    "dir": "skills/linkfox-temu-store-query",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-geekbi-temu-search-by-image",
+    "t": "Temu 以图查同款",
+    "n": "linkfox-geekbi-temu-search-by-image",
+    "s": "通过 GeekBI 在公开市场找同款或相似商品，对照价格与评价。",
+    "p": [
+      "Temu"
+    ],
+    "c": "选品调研",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-geekbi-temu-search-by-image/SKILL.md",
+    "dir": "skills/linkfox-geekbi-temu-search-by-image",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "使用前确认商品图片可交给外部服务。 需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-shopee-store-account-health",
+    "t": "Shopee 店铺健康检查",
+    "n": "linkfox-shopee-store-account-health",
+    "s": "核对授权店铺扣分、违规刊登及逾期未发货指标。",
+    "p": [
+      "Shopee"
+    ],
+    "c": "合规检查",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-shopee-store-account-health/SKILL.md",
+    "dir": "skills/linkfox-shopee-store-account-health",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "仅在本人获授权的店铺使用。 需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-shopee-store-fbs",
+    "t": "Shopee 巴西仓储状态核查",
+    "n": "linkfox-shopee-store-fbs",
+    "s": "查看 FBS 入驻、SKU 限制和发票异常。",
+    "p": [
+      "Shopee"
+    ],
+    "c": "库存履约",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-shopee-store-fbs/SKILL.md",
+    "dir": "skills/linkfox-shopee-store-fbs",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需店铺授权；只查状态，不改业务。 需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-shopee-store-payment",
+    "t": "Shopee 回款与结算明细",
+    "n": "linkfox-shopee-store-payment",
+    "s": "查询已授权店铺的托管结算、打款与收入账单。",
+    "p": [
+      "Shopee"
+    ],
+    "c": "经营分析",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-shopee-store-payment/SKILL.md",
+    "dir": "skills/linkfox-shopee-store-payment",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需店铺授权；仅查询，不发起付款。 需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-youying-shopee-get-product-infos",
+    "t": "Shopee 多站点商品筛查",
+    "n": "linkfox-youying-shopee-get-product-infos",
+    "s": "通过友鹰数据筛选东南亚、拉美等站点的商品。",
+    "p": [
+      "Shopee"
+    ],
+    "c": "选品调研",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-youying-shopee-get-product-infos/SKILL.md",
+    "dir": "skills/linkfox-youying-shopee-get-product-infos",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-lazada-store-finance",
+    "t": "Lazada 打款与流水核对",
+    "n": "linkfox-lazada-store-finance",
+    "s": "对照授权店铺的打款状态、交易明细及往来流水。",
+    "p": [
+      "Lazada"
+    ],
+    "c": "经营分析",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-lazada-store-finance/SKILL.md",
+    "dir": "skills/linkfox-lazada-store-finance",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需店铺授权；仅查询，不发起付款。 需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-seerfar-ozon-keyword-back-search",
+    "t": "Ozon 商品关键词反查",
+    "n": "linkfox-seerfar-ozon-keyword-back-search",
+    "s": "用商品 SKU 反查自然词和广告词，判断词的热度与排名。",
+    "p": [
+      "Ozon"
+    ],
+    "c": "Listing 优化",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-seerfar-ozon-keyword-back-search/SKILL.md",
+    "dir": "skills/linkfox-seerfar-ozon-keyword-back-search",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-mpstats-ozon-brand-products",
+    "t": "Ozon 品牌商品对标",
+    "n": "linkfox-mpstats-ozon-brand-products",
+    "s": "用 MPSTATS 按品牌查看商品表现、库存和周转。",
+    "p": [
+      "Ozon"
+    ],
+    "c": "选品调研",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-mpstats-ozon-brand-products/SKILL.md",
+    "dir": "skills/linkfox-mpstats-ozon-brand-products",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-wb-damai-mercado-intelligence",
+    "t": "美客多商品趋势与评论调研",
+    "n": "linkfox-wb-damai-mercado-intelligence",
+    "s": "按站点研究商品销量趋势、评论和相似商品。",
+    "p": [
+      "Mercado Libre"
+    ],
+    "c": "选品调研",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-wb-damai-mercado-intelligence/SKILL.md",
+    "dir": "skills/linkfox-wb-damai-mercado-intelligence",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-sorftime-walmart-category-market",
+    "t": "Walmart 美国站类目与热卖榜",
+    "n": "linkfox-sorftime-walmart-category-market",
+    "s": "用 Sorftime 匹配类目路径，查看该类目市场数据和热卖商品。",
+    "p": [
+      "Walmart"
+    ],
+    "c": "选品调研",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-sorftime-walmart-category-market/SKILL.md",
+    "dir": "skills/linkfox-sorftime-walmart-category-market",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-amazon-store-customer-feedback",
+    "t": "Amazon 买家反馈主题分析",
+    "n": "linkfox-amazon-store-customer-feedback",
+    "s": "按商品和类目归纳评论与退货主题，定位影响评分的问题。",
+    "p": [
+      "Amazon"
+    ],
+    "c": "经营分析",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-amazon-store-customer-feedback/SKILL.md",
+    "dir": "skills/linkfox-amazon-store-customer-feedback",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "linkfox-ai--linkfox-skills--linkfox-amazon-policy-feed",
+    "t": "Amazon 卖家政策动态索引",
+    "n": "linkfox-amazon-policy-feed",
+    "s": "按站点查卖家政策资讯，筛出需要回官方页面核对的变化。",
+    "p": [
+      "Amazon"
+    ],
+    "c": "合规检查",
+    "r": "linkfox-ai/linkfox-skills",
+    "ru": "https://github.com/linkfox-ai/linkfox-skills",
+    "u": "https://github.com/linkfox-ai/linkfox-skills/blob/57465352b58c1e978d1e25e004fb3540f1954df9/skills/linkfox-amazon-policy-feed/SKILL.md",
+    "dir": "skills/linkfox-amazon-policy-feed",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": "需要 LinkFox API Key 和对应服务；使用前确认套餐及费用。"
+  },
+  {
+    "id": "coreyhaines31--marketingskills--schema",
+    "t": "独立站商品结构化数据检查",
+    "n": "schema",
+    "s": "检查商品与评论的 JSON-LD 标记，梳理可修正的问题。",
+    "p": [
+      "独立站"
+    ],
+    "c": "独立站建设",
+    "r": "coreyhaines31/marketingskills",
+    "ru": "https://github.com/coreyhaines31/marketingskills",
+    "u": "https://github.com/coreyhaines31/marketingskills/blob/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/schema/SKILL.md",
+    "dir": "skills/schema",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "coreyhaines31--marketingskills--ab-testing",
+    "t": "商品页 A/B 测试设计与读数",
+    "n": "ab-testing",
+    "s": "确定实验变量和胜负标准，判断结果能否支持改版。",
+    "p": [
+      "独立站"
+    ],
+    "c": "经营分析",
+    "r": "coreyhaines31/marketingskills",
+    "ru": "https://github.com/coreyhaines31/marketingskills",
+    "u": "https://github.com/coreyhaines31/marketingskills/blob/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/ab-testing/SKILL.md",
+    "dir": "skills/ab-testing",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  },
+  {
+    "id": "coreyhaines31--marketingskills--attribution",
+    "t": "营销渠道归因复核",
+    "n": "attribution",
+    "s": "比较不同渠道的收入归因口径，辨别哪些结论有证据。",
+    "p": [
+      "独立站"
+    ],
+    "c": "广告投放",
+    "r": "coreyhaines31/marketingskills",
+    "ru": "https://github.com/coreyhaines31/marketingskills",
+    "u": "https://github.com/coreyhaines31/marketingskills/blob/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/attribution/SKILL.md",
+    "dir": "skills/attribution",
+    "l": "MIT",
+    "st": 0,
+    "d": "",
+    "batch": "2026-12-13",
+    "note": ""
+  }
+]

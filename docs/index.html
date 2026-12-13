@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电商腿毛哥 · 电商 Skill 导航</title>
+<style>
+:root{
+  --bg:#F5F2EA; --panel:#FFFDF8; --ink:#1B1A17; --ink2:#5C584F; --ink3:#928D82;
+  --line:#E4DED0; --acc:#D9480F; --acc-soft:#FBE9DF; --ok:#2B6E4F; --ok-soft:#E3F1E8;
+  --r:14px; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);height:100vh}
+
+/* 侧栏 */
+.side{border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.brand{padding:22px 22px 16px;display:flex;gap:12px;align-items:center}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand b{display:block;font-size:16px;line-height:1.25}
+.brand small{color:var(--ink3);font-size:12px}
+.views{padding:0 12px 10px;display:grid;gap:4px}
+.view{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;font-weight:600;color:var(--ink2)}
+.view:hover{background:#F3EEE2}
+.view.on{background:var(--acc-soft);color:var(--acc)}
+.view i{font-style:normal;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.8}
+.side h6{margin:10px 24px 6px;font-size:12px;color:var(--ink3);font-weight:600;letter-spacing:.04em}
+.plats{overflow:auto;padding:0 12px 18px;flex:1;min-height:0}
+.plat{width:100%;display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:10px;text-align:left;color:var(--ink2)}
+.plat:hover{background:#F3EEE2}
+.plat.on{background:var(--ink);color:#fff}
+.plat .dot{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex:none}
+.plat .dot.logo{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.plat .dot.logo img{width:17px;height:17px;object-fit:contain;display:block}
+.plat span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plat i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;opacity:.65}
+
+/* 主区 */
+.main{overflow:auto;min-height:0;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 36px 80px}
+.hero{position:relative;overflow:hidden;background:#1B1A17;color:#fff;border-radius:26px;padding:44px 46px 40px}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:34px;margin-top:30px}
+.hero:before{content:"";position:absolute;right:-140px;top:-180px;width:560px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(217,72,15,.55),rgba(217,72,15,0));pointer-events:none}
+.hero>*{position:relative}
+.hero .kicker{font-size:13px;color:#FF8A4C;font-weight:700;letter-spacing:.08em}
+.hero h1{margin:14px 0 14px;font-size:64px;line-height:1.1;letter-spacing:-.03em;font-weight:900}
+.hero h1 em{font-style:normal;color:#FF6A2B}
+.hero p{margin:0;color:rgba(255,255,255,.72);font-size:17px;max-width:36em}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:520px}
+.logos button{width:46px;height:46px;border-radius:13px;background:#fff;display:grid;place-items:center;transition:transform .12s}
+.logos button:hover{transform:translateY(-2px)}
+.logos img{width:26px;height:26px;object-fit:contain;display:block}
+.logos .lmore{width:auto;padding:0 14px;background:rgba(255,255,255,.14);color:#fff;font-size:14px;font-weight:600}
+.stats{display:flex;gap:34px}
+.stat b{display:block;font-size:52px;line-height:1;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#fff}
+.stat span{font-size:13px;color:rgba(255,255,255,.6)}
+.bar{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 82%,transparent);padding:20px 0 12px;margin-top:8px}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:0 16px;height:52px}
+.search:focus-within{border-color:var(--ink)}
+.search svg{flex:none;color:var(--ink3)}
+.search input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink)}
+.search kbd{font:12px var(--mono);color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);font-size:14px;white-space:nowrap}
+.chip i{font-style:normal;font-size:12px;opacity:.6;margin-left:5px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--ink3)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.count{margin:6px 2px 14px;color:var(--ink3);font-size:13px}
+.count b{color:var(--ink);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .12s,box-shadow .12s,border-color .12s}
+.card:hover{transform:translateY(-2px);border-color:var(--ink3);box-shadow:0 8px 22px rgba(40,30,10,.07)}
+.card .cat{align-self:flex-start;font-size:12px;font-weight:600;color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:1px 8px}
+.card h3{margin:0;font-size:17px;line-height:1.35;letter-spacing:-.01em}
+.card code{font:12px var(--mono);color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card p{margin:0;color:var(--ink2);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;color:var(--ink2);background:#F0EBDF;border-radius:6px;padding:1px 8px}
+.src{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink3)}
+.src span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:70px 0;text-align:center;color:var(--ink3)}
+.more{display:block;margin:22px auto 0;padding:10px 26px;border-radius:999px;border:1px solid var(--ink);font-weight:600}
+.more:hover{background:var(--ink);color:#fff}
+
+/* 流程视图 */
+.flowhead{margin:26px 0 6px}
+.flowhead h2{margin:0;font-size:26px;letter-spacing:-.01em}
+.flowhead p{margin:6px 0 0;color:var(--ink2)}
+.flow{margin-top:18px;display:grid;gap:0}
+.stage{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 14px}
+.stage .no{display:flex;flex-direction:column;align-items:center}
+.stage .no b{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px;font-variant-numeric:tabular-nums}
+.stage .no:after{content:"";flex:1;width:2px;background:var(--line);margin:6px 0}
+.stage:last-child .no:after{display:none}
+.stage .body{padding-bottom:26px}
+.stage h4{margin:5px 0 2px;font-size:18px}
+.stage h4 i{font-style:normal;font-size:13px;color:var(--ink3);font-weight:500;margin-left:8px}
+.stage .hint{color:var(--ink3);font-size:13px;margin-bottom:10px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mini button{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;text-align:left}
+.mini button:hover{border-color:var(--ink3)}
+.mini b{display:block;font-size:15px;line-height:1.35}
+.mini span{display:block;font-size:12px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .all{display:grid;place-items:center;color:var(--acc);font-weight:600;border-style:dashed}
+
+/* 详情抽屉 */
+.mask{position:fixed;inset:0;background:rgba(27,26,23,.38);opacity:0;pointer-events:none;transition:opacity .18s;z-index:20}
+.mask.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--panel);z-index:21;transform:translateX(102%);transition:transform .22s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-18px 0 50px rgba(30,20,5,.16)}
+.drawer.on{transform:none}
+.dhead{padding:22px 26px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.dhead .cat{font-size:12px;font-weight:600;color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:2px 9px}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-size:18px;line-height:1;flex:none}
+.x:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dbody{padding:10px 26px 30px;overflow:auto}
+.dbody h2{margin:8px 0 2px;font-size:27px;line-height:1.25;letter-spacing:-.01em}
+.dbody code.n{font:13px var(--mono);color:var(--ink3)}
+.dbody p.s{font-size:16px;color:var(--ink);margin:14px 0 12px}
+.kv{display:grid;grid-template-columns:86px minmax(0,1fr);gap:9px 12px;margin:18px 0;padding:16px 18px;background:#F7F3E9;border-radius:12px;font-size:14px}
+.kv dt{color:var(--ink3)}
+.kv dd{margin:0;word-break:break-word}
+.kv a{color:var(--acc);text-underline-offset:3px}
+.orig{font-size:13px;color:var(--ink2);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 18px}
+.sec{font-size:13px;font-weight:700;color:var(--ink3);letter-spacing:.04em;margin:20px 0 8px}
+.prompt{position:relative;background:var(--ink);color:#F3EFE4;border-radius:12px;padding:16px 18px;font:13px/1.7 var(--mono);white-space:pre-wrap;word-break:break-word}
+.copy{margin-top:12px;width:100%;height:46px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;font-size:15px}
+.copy:hover{filter:brightness(1.07)}
+.copy.done{background:var(--ok)}
+.note{font-size:12px;color:var(--ink3);margin-top:12px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.8}
+footer a{color:var(--ink2)}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr);height:auto}
+  .side{position:static;border-right:0;border-bottom:1px solid var(--line);min-width:0}
+  .stats{gap:22px}
+  .drawer{width:100vw}
+  .plats{display:flex;gap:6px;overflow:auto;padding:0 12px 12px}
+  .plat{width:auto;flex:none}
+  .side h6{display:none}
+  .views{grid-template-columns:1fr 1fr}
+  .main{overflow:visible}
+  .wrap{padding:16px 14px 60px}
+  .hero{padding:26px 22px}
+  .hero-foot{flex-direction:column;align-items:flex-start;gap:22px}
+  .hero h1{font-size:34px}
+  .stat b{font-size:32px}
+  .logos button{width:40px;height:40px}
+}
+
+.platform-group{padding:8px 0 2px;margin-top:5px;border-top:1px solid var(--line)}
+.platform-group h2{margin:0 10px 4px;color:var(--ink3);font-size:11px;line-height:1.6;font-weight:650;letter-spacing:.04em}
+.plat{min-height:33px;padding:6px 10px;gap:8px;border-radius:7px}
+.plat .brand-mark{width:19px;height:19px;display:grid;place-items:center;flex:none;margin:0}
+.plat .brand-mark img{width:18px;height:18px;object-fit:contain;border-radius:3px}
+.plat .brand-mark.neutral{color:currentColor}
+
+:root{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--ink:#1c2130;--ink2:#484f5d;--ink3:#5d6777;--line:#e1e5ec;--acc:#145fbd;--acc-soft:#e8f1ff;--ok:#23634e;--ok-soft:#e7f2eb;--r:15px}
+body{font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink)}
+a{color:var(--acc)} :focus-visible{outline:2px solid #1768c8;outline-offset:2px}
+.app{grid-template-columns:244px minmax(0,1fr)}
+.side{background:#f9fafc;border-color:#dce2e9}
+.brand{padding:24px 20px 18px;gap:11px}
+.logo{width:37px;height:37px;border-radius:11px;background:#293b52;color:#fff;font-weight:650;font-size:18px}
+.brand b{font-weight:650;letter-spacing:-.015em}.brand small{font-size:11px}
+.views{padding:0 12px 14px}
+.view,.plat{border-radius:8px}.view{font-weight:600}.view:hover,.plat:hover{background:#edf1f6}
+.view.on,.plat.on{background:var(--acc-soft);color:#104e9c}
+.plat{min-height:34px}.plat.on span{font-weight:650}.plat i,.view i{opacity:.85}
+.side h6{font-size:11px;color:#566171}.platform-group h2{letter-spacing:0;color:#526174}
+.wrap{max-width:1300px;padding:31px 34px 68px}
+.hero{background:#fff;color:var(--ink);border:1px solid #e2e7ee;border-radius:21px;padding:28px 31px 18px}
+.hero:before{display:none}
+.hero-head{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:24px;align-items:end}
+.hero .kicker{color:#315e96;font-size:12px;font-weight:650;letter-spacing:.045em}
+.hero h1{font-size:clamp(32px,3.6vw,52px);line-height:1.13;letter-spacing:-.044em;font-weight:730;margin:13px 0 10px}
+.hero p{color:var(--ink2);font-size:15px;line-height:1.55;max-width:none}
+.stats{gap:0;align-items:flex-end}
+.stat{padding:0 13px;min-width:72px;border-left:1px solid var(--line)}
+.stat:last-child{padding-right:0}
+.stat b{font-size:clamp(24px,2.8vw,39px);font-weight:640;letter-spacing:-.055em;color:#24364c}
+.stat span{display:block;color:var(--ink3);font-size:11px;margin-top:6px;white-space:nowrap}
+.hero-foot{border-top:1px solid #e9edf2;margin-top:23px;padding-top:13px;display:flex;align-items:center;gap:12px;justify-content:start}
+.hero-foot>span{white-space:nowrap;color:var(--ink3);font-size:12px}
+.logos{gap:6px;max-width:none}.logos button{width:31px;height:31px;border-radius:8px;background:#f7f9fc;border:1px solid #e8edf3;transition:background .12s}
+.logos button:hover{transform:none;background:#eaf0fa}.logos img{width:19px;height:19px}
+.logos .lmore{width:auto;padding:0 9px;background:#edf3fc;color:#22548d;font-size:12px;border-color:#e5edf9;line-height:1}
+.bar{background:var(--bg);margin-top:5px;padding:16px 0 11px}
+.search{height:47px;border:1px solid #d9e0ea;border-radius:11px;background:#fff}
+.search:focus-within{border-color:#5b92d7;box-shadow:0 0 0 3px #dbe9fc}
+.search input{font-size:15px;min-width:0}.search input::placeholder{color:#637083;opacity:1}
+.search kbd{background:#f3f5f8}
+.chips{gap:5px;margin-top:10px}.chip{font-size:13px;padding:5px 9px;background:transparent;border-color:transparent;border-radius:7px}
+.chip i{font-size:11px;opacity:.85}.chip:hover{border-color:transparent;background:#e9edf3}.chip.on{background:#dfeafa;border-color:#dfeafa;color:#124d90;font-weight:650}
+.count{color:#526174;font-size:13px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{padding:15px 16px 12px;border-radius:13px;gap:6px;transition:border-color .15s,background .15s}
+.card:hover{transform:none;box-shadow:none;border-color:#b6cee9;background:#fbfdff}
+.card h3{font-size:17px;letter-spacing:-.015em;font-weight:670}
+.card .cat,.dhead .cat{background:none;padding:0;color:#145fbd;font-size:11px;font-weight:630}
+.card p{min-height:40px}
+.tag{background:#eef1f6;color:#485467;padding:1px 6px;border-radius:5px}
+.src{border-top:1px solid #e7ecf2;padding-top:8px}.more{border-color:#b7cce6;color:#1456a3;border-radius:9px}.more:hover{background:#e0edff;color:#104e93}
+.flowhead h2,.dbody h2,.stage h4{font-weight:680}.stage .no b{color:#1555a0;background:#e6eefb}
+.kv{background:#f1f5fa}.mask{background:#15233b55}.drawer{box-shadow:-16px 0 48px #18294029}
+.prompt{background:#eef3f9;color:#28374d;border:1px solid #dce5ee}.copy{font-weight:650}
+@media(max-width:1050px){.hero-head{grid-template-columns:minmax(0,1fr);gap:14px}.stat:first-child{border-left:0;padding-left:0}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.brand{padding:15px 17px 11px}.views{padding-bottom:9px}.plats{align-items:flex-start}.plats>.plat{margin-top:4px}.platform-group{flex:none;min-width:122px;margin-top:0;padding-top:3px;border-top:0;border-left:1px solid var(--line)}.platform-group h2{margin-left:10px}.platform-group .plat{width:100%}.wrap{padding:15px 14px 55px}.hero{padding:19px 17px 13px;border-radius:15px}.hero-head{gap:12px}.hero h1{font-size:33px}.hero p{font-size:14px}.stat{min-width:auto;padding:0 10px}.stat b{font-size:24px}.stat span{font-size:10px}.hero-foot{margin-top:14px;padding-top:9px;gap:6px;align-items:flex-start;flex-direction:column}.hero-foot>span{font-size:11px}.logos{gap:4px}.logos button{width:27px;height:27px}.logos img{width:17px;height:17px}.search{height:44px}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.plats{max-height:146px;overflow:auto}.platform-group{padding-bottom:8px}.hero h1{font-size:29px}.bar{position:static}.chips{gap:3px}.chip{padding:3px 6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+@media(max-width:860px){
+ .plats{display:grid;min-width:0;max-height:none;overflow:visible;gap:4px;padding:0 12px 10px}
+ .plats>.plat{width:100%;margin:0}
+ .platform-group{display:flex;align-items:center;gap:3px;overflow:auto;min-width:0;padding:0;border-left:0;scrollbar-width:thin;overscroll-behavior-inline:contain}
+ .platform-group h2{flex:0 0 auto;min-width:72px;margin:0;padding:0 6px 0 0;background:#f9fafc;position:sticky;left:0;z-index:1}
+ .platform-group .plat{width:auto;flex:none;white-space:nowrap;padding:4px 6px;min-height:32px;gap:5px}
+ .platform-group .plat span{overflow:visible}.platform-group .plat i{display:none}
+}
+
+:root{--bg:#f6f7fa;--panel:#fff;--ink:#1d1d23;--ink2:#4a4c56;--ink3:#626675;--line:#dfe2eb;--acc:#0059b8;--acc-soft:#e3edf9;--r:14px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif}
+.side{background:#f2f2f7;border-right-color:#d9dce5}
+.brand{display:block;padding:22px 20px 16px}
+.brand b{font-size:19px;font-weight:700;letter-spacing:-.025em}.brand small{margin-top:4px;display:block;color:#61636e;font-size:12px}
+.views{padding:3px;margin:0 12px 10px;gap:3px;background:#e5e6ee;box-shadow:inset 0 1px 2px #00000009;border-radius:9px}
+.view{padding:7px 9px;border-radius:6px;font-size:13px}
+.view.on,.view.on:hover{background:#fff;color:#1d2635;box-shadow:0 1px 3px #20294124}
+.view:hover,.plat:hover{background:#e9ebf2}
+.plat.on,.plat.on:hover{background:#dbe9fc;color:#174986}
+.hero{background:linear-gradient(113deg,#eaf2fc 0%,#f6f7fb 54%,#f1eaf5 100%);border-color:#dce1ed;box-shadow:0 1px 2px #3944570a;border-radius:19px}
+.hero .kicker{color:#405b7f}
+.hero h1{font-weight:690;letter-spacing:-.048em}
+.hero p{color:#494e5a}
+.stat b{color:#222735}.stat{border-color:#d5dae6}.stat span{color:#585d6c}
+.hero-foot{border-top-color:#dfe4ed}
+.logos button{background:#ffffffa6;border-color:#e3e8f0}.logos button:hover{background:#fff}.logos .lmore{background:#ffffffa6;color:#275a9b}
+.search{height:46px;background:#fff;border:1px solid #d7dbe6;box-shadow:0 1px 2px #1e22320c;border-radius:9px}
+.search:focus-within{box-shadow:0 0 0 3px #78a7ef59;border-color:#75a1d9}
+.chips{gap:5px}.chip{border-radius:7px}.chip.on{background:#e3ebfa;color:#1c4e95;border-color:#dce6f6}
+.card{border-color:#e1e3eb;border-radius:12px}
+.card .cat,.dhead .cat{color:#245d9f}
+.more{border-radius:8px;background:linear-gradient(#fff,#f4f6fa);border:1px solid #d8dce6;color:#245b9f;box-shadow:0 1px 2px #1c294013}
+.more:hover{background:#e9f0fb}
+@media(max-width:860px){.brand{padding:14px 17px 10px}.views{grid-template-columns:1fr 1fr}.platform-group h2{background:#f2f2f7}}
+
+
+
+.hero{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(112deg,#081842 0%,#102250 61%,#221b52 100%);border:1px solid #26336a;border-radius:19px;padding:24px 30px 15px;box-shadow:none}
+.hero:before{display:block;inset:auto -16% -114% auto;width:70%;height:210%;border-radius:50%;background:none;border:1px solid #7ec9ff42;box-shadow:0 0 36px #5084ff27,inset 0 0 36px #5084ff1e;transform:rotate(-14deg);z-index:-1}
+.hero:after{content:"";position:absolute;right:4%;top:-78%;width:47%;height:171%;border-radius:50%;border:1px solid #aa91fa37;transform:rotate(-19deg);pointer-events:none;z-index:-1}
+.hero-head{align-items:center;gap:26px}
+.hero-copy{min-width:0}
+.hero .kicker{display:inline-block;color:#c5d9ff;font-weight:600;letter-spacing:.075em;font-size:12px}
+.hero h1{display:flex;gap:0 .27em;flex-wrap:wrap;color:#f4f8ff;line-height:1.14;font-size:clamp(35px,3.58vw,55px);font-weight:740;margin:8px 0 8px;letter-spacing:-.045em;text-shadow:0 2px 12px #08122f44}
+.hero h1 span{color:#7cebf2}
+.hero p{color:#d2ddf7;font-size:15px;line-height:1.58}
+.hero .stats{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(70px,1fr));gap:0;padding:16px 14px 13px;border:1px solid #a7cffa55;border-radius:13px;align-self:center;background:linear-gradient(135deg,#ffffff1b,#80aaf327);box-shadow:7px 7px 0 #6a6ec328,0 8px 22px #07133433}
+.hero .stats:before{display:block;content:"目录总览";grid-column:1/-1;margin:0 10px 8px;font-size:11px;letter-spacing:.08em;color:#bad6fb}
+.hero .stat{border-left-color:#b6cdf634;padding:0 10px}
+.hero .stat:first-child{border-left:0}
+.hero .stat b{color:#f3f7ff;font-size:clamp(25px,2.6vw,37px);font-weight:670}
+.hero .stat span,.hero-foot>span{color:#c7d8fb}
+.hero-foot{margin-top:18px;padding-top:11px;border-top-color:#aeccfc29}
+.hero .logos button,.hero .logos .lmore{border-color:#91a9e94b;background:#ffffff11;color:#e2ecff}
+.hero .logos button:hover,.hero .logos .lmore:hover{background:#ffffff24}
+.hero button:focus-visible{outline-color:#a1f7ff}
+@media(max-width:1050px){.hero-head{grid-template-columns:minmax(0,1fr)}.hero .stats{justify-self:start}}
+@media(max-width:860px){.hero{padding:16px 16px 12px;border-radius:15px}.hero-head{gap:13px}.hero h1{font-size:clamp(26px,6vw,39px)}.hero p{font-size:14px}.hero .stats{padding:9px 8px 8px;grid-template-columns:repeat(3,minmax(58px,1fr));border-radius:10px}.hero .stats:before{margin:0 6px 4px;font-size:10px}.hero .stat{padding:0 6px}.hero .stat b{font-size:23px}.hero .stat span{font-size:10px}.hero-foot{margin-top:13px;padding-top:9px}}
+
+
+/* Only the Skill details layer. Catalog styles remain untouched. */
+.mask{background:rgba(18,29,49,.28)}
+.drawer{width:min(668px,94vw);visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),visibility 0s linear .22s;background:#fff;color:#172237;box-shadow:-18px 0 48px #101d3528}
+.drawer.on{visibility:visible;transition-delay:0s}
+.dhead{flex:none;align-items:center;padding:12px 32px;border-bottom:1px solid #e8edf4;background:#f9fbfe}
+.detail-crumb{font-size:13px;display:flex;align-items:center;gap:9px;min-width:0;color:#526073}
+.dhead .cat{color:#245ca5;font-size:13px}
+.dhead .x{display:grid;place-items:center;color:#40516b;border-color:#dce4ef;background:white;width:42px;height:42px}
+.dhead .x:hover{background:#edf3fc;color:#1453a4}
+.dbody{min-height:0;flex:1;padding:28px 32px 30px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.dbody h2{font-size:clamp(24px,3.2vw,32px);margin:0 0 6px;line-height:1.28;overflow-wrap:anywhere}
+.dbody .n{font-family:var(--mono);font-size:12px;color:#55657b;overflow-wrap:anywhere}
+.dbody p.s{margin:16px 0 14px;line-height:1.65;color:#34435b;font-size:16px;overflow-wrap:anywhere}
+.detail-platforms{display:flex;flex-wrap:wrap;gap:6px}
+.detail-platform{display:inline-flex;align-items:center;gap:6px;color:#354760;background:#f1f5fa;border-radius:6px;padding:4px 8px;font-size:12px;min-height:27px}
+.detail-platform img{width:14px;height:14px;object-fit:contain;border-radius:4px}
+.detail-platform svg{width:14px;height:14px}
+.detail-usage{margin-top:24px;padding:0 17px;background:#f5f8fd;border:1px solid #e5ebf5;border-radius:12px}
+.detail-usage>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:baseline;padding:13px 0}
+.detail-usage>div+div{border-top:1px solid #e2eaf5}
+.detail-usage dt{margin:0;font-weight:675;color:#214e89;font-size:13px}
+.detail-usage dd{margin:0;font-size:14px;line-height:1.6;color:#283a53}
+.detail-usage .unknown{color:#51627a}
+.detail-how{margin-top:25px}
+.detail-title{font-size:16px;margin:0 0 6px;color:#17263b}
+.detail-how>p{margin:0 0 11px;color:#536176;font-size:14px;line-height:1.55}
+.detail-disclose{border-top:1px solid #e6ecf4}
+.detail-disclose summary{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:640;min-height:44px;cursor:pointer;list-style:none;color:#354964;font-size:14px}
+.detail-disclose summary::-webkit-details-marker{display:none}
+.detail-disclose summary svg{flex:none}
+.detail-disclose[open] summary svg{transform:rotate(90deg)}
+.detail-prompts{background:#f5f8fc;padding:12px;border-radius:9px;margin:2px 0 12px}
+.detail-prompts .prompt{margin:0;background:#fff;color:#34435a;font-size:12px;border-radius:8px;overflow-wrap:anywhere}
+.detail-prompts .copy{width:auto;padding:0 13px;min-height:40px;height:auto;margin-top:8px;font-size:13px;border-radius:8px}
+.detail-copy-status{margin:7px 0 0;font-size:12px;color:#405575}
+.detail-source{margin-top:22px;padding-top:14px;border-top:1px solid #e5ebf4}
+.detail-source dl{display:grid;grid-template-columns:82px minmax(0,1fr);margin:7px 0 8px;font-size:13px;gap:7px}
+.detail-source dt{color:#536176}
+.detail-source dd{margin:0;overflow-wrap:anywhere}
+.detail-source dd a{color:#245da8;text-underline-offset:3px}
+.detail-source .orig{overflow-wrap:anywhere;line-height:1.65;margin-bottom:10px;color:#485a74}
+.detail-actions{flex:none;display:flex;gap:9px;padding:13px 32px max(13px,env(safe-area-inset-bottom));border-top:1px solid #e5ebf4;background:#fff}
+.detail-actions a{flex:1;min-height:44px;display:flex;justify-content:center;align-items:center;gap:6px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:670;text-align:center;padding:5px 8px;border:1px solid #d7e2ef;color:#285486}
+.detail-actions a:hover{background:#f2f7fe}
+.detail-actions a.primary{background:#1b59a8;border-color:#1b59a8;color:#fff}
+.detail-actions a.primary:hover{background:#174d92}
+.drawer :focus-visible{outline:2px solid #175db5;outline-offset:3px}
+.has-skill-detail{overflow:hidden}
+@media(max-width:640px){
+ .drawer{width:100vw}
+ .dhead{padding:8px 16px}
+ .dbody{padding:21px 16px 20px;scrollbar-gutter:auto}
+ .detail-actions{padding:10px 16px max(10px,env(safe-area-inset-bottom))}
+ .detail-usage{margin-top:18px;padding:0 12px}
+ .detail-usage>div{grid-template-columns:70px minmax(0,1fr);padding:10px 0}
+ .detail-how{margin-top:19px}
+ .detail-source{margin-top:18px}
+}
+
+.detail-how{padding:16px 17px 6px;background:#f5f8fd;border:1px solid #e4ebf5;border-radius:12px}
+.detail-how .detail-disclose{border-color:#e0e9f4}
+.detail-how>p{margin:0 0 9px}
+.detail-actions{display:block}
+.detail-actions[hidden]{display:none}
+.detail-actions .detail-install{display:flex;justify-content:center;align-items:center;width:100%;min-height:46px;gap:8px;margin:0;border-radius:9px;background:#1b59a8;color:#fff;font-size:15px}
+.detail-actions .detail-install:hover{background:#174d92;filter:none}
+.detail-actions .detail-install.done{background:#246448}
+.detail-copy-status{text-align:center;margin:6px 0 0;min-height:18px}
+.detail-prompts{padding:0;background:transparent}
+
+.site-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;color:#425872}
+.site-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 11px;border:1px solid transparent;border-radius:8px;font-weight:620;font-size:14px;text-decoration:none;color:#425872}
+.site-nav a:hover{background:#edf3fb;color:#174b8e}
+.site-nav a[aria-current=page]{background:#e5eefb;border-color:#dae7fa;color:#174b8e}
+.site-page{display:grid;gap:16px;padding-bottom:36px}
+.site-page[hidden],#catalogContent[hidden]{display:none}
+.site-page .page-top{overflow:hidden;position:relative;padding:30px 28px;border-radius:16px;background:radial-gradient(ellipse at 95% -50%,#444989 0%,transparent 69%),#111e42;color:#fff}
+.page-top .eyebrow{color:#aee7fb;font-size:13px;font-weight:650;letter-spacing:.06em;margin:0 0 9px}
+.page-top h1{margin:0;line-height:1.25;letter-spacing:-.025em;font-size:clamp(28px,4vw,42px)}
+.page-top>p:last-child{margin:11px 0 0;color:#dfebff;max-width:49em;line-height:1.6;font-size:15px}
+.site-panel{background:#fff;border:1px solid #dfe7f1;border-radius:13px;padding:20px 22px;min-width:0}
+.site-panel h2,.project-tile h2{font-size:19px;font-weight:680;color:#19283f;line-height:1.35;margin:0 0 7px}
+.site-panel p,.project-tile p{color:#42536d;font-size:15px;margin:0;line-height:1.65;max-width:65em}
+.site-panel p+p{margin-top:7px}
+.site-panel a{color:#1b58a4;text-underline-offset:3px}
+.panel-subtitle{font-size:13px;color:#5a6d86;margin-bottom:11px}
+.contact-grid,.projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.contact-card{display:flex;align-items:center;gap:13px;min-height:89px;background:#f7f9fd;border:1px solid #e4ebf3;border-radius:9px;padding:12px}
+.contact-card h3{margin:0 0 4px;font-size:15px}
+.contact-card p{font-size:13px}
+.contact-placeholder,.contact-qr{width:68px;height:68px;flex:none;display:grid;place-items:center;border:1px dashed #adbdd0;border-radius:8px;color:#62748b;background:white;font-size:11px;text-align:center}
+.contact-qr{width:108px;height:108px;object-fit:contain;border:1px solid #e0e7f1;border-radius:6px}
+.project-tile{border-radius:12px;background:#fff;border:1px solid #dfe7f1;padding:19px 20px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.project-tile>.project-stage{color:#205b9e;font-size:12px;font-weight:650;margin:0 0 7px}
+.project-tile p{margin:0 0 12px}
+.project-tile a,.access-buttons a,.access-buttons button{align-self:flex-start;margin-top:auto;padding:8px 12px;min-height:40px;display:inline-flex;align-items:center;border:1px solid #d6e3f3;border-radius:7px;text-decoration:none;font-size:14px;font-weight:650;color:#1b58a4;background:#fff}
+.project-tile a:hover,.access-buttons a:hover,.access-buttons button:hover{background:#edf4ff}
+.access-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.access-buttons a.major{color:#fff;background:#1b59a8;border-color:#1b59a8}
+.access-buttons a.major:hover{background:#174b8e}
+.agent-example{font-size:13px;line-height:1.65;border-radius:8px;padding:12px;background:#f4f7fc;border:1px solid #e4ebf3;white-space:pre-wrap;overflow-wrap:anywhere;max-width:65em}
+.agent-status{margin-top:7px!important;font-size:13px!important}
+@media(max-width:640px){.site-nav{gap:2px;margin-bottom:10px}.site-nav a{font-size:13px;padding:0 7px}.site-page .page-top{padding:22px 16px}.site-panel,.project-tile{padding:15px 14px}.contact-grid,.projects-grid{grid-template-columns:1fr}.site-page{gap:11px}}
+
+@media(min-width:861px){
+ .app{grid-template-columns:198px minmax(0,1fr)}
+ .brand{padding-left:15px;padding-right:10px}
+ .plats{padding-left:8px;padding-right:8px}
+ .plat{gap:6px;padding-left:7px;padding-right:7px;font-size:13px}
+ .platform-group h2{margin-left:7px}
+ .side h6{margin-left:16px}
+ .views{padding-left:9px;padding-right:9px}
+}
+.site-wordmark{display:none}
+.app[data-section=about]{display:block;height:auto;min-height:100svh}
+.app[data-section=about] .side{display:none}
+.app[data-section=about] .main{overflow:visible}
+.app[data-section=about] .wrap{max-width:1392px;padding:20px 38px 0}
+.app[data-section=about] .site-nav{padding:0 0 15px;margin:0 0 18px;border-bottom:1px solid #dfe5ef}
+.app[data-section=about] .site-wordmark{display:inline-flex;margin-right:auto;color:#122441;font-weight:760;padding-left:0;letter-spacing:-.02em;font-size:17px}
+.about-editorial{gap:0;padding-bottom:0}
+.about-masthead{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(238px,.63fr);align-items:center;gap:28px;padding:46px 43px;border-radius:17px;color:#fff;background:radial-gradient(ellipse at 106% 2%,#3e4787 0%,transparent 65%),linear-gradient(115deg,#111a33,#182b58)}
+.about-label{display:flex;align-items:center;gap:9px;font-size:14px;color:#baecff;letter-spacing:.08em;font-weight:650;margin:0 0 23px}
+.about-label span{display:inline-block;width:22px;border-top:2px solid #8ee5ff}
+.about-masthead h1{font-size:clamp(30px,4.3vw,63px);line-height:1.16;letter-spacing:-.04em;margin:0;font-weight:760}
+.about-masthead h1:focus,.about-masthead h1:focus-visible{outline:none}
+.about-masthead em{font-style:normal;color:#a4e7fd}
+.about-deck{max-width:35em;font-size:clamp(15px,1.45vw,18px);line-height:1.7;margin:22px 0 25px;color:#e0eafa}
+.about-links{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.about-links a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 14px;border:1px solid #7792b8;border-radius:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:650}
+.about-links a:hover{background:#ffffff24}
+.about-links .about-primary{background:#d5f5ff;color:#102a46;border-color:#d5f5ff;gap:10px}
+.about-links .about-primary:hover{background:#b8efff}
+.about-index{border:1px solid #91b6e05e;border-radius:11px;background:#0a193e43;padding:17px 19px;max-width:340px;width:100%;justify-self:end;color:#e9f2ff}
+.about-index>p{display:flex;justify-content:space-between;gap:9px;margin:0;border-bottom:1px solid #93b3de52;padding-bottom:12px;font-size:13px;font-weight:650}
+.about-index>p span,.about-index>b{color:#b3d8fa;font-size:11px}
+.about-index ul{list-style:none;margin:6px 0 11px;padding:0}
+.about-index li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #93b3de35;font-size:14px}
+.about-index li span{font:12px var(--mono);color:#9de5ff}
+.about-path,.about-person{margin:0 2px;padding:32px 0;border-bottom:1px solid #dce5ef}
+.about-kicker{color:#24609c;font-size:13px;font-weight:680;letter-spacing:.06em;margin:0 0 7px}
+.about-path h2,.about-person h2{font-size:clamp(23px,2.65vw,35px);letter-spacing:-.025em;color:#16253f;line-height:1.3;margin:0 0 18px}
+.about-path ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d9e3ef;padding:0;margin:0;list-style:none}
+.about-path li{padding:15px 19px 2px 0}
+.about-path li+li{border-left:1px solid #d9e3ef;padding-left:22px}
+.step-no{font:600 12px var(--mono);color:#24609c;margin:0 0 8px}
+.about-path li h3,.about-person h3{font-size:17px;color:#1d2c44;margin:0 0 5px}
+.about-path li p,.about-person p:not(.about-kicker){color:#495b73;font-size:14px;line-height:1.7;margin:0;max-width:47em}
+.about-person{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
+.about-person p:not(.about-kicker)+p{margin-top:8px}
+.about-person a{color:#215b9d;text-underline-offset:3px}
+.about-person .contact-card h3{font-size:14px}
+.about-person .contact-card p{font-size:12px}
+.about-person .contact-grid{margin-top:8px}
+.about-foot{margin:0;border:0;padding:14px 2px 24px}
+@media(max-width:960px){.about-masthead{padding:36px 27px;gap:18px}.about-person{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .app[data-section=about] .wrap{padding:12px 14px 0}
+ .app[data-section=about] .site-nav{margin-bottom:11px;gap:2px}
+ .app[data-section=about] .site-wordmark{flex-basis:100%;justify-content:flex-start}
+ .about-masthead{grid-template-columns:minmax(0,1fr);border-radius:13px;padding:24px 18px;gap:19px}
+ .about-label{margin-bottom:13px}.about-deck{margin:13px 0 15px}
+ .about-index{max-width:none;justify-self:stretch}
+ .about-path,.about-person{padding:24px 0}
+ .about-path li{padding:10px 0}.about-path li+li{border-left:0;border-top:1px solid #d9e3ef;padding-left:0}
+ .about-path ol{grid-template-columns:minmax(0,1fr)}
+}
+
+.about-masthead{
+ position:relative;isolation:isolate;column-gap:18px;min-height:390px;
+ grid-template-columns:minmax(0,1.6fr) minmax(270px,1fr);
+ background:radial-gradient(ellipse at 96% 7%,#4721a1b0 0%,transparent 34%),
+            radial-gradient(ellipse at 73% 79%,#1944b584 0%,transparent 58%),
+            linear-gradient(116deg,#070f36 0%,#0b1b55 57%,#0c1b61 100%);
+}
+.about-masthead::before,.about-masthead::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:-16%;width:128%;height:62%;border-radius:48%;transform:rotate(-9deg)}
+.about-masthead::before{bottom:-48%;border-top:2px solid #63eafb;box-shadow:0 -2px 13px #1cceff,0 -9px 35px #2889fc80,inset 0 11px 30px #3679fb72;background:linear-gradient(100deg,#255ee0bb,#782bd395 57%,#19439768)}
+.about-masthead::after{right:-34%;left:auto;width:74%;height:74%;top:-58%;border-bottom:2px solid #a674ff88;box-shadow:0 6px 24px #832ffd80;transform:rotate(14deg)}
+.about-masthead .about-lead{position:relative;z-index:2}
+.about-masthead .about-label{display:inline-flex;letter-spacing:.05em;color:#fff;background:linear-gradient(145deg,#9551ff,#4934bf 87%);border:1px solid #be96ff;border-radius:7px;padding:5px 12px;margin-bottom:19px;box-shadow:0 3px 0 #25126a,0 4px 17px #6d56f061}
+.about-masthead .about-label span{display:none}
+.about-masthead h1{letter-spacing:-.045em;font-size:clamp(30px,4.15vw,64px);line-height:1.16;font-weight:820;color:#fff;text-shadow:0 2px #7b9ee8,0 4px #3e4f9b,0 8px 16px #000a30}
+.about-masthead h1 em{color:#9df6ff;text-shadow:0 2px #2bb5e3,0 4px #654bdc,0 8px 17px #01082b}
+.about-masthead .about-deck{margin-top:19px}
+.cover-visual{width:100%;max-width:482px;justify-self:end;position:relative;z-index:0}
+.cover-visual svg{width:100%;height:auto;display:block}
+@media(max-width:960px) and (min-width:701px){.about-masthead{grid-template-columns:minmax(0,1.45fr) minmax(220px,1fr);min-height:340px}}
+@media(max-width:700px){
+ .about-masthead{grid-template-columns:minmax(0,1fr);min-height:0;gap:5px}
+ .about-masthead .about-label{margin-bottom:11px}
+ .about-masthead .about-deck{margin:14px 0}
+ .cover-visual{width:min(77%,300px);justify-self:center}
+}
+
+.editorial-access{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:10px 0 2px;font-size:13px;color:#4c6380}
+.editorial-access a{color:#28538c;text-underline-offset:3px;font-weight:630;text-decoration:none}
+.editorial-access a:hover{text-decoration:underline}
+.market-page{gap:22px}
+.market-block{min-width:0;scroll-margin-top:12px}
+.market-head{display:flex;align-items:flex-end;justify-content:space-between;gap:11px;margin:0 0 10px}
+.market-head h2{color:#16263e;font-size:22px;line-height:1.3;margin:0 0 4px}
+.market-head p{margin:0;color:#4c607a;font-size:14px}
+.marq-controls{display:flex;gap:5px;flex-wrap:wrap}
+.marq-controls button{white-space:nowrap;border:1px solid #d5e1ee;background:white;color:#24548b;border-radius:8px;min-height:36px;padding:5px 9px;font-size:13px;font-weight:630}
+.marq-controls button:hover{background:#e8f1fb}
+.review-matrix{display:grid;grid-template-columns:166px minmax(0,1fr);min-width:0;border:1px solid #dde7f2;border-radius:13px;background:#f9fbfe;overflow:hidden}
+.marq-viewport{overflow:hidden;min-width:0;position:relative;isolation:isolate}
+.marq-vertical{height:324px;border-right:1px solid #e2e9f3;background:#fff}
+.marq-horizontal{padding:10px 0}
+.marq-track,.marq-group{display:flex;width:max-content}
+.marq-track{animation:marq-x var(--marq-duration,48s) linear infinite}
+.marq-group{gap:10px;padding:0 10px 0 0}
+.marq-vertical .marq-group,.marq-vertical .marq-track{display:flex;flex-direction:column;width:100%;gap:0;padding:0}
+.marq-vertical .marq-track{animation-name:marq-y}
+.marq-tools{--marq-duration:30s}
+.marq-reviews{--marq-duration:48s}
+.marq-community{--marq-duration:66s}
+@keyframes marq-x{0%{transform:translateX(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}46%{transform:translateX(-19.5%);animation-timing-function:cubic-bezier(.7,0,.2,1)}62%{transform:translateX(-39.75%);animation-timing-function:cubic-bezier(.3,0,.6,1)}100%{transform:translateX(-50%)}}
+@keyframes marq-y{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}48%{transform:translateY(-19.5%);animation-timing-function:cubic-bezier(.7,0,.2,1)}64%{transform:translateY(-39.75%);animation-timing-function:cubic-bezier(.3,0,.6,1)}100%{transform:translateY(-50%)}}
+.market-block[data-paused=true] .marq-track,.marq-viewport:hover .marq-track,.market-block:focus-within .marq-track{animation-play-state:paused}
+.marq-card{width:258px;flex:none;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #dce6f1;border-radius:10px;color:#172b45;text-decoration:none;min-height:294px}
+.marq-card:hover{border-color:#87add7}
+.marq-cover{display:block;width:100%;height:121px;object-fit:cover;object-position:center;border-bottom:1px solid #e2eaf3;background:#eaf1f9}
+.marq-cover.fallback{display:grid;place-items:center;color:#345982;background:#eaf1f9;font-weight:650;font-size:13px}
+.marq-copy{flex:1;display:flex;flex-direction:column;padding:10px 11px}
+.marq-meta{font-size:11px;color:#3e6490;line-height:1.45;min-height:18px;margin:0 0 4px}
+.marq-card h3{font-size:15px;line-height:1.38;margin:0 0 6px;font-weight:680}
+.marq-description{color:#53667f;font-size:12px;line-height:1.55;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.marq-link{margin-top:auto;color:#245b9b;font-size:12px;font-weight:660}
+.marq-tool{height:95px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:8px 10px;border-bottom:1px solid #e5ecf4}
+.marq-tool img{width:auto;max-width:120px;height:24px;object-fit:contain;object-position:left}
+.marq-tool a{color:#405e82;font-size:12px;text-decoration:none}
+.marq-tool button{font-size:13px;color:#193a63;font-weight:690;text-align:left;padding:0}
+.marq-archive[hidden]{display:none}
+.marq-archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:10px 0}
+.marq-archive .marq-card{width:100%;min-height:0}
+.marq-archive .marq-cover{display:none}
+.marq-archive .marq-description{display:block}
+.market-block[data-list=true] .marq-display{display:none}
+article.marq-card{position:relative}
+.marq-card .marq-link{text-decoration:none;padding-top:2px;width:fit-content;display:inline-block}
+.marq-card .marq-link::after{content:"";position:absolute;inset:0}
+[data-market="reviews"] .marq-card .marq-link::after{content:none}
+[data-market="reviews"] .marq-card button.marq-link{border:0;background:none;padding:2px 0 0;cursor:pointer;text-align:left}
+@media(max-width:700px){.market-head{align-items:flex-start;flex-direction:column}.review-matrix{grid-template-columns:minmax(0,1fr)}.marq-vertical{height:auto;border-right:0;border-bottom:1px solid #e2e9f3;overflow:auto}.marq-vertical .marq-track{animation:none;width:max-content}.marq-vertical .marq-group{flex-direction:row;gap:0;width:max-content}.marq-vertical .marq-group[data-clone]{display:none}.marq-tool{width:132px;height:77px;border-bottom:0;border-right:1px solid #e9eff5}.marq-card{width:232px}.market-page{gap:16px}}
+@media(prefers-reduced-motion:reduce){.marq-track{animation:none!important}.marq-viewport{overflow:auto}.marq-group[data-clone]{display:none}.marq-vertical .marq-track{animation:none}}
+
+.community-preview{display:block;width:100%;max-height:235px;object-fit:contain;margin:19px 0 0;background:#f5f8fc;border:1px solid #e1e9f4;border-radius:10px}
+.has-skill-detail .marq-track{animation-play-state:paused}
+.marq-card button[data-project-open]{font-family:inherit;border:0;padding-left:0;background:none;cursor:pointer}
+.marq-card button[data-project-open]:focus-visible{outline:2px solid #1b59a8;outline-offset:2px}
+
+.community-actions{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px}
+.community-actions a{min-width:0;overflow-wrap:anywhere}
+.community-actions .detail-install{min-width:0;padding:5px 7px;font-size:14px;text-wrap:balance}
+.community-actions .detail-install svg{flex:none}
+.community-install-details{margin-top:8px}
+@media(max-width:360px){.community-actions{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:5px}.community-actions .detail-install,.community-actions a{font-size:12px;padding-left:4px;padding-right:4px}}
+
+.community-page .page-top{padding-top:23px;padding-bottom:23px}
+.community-page .market-head{align-items:center;padding-top:3px}
+.community-page .marq-card{min-height:258px}
+.community-page .marq-cover{height:103px}
+.community-page .marq-horizontal{padding-top:3px}
+.community-library{min-width:0;margin-top:12px;scroll-margin-top:18px}
+.community-library h2{color:#172944;font-size:22px;line-height:1.24;margin:0 0 7px}
+.community-library .library-sub{margin:0 0 12px;color:#4e6380;font-size:13px}
+.community-search{width:min(460px,100%);min-height:42px;padding:8px 11px;color:#1d2f50;font-size:14px;background:#fff;border:1px solid #d4dfec;border-radius:8px}
+.community-search:focus{outline:2px solid #9ec3ef;outline-offset:1px}
+.community-categories{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:9px 0}
+.community-categories button{min-height:34px;border:1px solid #dbe4ef;border-radius:7px;padding:4px 9px;color:#375272;background:#fff;font-weight:640;font-size:13px}
+.community-categories button[aria-pressed=true]{background:#e6effd;color:#174b87;border-color:#c3d9f4}
+.community-categories i{font-style:normal;margin-left:6px;opacity:.82;font-weight:550}
+.community-count{font-size:13px;color:#506581;margin:6px 0}
+#allCommunity{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px;min-height:75px}
+#allCommunity .marq-card{min-height:127px}
+#allCommunity .marq-card[hidden]{display:none}
+#allCommunity .marq-description{display:-webkit-box;-webkit-line-clamp:2}
+#communityEmpty[hidden]{display:none}
+#communityEmpty{padding:14px;color:#415879;background:#f0f5fc;border-radius:8px}
+@media(max-width:920px){#allCommunity{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#allCommunity{grid-template-columns:minmax(0,1fr)}.community-categories button{min-height:37px}}
+
+.site-nav .site-wordmark{display:none}.app[data-section=about] .site-nav .site-wordmark{display:inline-flex}
+[data-project="argus"] .marq-cover,[data-project="light-c"] .marq-cover,[data-project="tracememo"] .marq-cover{object-position:center top}
+.catalog-status{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.catalog-status .count{margin-bottom:0}.catalog-status .catalog-new{white-space:nowrap}.catalog-status .catalog-new[hidden]{display:none}.card .batch-mark{color:var(--accent,#a53d17);font-size:11px;margin-left:8px;font-weight:600}@media(max-width:480px){.catalog-status{flex-wrap:wrap}}.tool-page{gap:14px}
+.site-page .tool-hero{background:radial-gradient(ellipse at 83% -48%,#4a558d 0%,transparent 68%),#111e42;padding:25px 28px}
+.tool-hero h1{margin:3px 0 5px}
+.tool-jumps{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.tool-jumps button{font:inherit;font-size:13px;color:#eef4ff;border:1px solid #ffffff42;background:#ffffff12;border-radius:8px;padding:9px 12px;cursor:pointer}
+.tool-jumps button:hover{background:#ffffff25;border-color:#dde6ff}
+.tool-card{background:#fff;border:1px solid #dfe7f1;border-radius:14px;min-width:0;padding:18px 20px;color:#172941}
+.tool-card:focus{outline:2px solid #3476c0;outline-offset:2px}
+.tool-card h2{font-size:20px;margin:4px 0 7px;line-height:1.22;letter-spacing:-.02em}
+.tool-card p{margin:0;color:#4b5c72;font-size:14px;line-height:1.6}
+.tool-card .tool-kicker{color:#19548f;font-size:12px;font-weight:720;letter-spacing:.035em}
+.tool-card .tool-limit{font-size:12px;margin-top:9px;color:#4e647e}
+.tool-feature{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(320px,1.2fr);gap:24px;align-items:center;background:#f5f8fd;padding:20px}
+.tool-feature h2{font-size:clamp(23px,3vw,33px)}
+.tool-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;margin-top:13px}
+.tool-actions a,.tool-actions button{font:inherit;font-weight:650;font-size:13px;text-decoration:none;cursor:pointer;color:#245a93;padding:7px 1px;border:0;background:none}
+.tool-actions .tool-primary{background:#19579a;color:white;border:1px solid #19579a;text-decoration:none;border-radius:8px;padding:9px 11px}
+.tool-actions .tool-primary:hover{background:#114579}
+.tool-shot,.tool-addon-shot{border:1px solid #ccdbea;border-radius:10px;background:#eff4fb;overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:0;cursor:pointer;font:inherit;color:#344d68}
+.tool-shot img{width:100%;height:clamp(170px,24vw,258px);object-fit:cover;object-position:top left}
+.tool-shot span,.tool-addon-shot span{font-size:11px;padding:5px 8px;text-align:left;display:block;width:100%;background:#eff4fb}
+.tool-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tool-compact{display:flex;gap:12px;justify-content:space-between}
+.tool-addon-shot{width:85px;flex:0 0 85px;align-self:center}
+.tool-addon-shot img{width:100%;height:90px;object-fit:cover;object-position:top}
+.tool-guide{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tool-guide .tool-actions{margin-top:0}
+#own-guide-status{font-size:12px;color:#235135}
+.tool-foot{font-size:12px;color:#53677e;margin:0 4px}
+.tool-modal{padding:0;border:1px solid #d7e3ef;border-radius:13px;width:min(1150px,94vw);max-height:90vh;color:#172941;background:#fff}
+.tool-modal::backdrop{background:#102039a8}
+.tool-modal header{padding:13px 17px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #d7e3ef}
+.tool-modal h2{font-size:16px;margin:0 0 4px}.tool-modal p{font-size:12px;margin:0;color:#405873}
+.tool-modal button{background:#f0f5fb;color:#23486e;border:1px solid #c4d8eb;padding:8px 13px;border-radius:7px;white-space:nowrap;cursor:pointer}
+.tool-modal iframe{width:100%;height:min(72vh,760px);border:0;display:block}
+.tool-modal-image{width:min(650px,94vw)}.tool-image-scroll{max-height:72vh;overflow:auto;text-align:center}.tool-image-scroll img{display:block;width:min(100%,560px);margin:auto}
+@media(max-width:880px){.tool-feature{grid-template-columns:1fr;gap:14px}.tool-shot img{height:clamp(150px,42vw,250px)}}
+@media(max-width:620px){.tool-secondary{grid-template-columns:1fr}.tool-guide{align-items:flex-start;flex-direction:column}.site-page .tool-hero,.tool-card{padding:16px}.tool-jumps button{line-height:1.35}.tool-modal header{padding:10px}.tool-modal h2{font-size:14px}}
+.own-directory{display:grid;gap:12px;margin-top:10px;padding-top:18px;border-top:1px solid #dce5f0}
+.own-directory-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:0 3px}
+.own-directory-head .tool-kicker{margin:0 0 4px;color:#19548f;font-size:12px;font-weight:720;letter-spacing:.05em}
+.own-directory-head h2{font-size:26px;margin:0 0 5px;color:#19283f}.own-directory-head p{font-size:14px;margin:0;color:#4b5c72}
+.own-directory a,.own-project-modal a{color:#245a93;text-decoration:none;font-weight:650}.own-directory a:hover,.own-project-modal a:hover{text-decoration:underline}
+.own-directory-head a{font-size:13px;white-space:nowrap}
+.own-filters{display:flex;gap:9px;align-items:end;margin-top:3px}
+.own-filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:650;color:#354961}
+.own-search{flex:1;min-width:0}
+.own-filters input,.own-filters select,.own-filters button{height:39px;border:1px solid #cddbec;border-radius:8px;padding:0 10px;background:#fff;color:#203651;font:inherit;min-width:0}
+.own-filters button{cursor:pointer;font-size:13px;font-weight:650;white-space:nowrap}
+.own-filters button[aria-pressed=true]{background:#19579a;color:white;border-color:#19579a}
+.own-dir-count{font-size:13px;color:#435a74;margin:0}
+.own-dir-results{display:grid;gap:10px}
+.own-group{background:#fff;border:1px solid #dfe7f1;border-radius:12px;padding:10px 15px 5px;min-width:0}
+.own-group h3{font-size:15px;color:#142e4a;margin:4px 0 3px}
+.own-group h3 span{margin-left:7px;color:#576c84;font-size:12px;font-weight:500}
+.own-group ul,.own-project-skill-list{list-style:none;margin:0;padding:0}
+.own-row{padding:9px 0;border-top:1px solid #edf1f7;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:7px;align-items:center}
+.own-row:first-child{border-top:0}
+.own-row-name{font-size:14px;color:#182c45;margin:0 0 2px;font-weight:720}
+.own-row p{color:#4c6077;font-size:12px;line-height:1.5;margin:0}
+.own-row-key{display:inline-flex;flex-wrap:wrap;gap:4px 7px;align-items:center;margin-left:8px;vertical-align:middle;color:#335c89;font-size:11px;font-weight:600}
+.own-row-key span{background:#edf4fd;border-radius:4px;padding:2px 5px}
+.own-row button{min-height:34px;min-width:54px;border:1px solid #ccdbeb;border-radius:7px;background:#fff;color:#24538a;font-weight:650;font-size:12px;cursor:pointer;padding:5px 8px}
+.own-row button:hover{background:#edf4ff}
+.own-project-modal{width:min(650px,94vw)}.own-project-modal #own-project-detail{padding:14px 17px;max-height:74vh;overflow:auto}
+.own-project-modal #own-project-detail p{font-size:14px;line-height:1.6;margin:0 0 9px}.own-project-modal h3{font-size:14px}
+.own-project-skill-list li{border-top:1px solid #dfe7f1;padding:8px 0;overflow-wrap:anywhere}
+.own-project-skill-list li a{display:inline-block;font-size:12px;margin-right:9px}
+.own-project-skill-list button{font-size:12px;margin-top:4px}.own-project-skill-list [role=status]{font-size:12px;color:#285540;margin-left:7px}
+.own-footer-links{font-size:13px;display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:600px){.own-directory-head{align-items:flex-start;flex-direction:column}.own-filters{flex-wrap:wrap}.own-search{flex-basis:100%}.own-select{flex:1}.own-row{gap:5px}.own-row-name{line-height:1.45}.own-row-key{display:flex;margin:3px 0}.own-directory-head h2{font-size:23px}}
+.tool-jumps .tool-jump-all{background:#edf4ff;color:#16385f;border-color:#edf4ff;font-weight:680}.tool-jumps .tool-jump-all:hover{background:white;color:#16385f}.own-directory{scroll-margin-top:12px}.app[data-section]:not([data-section="catalog"]){grid-template-columns:minmax(0,1fr)}
+#catalogSide[hidden]{display:none!important}
+.tool-page,[data-site-page="agent"]{max-width:1180px;margin-inline:auto;width:100%;box-sizing:border-box}
+.own-row .own-row-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.own-row .own-action{font-size:12px;min-height:44px;padding:7px 9px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;background:#fff;color:#24538a;border:1px solid #ccdbeb;border-radius:7px;text-decoration:none;font-weight:700;cursor:pointer;white-space:nowrap}
+.own-row .own-action:hover{background:#eaf3ff}.own-row .own-action-secondary{background:none;border-color:transparent;color:#46647e}
+.own-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.own-badges span{border:1px solid #d7e3ef;background:#f6f9fd;color:#335675;border-radius:5px;padding:2px 5px;font-size:11px}
+.own-badges .own-warning{background:#fff3df;border-color:#f0cc91;color:#793901}
+.own-filters input,.own-filters select,.own-filters button,.own-project-modal button,.own-project-skill-list button{min-height:44px}
+.own-empty{border:1px solid #dfe7f1;border-radius:10px;background:white;padding:14px;color:#435a74;font-size:14px}
+.own-empty button{background:#edf4fd;border:1px solid #ccdbeb;border-radius:7px;color:#24538a;font:inherit;font-size:13px;padding:7px 9px;min-height:44px;cursor:pointer;margin:4px 5px 0 0}
+.own-row-state{display:block;min-height:0;margin-top:3px;color:#285540;font-size:12px;text-align:right}
+@media(max-width:650px){.own-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.own-search{grid-column:1/-1}.own-filters #own-filter-skill{justify-self:start}.own-row{display:block}.own-row .own-row-actions{justify-content:flex-start;margin-top:5px}.own-row-state{text-align:left}.own-row .own-action{white-space:normal}}
+.catalog-origin{font-size:12px;display:inline-flex;align-items:center;gap:6px}.catalog-origin select{color:inherit;font:inherit;background:var(--paper,#fff);border:1px solid #adbdd0;border-radius:6px;padding:5px 6px;min-height:34px}
+.detail-share{border:1px solid #adbdd0;border-radius:6px;padding:6px 10px;color:inherit;background:transparent;font:inherit;cursor:pointer;min-height:38px}.detail-share-feedback{font-size:12px;margin:5px 0 0}.detail-share-feedback:empty{display:none}.detail-share-feedback input{width:100%;font:inherit}
+.platform-letter{font-size:10px;font-weight:720;white-space:nowrap;color:#375d7c;line-height:1} .detail-platform .platform-letter{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="catalogSide">
+    <div class="brand"><div><b>电商腿毛哥</b><small>电商 Skill 导航</small></div></div>
+    <nav class="views">
+      <button class="view on" data-view="all"><span>全部 Skill</span><i id="vAll"></i></button>
+      <button class="view" data-view="flow"><span>按流程找</span><i id="vFlow"></i></button>
+    </nav>
+    <h6>按平台筛选</h6>
+    <div class="plats" id="plats"></div>
+  </aside>
+  <main class="main" id="main">
+    <div class="wrap">
+<nav class="site-nav" aria-label="网站导航">
+  <a class="site-wordmark" href="#catalog">电商腿毛哥</a>
+  <a href="#catalog" data-site-route="catalog">Skill 导航</a>
+  <a href="#projects" data-site-route="projects">开源工具箱</a>
+  <a href="#reviews" data-site-route="reviews">平台实测</a>
+  <a href="#community" data-site-route="community">社区精选</a>
+  <a href="#agent" data-site-route="agent">Agent 接入</a>
+  <a href="#about" data-site-route="about">关于</a>
+</nav>
+<section class="site-page about-editorial" data-site-page="about" hidden aria-labelledby="about-title">
+  <header class="about-masthead">
+    <div class="about-lead">
+      <p class="about-label"><span></span>写给做电商的你</p>
+      <h1 id="about-title" tabindex="-1">做电商最后剩下的是利润，<br><em>不是 GMV。</em></h1>
+      <p class="about-deck">平台会变，规则会变，工具一年换一批。真正能留下来的，是你把活干快、干准的那套方法。</p>
+      <div class="about-links"><a class="about-primary" href="#catalog">去找 Skill <span aria-hidden="true">→</span></a><a href="#projects">看我的开源项目</a></div>
+    </div>
+<div class="cover-visual" aria-hidden="true">
+<svg viewBox="0 0 460 349" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="pc-glass" x1="70" x2="190" y1="48" y2="260" gradientUnits="userSpaceOnUse"><stop stop-color="#edefff"/><stop offset=".52" stop-color="#c7bdfb"/><stop offset="1" stop-color="#6f80e0"/></linearGradient>
+  <linearGradient id="pc-front" x1="141" y1="0" x2="7" y2="194" gradientUnits="userSpaceOnUse"><stop stop-color="#edfaff"/><stop offset=".62" stop-color="#daf6ff"/><stop offset="1" stop-color="#a1c8fd"/></linearGradient>
+  <linearGradient id="pc-rim" x1="5" x2="166" y1="10" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#f4feff"/><stop offset=".25" stop-color="#44efff"/><stop offset=".68" stop-color="#76a3ff"/><stop offset="1" stop-color="#ba79ff"/></linearGradient>
+  <linearGradient id="pc-depth" x1="58" x2="409" y1="293" y2="308" gradientUnits="userSpaceOnUse"><stop stop-color="#131b6a"/><stop offset=".28" stop-color="#6f50fa"/><stop offset=".65" stop-color="#3ddfff"/><stop offset="1" stop-color="#212774"/></linearGradient>
+  <linearGradient id="pc-platform" x1="220" x2="220" y1="257" y2="310" gradientUnits="userSpaceOnUse"><stop stop-color="#3047b0"/><stop offset="1" stop-color="#0b1b69"/></linearGradient>
+  <linearGradient id="pc-arrow" x1="173" y1="172" x2="269" y2="125" gradientUnits="userSpaceOnUse"><stop stop-color="#9954ff"/><stop offset=".8" stop-color="#69edff"/><stop offset="1" stop-color="#ddfcff"/></linearGradient>
+  <filter id="pc-glow" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="pc-shadow" x="-30%" y="-30%" width="170%" height="175%"><feDropShadow dx="2" dy="8" stdDeviation="8" flood-color="#030a39" flood-opacity=".7"/></filter>
+ </defs>
+ <ellipse cx="242" cy="300" rx="196" ry="32" fill="#573dff" opacity=".37" filter="url(#pc-glow)"/>
+ <path d="M48 279h391v20c0 21-87 37-196 37S48 320 48 299v-20Z" fill="url(#pc-depth)"/>
+ <ellipse cx="243" cy="279" rx="195" ry="31" fill="url(#pc-platform)" stroke="#779bff" stroke-width="2"/>
+ <ellipse cx="242" cy="279" rx="173" ry="24" stroke="#7cf4ff" stroke-width="2" opacity=".95"/>
+ <ellipse cx="242" cy="279" rx="172" ry="25" stroke="#7cf4ff" stroke-width="5" opacity=".5" filter="url(#pc-glow)"/>
+ <g transform="translate(84 48) rotate(7 74 88)" filter="url(#pc-shadow)">
+  <rect x="0" y="0" width="157" height="190" rx="20" fill="#d2b8ff" opacity=".6" filter="url(#pc-glow)"/>
+  <rect x="0" y="0" width="157" height="190" rx="20" fill="url(#pc-glass)" stroke="#d1c6ff" stroke-width="3"/>
+  <rect x="8" y="8" width="141" height="174" rx="14" fill="#b4a9ed" stroke="#fff" stroke-opacity=".45"/>
+  <rect x="15" y="16" width="127" height="34" rx="8" fill="#211d64"/>
+  <text x="29" y="38" fill="#fafaff" font-size="14" font-weight="750">日常经营</text>
+  <g font-size="13" font-weight="700" fill="#282656">
+   <rect x="16" y="58" width="125" height="30" rx="7" fill="#f7f2ff"/><circle cx="30" cy="73" r="4" fill="#8267ec"/><text x="43" y="78">货品成本</text>
+   <rect x="16" y="94" width="125" height="30" rx="7" fill="#f3efff"/><circle cx="30" cy="109" r="4" fill="#625ae0"/><text x="43" y="114">推广投放</text>
+   <rect x="16" y="130" width="125" height="30" rx="7" fill="#e9e8ff"/><circle cx="30" cy="145" r="4" fill="#445fc9"/><text x="43" y="150">履约费用</text>
+  </g>
+ </g>
+ <g transform="translate(242 39) rotate(-8 83 100)" filter="url(#pc-shadow)">
+  <rect x="0" y="0" width="167" height="210" rx="22" fill="#4ceaff" opacity=".57" filter="url(#pc-glow)"/>
+  <rect x="0" y="0" width="167" height="210" rx="22" fill="url(#pc-rim)"/>
+  <rect x="6" y="6" width="155" height="198" rx="17" fill="url(#pc-front)" stroke="#e9ffff" stroke-width="2"/>
+  <rect x="14" y="15" width="139" height="39" rx="9" fill="#0d2861"/>
+  <path d="M27 40v-9m6 9V26m6 14V23" stroke="#8bf1ff" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="51" y="40" fill="#f4fbff" font-size="14" font-weight="750">经营账本</text>
+  <rect x="15" y="64" width="137" height="62" rx="10" fill="#edfaff" stroke="#97d4f9"/>
+  <text x="43" y="83" fill="#244771" font-size="11" font-weight="700">最后剩下的</text>
+  <text x="43" y="114" fill="#12396b" font-size="27" font-weight="850">利润</text>
+  <rect x="15" y="136" width="137" height="25" rx="7" fill="#eaf6ff"/>
+  <rect x="22" y="145" width="62" height="5" rx="2.5" fill="#64a7ec"/>
+  <rect x="15" y="169" width="137" height="20" rx="7" fill="#edf4ff"/>
+  <rect x="22" y="177" width="93" height="5" rx="2.5" fill="#9d8fe9"/>
+ </g>
+ <path transform="translate(-12 4)" d="M182 183c19-35 38-48 65-50l-1-14c-.1-3 3.1-5 5.7-3.4l29.5 16.8c2 1.2 2.2 4 .3 5.7l-26.2 23c-2.3 2-6 .7-6.3-2.3l-1.4-12.2c-24-.1-46 11.4-65.6 36.4Z" fill="url(#pc-arrow)" stroke="#c0fbff" stroke-opacity=".75" stroke-width="1.5"/>
+</svg>
+</div>
+  </header>
+  <section class="about-path" aria-labelledby="about-path-title">
+    <p class="about-kicker">这个站怎么用</p><h2 id="about-path-title">从你手头的活开始</h2>
+    <ol>
+      <li><div class="step-no">01</div><h3>按平台或任务找</h3><p>做淘宝、拼多多，还是做跨境？也可以直接搜「主图」「投放」，从现在要做的事开始。</p></li>
+      <li><div class="step-no">02</div><h3>先看能交付什么</h3><p>点开详情，看它需要什么资料、能给你什么结果。看板是看板，策划稿不是成图。</p></li>
+      <li><div class="step-no">03</div><h3>合适就复制给 AI</h3><p>一键复制安装提示词。原仓库和说明留在详情里，想核对来源时再打开。</p></li>
+    </ol>
+  </section>
+  <section class="about-person" aria-labelledby="about-person-title">
+    <div><p class="about-kicker">关于作者</p><h2 id="about-person-title">你好，我是电商腿毛哥。</h2>
+    <p>做了 15 年电商运营。我平时查竞品、改主图、看投放，也把反复做的事做成小工具，再把有用的方法写下来。</p>
+    <p>做这个站，是想让同行少翻几个仓库，快点找到能用在手头工作的东西。我自己做的工具单独放在<a href="#projects">精选开源项目</a>里。</p></div>
+    <div hidden><h3>找到我</h3><div class="contact-grid">
+      <article class="contact-card"><div class="contact-placeholder" aria-label="公众号二维码待补">待放原码</div><div><h3>微信公众号</h3><p>电商腿毛哥</p></div></article>
+      <article class="contact-card"><div class="contact-placeholder" aria-label="个人微信二维码待补">待放原码</div><div><h3>个人微信</h3><p>交流实操，推荐好工具</p></div></article>
+    </div></div>
+  </section>
+  <footer class="about-foot">本站提供导航。第三方项目的代码和内容归原作者；来源与许可见条目详情，部分依赖或第三方服务可能收费。</footer>
+</section>
+<section class="site-page tool-page" data-site-page="projects" hidden aria-labelledby="projects-title">
+  <header class="page-top tool-hero"><p class="eyebrow">电商腿毛哥 · 自有开源</p><h1 id="projects-title" tabindex="-1">腿毛哥开源工具箱</h1><p>从淘宝、京东、拼多多经营报表，到竞品监控、关键词和商品素材。你现在卡在哪一步？</p>
+    <nav class="tool-jumps" aria-label="按任务选工具">
+      <button type="button" data-tool-jump="tool-download">还没拿到报表</button><button type="button" data-tool-jump="tool-dashboard">已有报表，想做诊断</button><button type="button" data-tool-jump="tool-review">已经改了投放，想复查</button><button type="button" data-tool-jump="tool-guide">不知道后台怎么操作</button><button type="button" class="tool-jump-all" data-tool-jump="own-directory">浏览全部项目与 Skill ↓</button>
+    </nav>
+  </header>
+  <article class="tool-feature tool-card" id="tool-dashboard" tabindex="-1">
+    <div class="tool-feature-copy"><p class="tool-kicker">推广诊断 · 本地看板 / Skill</p><h2>淘宝推广诊断看板</h2><p>有报表，不知道先看哪里？把 ZIP、CSV 或 XLSX 导进来，按商品、计划和关键词找到值得复核的投放问题。</p><p class="tool-limit">不连店铺，不改投放。看板是复核线索，不是自动投放建议。</p><div class="tool-actions"><button type="button" class="tool-primary" data-tool-open="own-dashboard-dialog">先看样例 <span aria-hidden="true">→</span></button><a href="https://github.com/dstmg/taobao-promotion-diagnosis-dashboard" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+    <button class="tool-shot" type="button" data-tool-open="own-dashboard-dialog" aria-label="打开淘宝推广诊断看板交互样例"><img loading="lazy" decoding="async" data-page-src="assets/promotion-synthetic-preview.jpg" alt="淘宝推广诊断看板生成的合成数据演示界面"><span>真实看板界面 · 合成数据</span></button>
+  </article>
+  <div class="tool-secondary">
+    <article class="tool-card tool-compact" id="tool-download" tabindex="-1">
+      <div><p class="tool-kicker">报表下载 · Chrome / Edge 扩展</p><h2>淘宝商家数据下载助手</h2><p>在已登录的商家后台导出官方报表，支持单日下载和历史补采。</p><div class="tool-actions"><a class="tool-primary" href="https://github.com/dstmg/taobao-data-download-helper#安装只需几步" target="_blank" rel="noopener noreferrer">查看安装说明 ↗</a><a href="https://github.com/dstmg/taobao-data-download-helper" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+    </article>
+    <article class="tool-card tool-compact" id="tool-review" tabindex="-1">
+      <div><p class="tool-kicker">投放复盘 · 本地工作台</p><h2>万相数据工作台</h2><p>看完报表后，记下改了什么、为什么改，下次复查结果。没有店铺报表也可用演示模式。</p><div class="tool-actions"><a class="tool-primary" href="https://github.com/dstmg/wanxiang-data-workbench#无报表体验演示模式" target="_blank" rel="noopener noreferrer">查看演示说明 ↗</a><a href="https://github.com/dstmg/wanxiang-data-workbench" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+    </article>
+  </div>
+  <article class="tool-card tool-guide" id="tool-guide" tabindex="-1"><div><p class="tool-kicker">操作指引 · Skill</p><h2>万相台无界投放顾问</h2><p>查万相台后台怎么操作。它回答功能和设置问题，不读取店铺数据，也不代替推广报表诊断。</p></div><div class="tool-actions"><button type="button" id="own-guide-copy" class="tool-primary">复制安装提示词</button><a href="https://github.com/dstmg/wanxiangtai-wujie-skill" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span id="own-guide-status" role="status"></span></div></article>
+  <p class="tool-foot">这些工具可单独使用。报表字段和适配范围以各项目说明为准，目前未宣称可以自动串联。</p>
+  <section class="own-directory" id="own-directory" tabindex="-1" aria-labelledby="own-directory-title">
+    <header class="own-directory-head"><div><p class="tool-kicker">完整目录</p><h2 id="own-directory-title">全部项目与 Skill</h2><p>按任务找，也可以只看带 Skill 的项目。工作台、浏览器扩展、二次开发和发布包均单独标注。</p></div><a href="https://github.com/dstmg" target="_blank" rel="noopener noreferrer">GitHub 主页 ↗</a></header>
+    <div class="own-filters"><label class="own-search"><span>搜索项目</span><input type="search" id="own-filter-query" placeholder="搜项目名、平台或关键词"></label><label class="own-select"><span>项目类别</span><select id="own-filter-category"><option value="">全部类别</option></select></label><label class="own-select"><span>适用平台</span><select id="own-filter-platform"><option value="">全部平台</option></select></label><button type="button" id="own-filter-skill" aria-pressed="false">只看有 Skill</button></div>
+    <p id="own-dir-count" class="own-dir-count" role="status"></p>
+    <div id="own-dir-results" class="own-dir-results"></div>
+    <p class="tool-foot">核对范围：dstmg 的公开仓库。个人主页不是项目；合集、发布包不算独立工具。技能入口数以仓库里的 SKILL.md 为准，不等于已实测安装次数。</p>
+  </section>
+  <dialog class="tool-modal own-project-modal" id="own-project-dialog" aria-labelledby="own-project-title">
+    <header><div><h2 id="own-project-title"></h2><p id="own-project-meta"></p></div><form method="dialog"><button type="submit">关闭</button></form></header>
+    <div id="own-project-detail"></div>
+  </dialog>
+  <script id="own-projects-data" type="application/json">{"as_of": "2026-12-13", "publisher": "电商腿毛哥", "audited": 27, "profile": "https://github.com/dstmg", "categories": ["经营数据与投放", "竞品与商品监控", "搜索关键词", "买家洞察与商品内容", "通用 AI 与知识工具", "合集与配套"], "entries": [{"repo": "taobao-data-download-helper", "category": "经营数据与投放", "kind": "浏览器扩展", "platform": "淘宝、天猫", "title": "淘宝商家数据下载助手", "summary": "下载生意参谋、阿里妈妈和淘宝联盟商家报表，支持历史补采。", "note": "使用有权限的商家账号；定时依赖浏览器保持运行。", "license": "MIT", "readme": "https://github.com/dstmg/taobao-data-download-helper/blob/1ca407a19e0749e5535de824c51327b6257c9937/README.md", "github": "https://github.com/dstmg/taobao-data-download-helper", "commit": "1ca407a19e0749e5535de824c51327b6257c9937", "skills": [], "aliases": ["导出报表", "下载报表", "取数", "批量补采", "阿里妈妈", "生参"], "badges": ["Chrome / Edge", "需要商家登录"], "action": "extension", "platforms": ["淘宝", "天猫"]}, {"repo": "taobao-promotion-diagnosis-dashboard", "category": "经营数据与投放", "kind": "本地看板 + Skill", "platform": "淘宝、天猫", "title": "淘宝推广诊断看板", "summary": "把手头推广报表变成可筛选的本地 HTML 看板。", "note": "不接店铺，不自动改投放；生成的 HTML 可能内嵌真实报表。", "license": "MIT", "readme": "https://github.com/dstmg/taobao-promotion-diagnosis-dashboard/blob/1900ef6ba688436db861525c556551b7e3cc7c9a/README.md", "github": "https://github.com/dstmg/taobao-promotion-diagnosis-dashboard", "commit": "1900ef6ba688436db861525c556551b7e3cc7c9a", "skills": [{"key": "taobao-promotion-diagnosis-dashboard", "url": "https://github.com/dstmg/taobao-promotion-diagnosis-dashboard/blob/1900ef6ba688436db861525c556551b7e3cc7c9a/SKILL.md", "path": "SKILL.md"}], "aliases": ["投放复盘", "投产", "ROI", "广告诊断", "测款", "花费上涨", "搜索词"], "badges": ["本地报表", "不改投放"], "action": "demo", "platforms": ["淘宝", "天猫"]}, {"repo": "wanxiang-data-workbench", "category": "经营数据与投放", "kind": "本地工作台", "platform": "淘宝、天猫", "title": "万相台推广工作台", "summary": "对照官方报表，记录修改，再复查结果。", "note": "优先用仓库合成演示；不用它来自动调价或改预算。", "license": "MIT", "readme": "https://github.com/dstmg/wanxiang-data-workbench/blob/1e5952371e618dfba74c9cbfbb1abbdb0da9b2df/README.md", "github": "https://github.com/dstmg/wanxiang-data-workbench", "commit": "1e5952371e618dfba74c9cbfbb1abbdb0da9b2df", "skills": [], "aliases": ["投放复盘", "改了没效果", "复查结果", "投放跟进", "万相无界", "加预算后复查"], "badges": ["Windows 为主", "有合成演示"], "action": "demo-guide", "platforms": ["淘宝", "天猫"]}, {"repo": "jd-report-workbench", "category": "经营数据与投放", "kind": "本地工作台", "platform": "京东", "title": "京东推广工作台", "summary": "整理京准通快车报表，按账户、计划、关键词、搜索词和地域复盘。", "note": "Windows、Chrome；只使用本人获授权账号。", "license": "MIT", "readme": "https://github.com/dstmg/jd-report-workbench/blob/037ec8baaefd7d32bfc9a75d7b8e57977766b179/README.md", "github": "https://github.com/dstmg/jd-report-workbench", "commit": "037ec8baaefd7d32bfc9a75d7b8e57977766b179", "skills": [], "aliases": ["京准通", "京准通快车", "快车报表", "京东报表", "京东广告", "投放复盘"], "badges": ["Windows", "需获授权账号"], "action": "setup", "platforms": ["京东"]}, {"repo": "pdd-report-workbench", "category": "经营数据与投放", "kind": "本地工作台", "platform": "拼多多", "title": "拼多多推广报表工作台", "summary": "下载、校验和分析商品推广报表。", "note": "真实自动下载目前支持商品推广；直播、明星店铺仅作演示。", "license": "MIT", "readme": "https://github.com/dstmg/pdd-report-workbench/blob/f6903d77c411a15739fb75309409953b3977d382/README.md", "github": "https://github.com/dstmg/pdd-report-workbench", "commit": "f6903d77c411a15739fb75309409953b3977d382", "skills": [], "aliases": ["拼多多报表", "多多推广", "商品推广", "拼多多投放", "投放复盘"], "badges": ["Windows", "真实下载限商品推广"], "action": "setup", "platforms": ["拼多多"]}, {"repo": "sycm-data-workbench", "category": "经营数据与投放", "kind": "参考框架", "platform": "淘宝、天猫", "title": "生意参谋数据工作台", "summary": "用适配的生意参谋导出报表构建经营分析与行动记录。", "note": "可运行参考框架，不是完整产品；与万相台工作台分开。", "license": "MIT", "readme": "https://github.com/dstmg/sycm-data-workbench/blob/79affa392ed2bd972fda2a984d7060dceab58bbf/README.md", "github": "https://github.com/dstmg/sycm-data-workbench", "commit": "79affa392ed2bd972fda2a984d7060dceab58bbf", "skills": [], "aliases": ["生参", "经营看板", "流量分析", "店铺诊断", "交易分析", "生意参谋报表"], "badges": ["参考框架", "只适配指定报表"], "action": "guide", "platforms": ["淘宝", "天猫"]}, {"repo": "wanxiangtai-wujie-skill", "category": "经营数据与投放", "kind": "Skill", "platform": "淘宝、天猫", "title": "万相台无界投放顾问", "summary": "用公开专题查万相台功能与设置。", "note": "操作指引，不读取报表；以当期官方说明为准。", "license": "MIT", "readme": "https://github.com/dstmg/wanxiangtai-wujie-skill/blob/2f199c4b5322ec57b64b8d0ce4edc9499a12e69a/README.md", "github": "https://github.com/dstmg/wanxiangtai-wujie-skill", "commit": "2f199c4b5322ec57b64b8d0ce4edc9499a12e69a", "skills": [{"key": "wanxiangtai-wujie", "url": "https://github.com/dstmg/wanxiangtai-wujie-skill/blob/2f199c4b5322ec57b64b8d0ce4edc9499a12e69a/SKILL.md", "path": "SKILL.md"}], "aliases": ["无界怎么用", "活动助手", "全站推广", "营销操作", "后台怎么操作", "万相台设置"], "badges": ["操作指南", "不读取店铺"], "action": "skill", "platforms": ["淘宝", "天猫"]}, {"repo": "taobao-trend-submit", "category": "经营数据与投放", "kind": "浏览器扩展", "platform": "淘宝、天猫", "title": "千牛趋势提报助手", "summary": "整理千牛商机发现里的选品提报流程，并核对回执。", "note": "会实际提交提报，不是只读工具；提交前核对商品与活动。", "license": "MIT", "readme": "https://github.com/dstmg/taobao-trend-submit/blob/813b353731241936a3d91d9b417a3d73df55a9cb/README.md", "github": "https://github.com/dstmg/taobao-trend-submit", "commit": "813b353731241936a3d91d9b417a3d73df55a9cb", "skills": [], "aliases": ["活动报名", "活动提报", "商机发现", "趋势报名", "千牛商机", "新品提报"], "badges": ["需要千牛登录", "会实际提交"], "action": "extension", "platforms": ["淘宝", "天猫"]}, {"repo": "taobao-tmall-sku-monitor", "category": "竞品与商品监控", "kind": "本地工作台", "platform": "淘宝、天猫", "title": "淘宝竞品 SKU 价格监控", "summary": "留存竞品各规格的展示价并做历史对照。", "note": "Windows x64；区分展示价、活动优惠和实际成交价。", "license": "MIT", "readme": "https://github.com/dstmg/taobao-tmall-sku-monitor/blob/748c45c6b7cddc5e33638a9537b463e86552bb6e/README.md", "github": "https://github.com/dstmg/taobao-tmall-sku-monitor", "commit": "748c45c6b7cddc5e33638a9537b463e86552bb6e", "skills": [], "aliases": ["竞品改价", "竞品降价", "价格监控", "同规格比价", "历史价格", "监控SKU"], "badges": ["Windows x64", "记录展示价"], "action": "setup", "platforms": ["淘宝", "天猫"]}, {"repo": "taobao-store-snapshot-monitor", "category": "竞品与商品监控", "kind": "浏览器扩展", "platform": "淘宝、天猫", "title": "淘宝店铺快照与异动监控", "summary": "保存商品或店铺页面快照，对比两次观察的变化，并可导出素材。", "note": "展示销量、首次发现不等于实际销量或上架日期。", "license": "MIT", "readme": "https://github.com/dstmg/taobao-store-snapshot-monitor/blob/3136e18b95619ac126635dcf5d8e9f1bb9d4dfd0/README.md", "github": "https://github.com/dstmg/taobao-store-snapshot-monitor", "commit": "3136e18b95619ac126635dcf5d8e9f1bb9d4dfd0", "skills": [], "aliases": ["竞品快照", "店铺对比", "竞品改价", "商品快照", "竞品素材", "淘宝竞品"], "badges": ["浏览器扩展", "记录页面展示"], "action": "extension", "platforms": ["淘宝", "天猫"]}, {"repo": "jd-store-snapshot-monitor", "category": "竞品与商品监控", "kind": "浏览器扩展", "platform": "京东", "title": "京东店铺快照与异动监控", "summary": "记录店铺列表可见的商品、展示价和评价数，比较前后两次快照。", "note": "适合从少量页面开始，不把展示数据当作后台数据。", "license": "MIT", "readme": "https://github.com/dstmg/jd-store-snapshot-monitor/blob/193f0ed52f5c879d7b68d185f883d9a3ec04ec2e/README.md", "github": "https://github.com/dstmg/jd-store-snapshot-monitor", "commit": "193f0ed52f5c879d7b68d185f883d9a3ec04ec2e", "skills": [], "aliases": ["京东竞品", "竞品快照", "店铺对比", "京东比价", "竞品改价"], "badges": ["浏览器扩展", "记录页面展示"], "action": "extension", "platforms": ["京东"]}, {"repo": "ecom-search-competitor-insight", "category": "竞品与商品监控", "kind": "Skill", "platform": "电商通用", "title": "搜索结果页竞品洞察", "summary": "把商品列表样本整理成市场结构、价格带、头部爆款和核查线索。", "note": "仅看搜索页不能得出完整单品诊断。", "license": "MIT", "readme": "https://github.com/dstmg/ecom-search-competitor-insight/blob/6a8d3edf0d337218f54827a5a3cb6c53a77b35a9/README.md", "github": "https://github.com/dstmg/ecom-search-competitor-insight", "commit": "6a8d3edf0d337218f54827a5a3cb6c53a77b35a9", "skills": [{"key": "ecom-search-competitor-insight", "url": "https://github.com/dstmg/ecom-search-competitor-insight/blob/6a8d3edf0d337218f54827a5a3cb6c53a77b35a9/SKILL.md", "path": "SKILL.md"}], "aliases": ["竞品分析", "竞品拆解", "搜索竞品", "商品对标", "市场分析", "价格带"], "badges": ["需要竞品列表样本"], "action": "skill", "platforms": ["电商通用"]}, {"repo": "taobao-keyword-skill", "category": "搜索关键词", "kind": "Skill", "platform": "淘宝", "title": "淘宝下拉词研究", "summary": "人工输入优先，整理可见联想词、截图证据和离线扩词候选。", "note": "联想词不是搜索量；遇验证或限制即停。", "license": "MIT", "readme": "https://github.com/dstmg/taobao-keyword-skill/blob/ee7bcf356dc1bedd2fb83c7d2fd02b29aa55d36e/README.md", "github": "https://github.com/dstmg/taobao-keyword-skill", "commit": "ee7bcf356dc1bedd2fb83c7d2fd02b29aa55d36e", "skills": [{"key": "taobao-keyword-skill", "url": "https://github.com/dstmg/taobao-keyword-skill/blob/ee7bcf356dc1bedd2fb83c7d2fd02b29aa55d36e/SKILL.md", "path": "SKILL.md"}], "aliases": ["淘宝搜索词", "淘宝关键词", "长尾词", "联想词", "选词", "搜索下拉"], "badges": ["默认人工输入", "联想词不是搜索量"], "action": "skill", "platforms": ["淘宝"]}, {"repo": "douyin-keyword-skill", "category": "搜索关键词", "kind": "Skill", "platform": "抖音", "title": "抖音下拉关键词", "summary": "对两层联想词留证，导出 Excel 与关键词研究报告。", "note": "需浏览器能力，非独立爬虫；联想词不代表热度。", "license": "MIT", "readme": "https://github.com/dstmg/douyin-keyword-skill/blob/021317d4a2abf824d184bc7133ba4561a4c7c23c/README.md", "github": "https://github.com/dstmg/douyin-keyword-skill", "commit": "021317d4a2abf824d184bc7133ba4561a4c7c23c", "skills": [{"key": "yao-geo-douyin", "url": "https://github.com/dstmg/douyin-keyword-skill/blob/021317d4a2abf824d184bc7133ba4561a4c7c23c/SKILL.md", "path": "SKILL.md"}], "aliases": ["抖音搜索词", "抖音关键词", "联想词", "长尾词", "选题", "搜索下拉"], "badges": ["需支持浏览器操作的 AI"], "action": "skill", "platforms": ["抖音"]}, {"repo": "xiaohongshu-keyword-skill", "category": "搜索关键词", "kind": "Skill", "platform": "小红书", "title": "小红书下拉关键词", "summary": "记录两层搜索联想词、截图和来源路径，输出 Excel。", "note": "需浏览器能力；按平台许可与规则使用。", "license": "MIT", "readme": "https://github.com/dstmg/xiaohongshu-keyword-skill/blob/7354a54b8e70a4e3a25e42ead91f1f46c5da51d6/README.md", "github": "https://github.com/dstmg/xiaohongshu-keyword-skill", "commit": "7354a54b8e70a4e3a25e42ead91f1f46c5da51d6", "skills": [{"key": "yao-geo-xiaohongshu", "url": "https://github.com/dstmg/xiaohongshu-keyword-skill/blob/7354a54b8e70a4e3a25e42ead91f1f46c5da51d6/SKILL.md", "path": "SKILL.md"}], "aliases": ["小红书关键词", "小红书搜索词", "小红书选题", "联想词", "长尾词", "搜索下拉"], "badges": ["需支持浏览器操作的 AI"], "action": "skill", "platforms": ["小红书"]}, {"repo": "xianyu-keyword-skill", "category": "搜索关键词", "kind": "Skill", "platform": "闲鱼", "title": "闲鱼搜索下拉词", "summary": "整理两层联想、截图、去重 Excel 和可追加的研究报告。", "note": "需获授权的浏览器；联想词不是搜索量。", "license": "MIT", "readme": "https://github.com/dstmg/xianyu-keyword-skill/blob/5b1fab229ea935d03765168fa2b62b13db47c044/README.md", "github": "https://github.com/dstmg/xianyu-keyword-skill", "commit": "5b1fab229ea935d03765168fa2b62b13db47c044", "skills": [{"key": "xianyu-keyword-skill", "url": "https://github.com/dstmg/xianyu-keyword-skill/blob/5b1fab229ea935d03765168fa2b62b13db47c044/SKILL.md", "path": "SKILL.md"}], "aliases": ["闲鱼关键词", "闲鱼搜索词", "联想词", "长尾词", "选词", "搜索下拉"], "badges": ["需已登录且获授权的浏览器"], "action": "skill", "platforms": ["闲鱼"]}, {"repo": "ecom-voc-insight", "category": "买家洞察与商品内容", "kind": "Skill", "platform": "电商通用", "title": "评价与问大家洞察", "summary": "把评价、追评和问大家转成主图、详情、客服的优化动作。", "note": "使用自己有权处理的材料，先脱敏。", "license": "MIT", "readme": "https://github.com/dstmg/ecom-voc-insight/blob/0fafdbcfa41baa6d43dedaa62603fc526e4e382a/README.md", "github": "https://github.com/dstmg/ecom-voc-insight", "commit": "0fafdbcfa41baa6d43dedaa62603fc526e4e382a", "skills": [{"key": "ecom-voc-insight", "url": "https://github.com/dstmg/ecom-voc-insight/blob/0fafdbcfa41baa6d43dedaa62603fc526e4e382a/SKILL.md", "path": "SKILL.md"}], "aliases": ["买家反馈", "差评分析", "评论分析", "评价分析", "客服问答", "问大家"], "badges": ["评价素材先脱敏"], "action": "skill", "platforms": ["电商通用"]}, {"repo": "ecom-main-image-insight", "category": "买家洞察与商品内容", "kind": "Skill", "platform": "电商通用", "title": "电商主图洞察", "summary": "拆主图第一眼信息、主卖点和信任证据，输出改图线索。", "note": "图片只能提供观察，实际点击率用店铺报表验证。", "license": "MIT", "readme": "https://github.com/dstmg/ecom-main-image-insight/blob/a8934a86634c63bcb7889f995042cbdce3e4888b/README.md", "github": "https://github.com/dstmg/ecom-main-image-insight", "commit": "a8934a86634c63bcb7889f995042cbdce3e4888b", "skills": [{"key": "ecom-main-image-insight", "url": "https://github.com/dstmg/ecom-main-image-insight/blob/a8934a86634c63bcb7889f995042cbdce3e4888b/SKILL.md", "path": "SKILL.md"}], "aliases": ["改主图", "看主图", "主图优化", "主图点击率", "测图", "主图诊断"], "badges": ["需要主图样本", "不直接产成图"], "action": "skill", "platforms": ["电商通用"]}, {"repo": "ecom-detail-page-brief-planner", "category": "买家洞察与商品内容", "kind": "Skill", "platform": "电商通用", "title": "详情页顾虑顺序 Brief", "summary": "按买家疑问规划详情页顺序，输出可交给设计师的执行稿。", "note": "输出策划稿，不自动上架。", "license": "MIT", "readme": "https://github.com/dstmg/ecom-detail-page-brief-planner/blob/a3b2ffc34655db98f45a9a3499304eac2779cc9a/README.md", "github": "https://github.com/dstmg/ecom-detail-page-brief-planner", "commit": "a3b2ffc34655db98f45a9a3499304eac2779cc9a", "skills": [{"key": "ecom-detail-page-brief-planner", "url": "https://github.com/dstmg/ecom-detail-page-brief-planner/blob/a3b2ffc34655db98f45a9a3499304eac2779cc9a/SKILL.md", "path": "SKILL.md"}], "aliases": ["改详情页", "详情页设计", "详情页文案", "商详", "卖点梳理", "页面改版"], "badges": ["输出设计稿说明", "不自动上架"], "action": "skill", "platforms": ["电商通用"]}, {"repo": "doubao-buyer-insight", "category": "买家洞察与商品内容", "kind": "Skill", "platform": "电商通用", "title": "豆包问需 · 买家问询洞察", "summary": "用仓库随附的问询快照找商品类目的典型问题，生成本地报告。", "note": "数据范围与许可另见 DATA_NOTICE，不作为商品效果承诺。", "license": "MIT", "readme": "https://github.com/dstmg/doubao-buyer-insight/blob/2fe6fc5940a060aad3ff95b6b0c847a5952cb77a/README.md", "github": "https://github.com/dstmg/doubao-buyer-insight", "commit": "2fe6fc5940a060aad3ff95b6b0c847a5952cb77a", "skills": [{"key": "doubao-buyer-insight", "url": "https://github.com/dstmg/doubao-buyer-insight/blob/2fe6fc5940a060aad3ff95b6b0c847a5952cb77a/SKILL.md", "path": "SKILL.md"}], "aliases": ["买家问什么", "用户顾虑", "商品答疑", "问询数据", "需求洞察"], "badges": ["数据许可另见说明"], "action": "skill", "platforms": ["电商通用"]}, {"repo": "customer-service-insights", "category": "买家洞察与商品内容", "kind": "工作台 + Skill", "platform": "淘宝、天猫", "title": "运营之旅 · 客服洞察", "summary": "查看客服绩效报表，并用配套 Skill 分析脱敏聊天材料。", "note": "仅限获授权数据，不上传未脱敏的会话。", "license": "MIT", "readme": "https://github.com/dstmg/customer-service-insights/blob/d3bb8bc39e3f87619d722c1993f758d852d1566d/README.md", "github": "https://github.com/dstmg/customer-service-insights", "commit": "d3bb8bc39e3f87619d722c1993f758d852d1566d", "skills": [{"key": "customer-chat-review", "url": "https://github.com/dstmg/customer-service-insights/blob/d3bb8bc39e3f87619d722c1993f758d852d1566d/%E5%AE%A2%E6%9C%8D%E8%81%8A%E5%A4%A9%E5%88%86%E6%9E%90Skill/SKILL.md", "path": "客服聊天分析Skill/SKILL.md"}], "aliases": ["客服绩效", "客服质检", "聊天分析", "售后原因", "客服问题"], "badges": ["仅限授权数据", "会话先脱敏"], "action": "details", "platforms": ["淘宝", "天猫"]}, {"repo": "personal-ai-workbench", "category": "通用 AI 与知识工具", "kind": "二次开发 · 工作台 + Skills", "platform": "通用", "title": "个人 AI 工作台", "summary": "用本地 Markdown 管理知识、内容、任务与复盘，另有四个配套入口。", "note": "基于 oyorf/person_dashboard；公开仓库仅含合成演示。", "license": "MIT", "readme": "https://github.com/dstmg/personal-ai-workbench/blob/dd949fbd3866d33b1115e1ad7cd3957a16d5af99/README.md", "github": "https://github.com/dstmg/personal-ai-workbench", "commit": "dd949fbd3866d33b1115e1ad7cd3957a16d5af99", "skills": [{"key": "douyin-account-data", "url": "https://github.com/dstmg/personal-ai-workbench/blob/dd949fbd3866d33b1115e1ad7cd3957a16d5af99/skills/douyin-account-data/SKILL.md", "path": "skills/douyin-account-data/SKILL.md"}, {"key": "research-social-insights", "url": "https://github.com/dstmg/personal-ai-workbench/blob/dd949fbd3866d33b1115e1ad7cd3957a16d5af99/skills/research-social-insights/SKILL.md", "path": "skills/research-social-insights/SKILL.md"}, {"key": "wechat-channels-account-data", "url": "https://github.com/dstmg/personal-ai-workbench/blob/dd949fbd3866d33b1115e1ad7cd3957a16d5af99/skills/wechat-channels-account-data/SKILL.md", "path": "skills/wechat-channels-account-data/SKILL.md"}, {"key": "xiaohongshu-account-data", "url": "https://github.com/dstmg/personal-ai-workbench/blob/dd949fbd3866d33b1115e1ad7cd3957a16d5af99/skills/xiaohongshu-account-data/SKILL.md", "path": "skills/xiaohongshu-account-data/SKILL.md"}], "aliases": ["个人知识库", "Obsidian", "素材库", "个人助手", "账号数据", "公众号知识管理"], "badges": ["基于上游二次开发", "含 4 个 Skill"], "action": "details", "platforms": ["通用"]}, {"repo": "Panelize-CN", "category": "通用 AI 与知识工具", "kind": "二次开发 · 浏览器扩展", "platform": "通用", "title": "Panelize 中文多模型对比台", "summary": "并排查看多个 AI 的回答，核对原文后做对比。", "note": "基于 Manho/Panelize，保留上游许可，不是上游官方版。", "license": "MIT", "readme": "https://github.com/dstmg/Panelize-CN/blob/c1df6363f1c7ec542b28201d57d199adadc5575f/README.md", "github": "https://github.com/dstmg/Panelize-CN", "commit": "c1df6363f1c7ec542b28201d57d199adadc5575f", "skills": [], "aliases": ["多模型", "AI对比", "模型对比", "同屏问答", "并排回答"], "badges": ["基于上游二次开发"], "action": "extension", "platforms": ["通用"]}, {"repo": "local-video-distill", "category": "通用 AI 与知识工具", "kind": "本地工具 + Skill", "platform": "通用", "title": "商知 · 电商视频知识蒸馏", "summary": "把本地视频整理为带时间戳的原稿、学习指南和证据索引。", "note": "可选本地或云端流程；先确认素材权利和数据去向。", "license": "MIT", "readme": "https://github.com/dstmg/local-video-distill/blob/adacb5b8fa531469e9c7fc9c649acc20a0e35b95/README.md", "github": "https://github.com/dstmg/local-video-distill", "commit": "adacb5b8fa531469e9c7fc9c649acc20a0e35b95", "skills": [{"key": "local-video-distill", "url": "https://github.com/dstmg/local-video-distill/blob/adacb5b8fa531469e9c7fc9c649acc20a0e35b95/SKILL.md", "path": "SKILL.md"}], "aliases": ["视频总结", "视频转文字", "视频转录", "教程笔记", "学习指南", "视频知识库"], "badges": ["可选本地或云端"], "action": "details", "platforms": ["通用"]}, {"repo": "search-keyword-skills", "category": "合集与配套", "kind": "合集索引", "platform": "淘宝、抖音、小红书、闲鱼", "title": "四平台下拉词 Skill 统一入口", "summary": "四个独立 Skill 的导航与固定版本安装入口。", "note": "来源仓库仍独立维护；这不是第五个 Skill。", "license": "MIT", "readme": "https://github.com/dstmg/search-keyword-skills/blob/0ac1487441a5ba29f9c4b2fc6d76c0d0cbd724e6/README.md", "github": "https://github.com/dstmg/search-keyword-skills", "commit": "0ac1487441a5ba29f9c4b2fc6d76c0d0cbd724e6", "skills": [], "aliases": ["四平台", "下拉词合集", "联想词合集", "关键词合集"], "badges": ["合集", "不是独立 Skill"], "action": "guide", "platforms": ["淘宝", "抖音", "小红书", "闲鱼"]}, {"repo": "taobao-competitor-toolkit", "category": "合集与配套", "kind": "配套发布包", "platform": "淘宝、天猫", "title": "淘宝天猫竞品工具箱", "summary": "把 SKU 采价与竞品监控放在同一个下载入口。", "note": "与独立项目不重复计数；包内许可分别核对，不把整个仓库标成 MIT。", "license": "分组件核对", "readme": "https://github.com/dstmg/taobao-competitor-toolkit/blob/e55e2932aca0c77960feb4c159f1088a459cdf21/README.md", "github": "https://github.com/dstmg/taobao-competitor-toolkit", "commit": "e55e2932aca0c77960feb4c159f1088a459cdf21", "skills": [], "aliases": ["竞品工具包", "采价合集", "监控合集", "发布包"], "badges": ["配套发布包", "按组件核对许可"], "action": "guide", "platforms": ["淘宝", "天猫"]}], "schema_version": 2, "scope": "自有开源工具箱；含独立项目与单列的合集，不包含第三方 Skill 总库。", "platforms": ["淘宝", "天猫", "京东", "拼多多", "抖音", "小红书", "闲鱼", "电商通用", "通用"]}</script>
+
+  <dialog class="tool-modal" id="own-dashboard-dialog" aria-labelledby="own-dash-title"><header><div><h2 id="own-dash-title">淘宝推广诊断看板 · 合成数据样例</h2><p>用仓库自带的样例报表生成，无需登录或上传文件。</p></div><form method="dialog"><button type="submit">关闭</button></form></header><iframe title="淘宝推广诊断看板的交互样例" id="own-demo-frame" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></dialog>
+  
+  <script id="own-demo-html" type="application/json" data-src="assets/promotion-synthetic.html">null</script>
+</section>
+<section class="site-page" data-site-page="agent" hidden aria-labelledby="agent-title">
+  <header class="page-top"><p class="eyebrow">给 Agent 用</p><h1 id="agent-title" tabindex="-1">Agent 接入</h1><p>把自有工具箱目录交给你的 AI，让它按手头的运营任务找工具，先给你推荐和原始来源。</p></header>
+  <div class="site-panel"><h2>让 AI 查自有工具箱</h2><p>下载 JSON 后发给支持读取附件的 AI，或者直接复制目录。导出与开源工具箱共用一份数据：<strong id="agent-scope-count"></strong>。包含项目用途、使用条件、固定版本和来源，不包含第三方全库。</p>
+    <div class="access-buttons"><a class="major" id="catalog-download" download="dstmg-projects.json">下载 JSON 目录</a><button id="catalog-copy" type="button">复制 JSON</button></div>
+    <p class="agent-status" id="agent-status" role="status"></p>
+  </div>
+  <div class="site-panel"><h2>可以这样问</h2><pre class="agent-example" id="agent-example">我已经有一份淘宝推广报表，想看哪些维度值得排查。请只根据附上的目录推荐 1 到 2 个项目，说明各能帮我哪一步，并给出来源链接。先不要安装或运行。</pre></div>
+  <div class="site-panel"><h2>当前范围</h2><p>现在提供的是可导入的目录文件，不是实时 API 或 MCP 服务。需要安装某个 Skill 时，自有项目可在 <a href="#projects">开源工具箱</a> 中查找并复制安装提示词；第三方技能请去 <a href="#catalog">Skill 导航</a>。</p></div>
+</section>
+
+<section class="site-page market-page" data-site-page="reviews" hidden aria-labelledby="reviews-title">
+<header class="page-top"><p class="eyebrow">电商腿毛哥 · 实战档案</p><h1 id="reviews-title" tabindex="-1">平台工具实测</h1><p>在真实店铺用过的工具。这里专放实测文章和原文，不混排社区项目。</p></header>
+<section class="market-block" data-market="reviews" aria-labelledby="review-title"><div class="market-head"><div><h2 id="review-title">平台工具实测</h2><p>拿真实店铺跑过的，不看官方宣传。</p></div><div class="marq-controls"><button data-marq-pause aria-pressed="false">暂停滚动</button><button data-marq-list data-label="全部实测" aria-expanded="false" aria-controls="allReviews">全部实测</button></div></div><div class="review-matrix marq-display"><div class="marq-viewport marq-vertical marq-tools" aria-label="工具纵向跑马灯"><div class="marq-track"><div class="marq-group"><div class="marq-tool"><button type="button" data-tool-article="doubao-buyer-insight" title="抖音 · 买家问询">抖店豆包</button><a href="https://fxg.jinritemai.com/" target="_blank" rel="noopener noreferrer">官网 ↗</a></div><div class="marq-tool"><button type="button" data-tool-article="accio-work" title="阿里 · 电商 AI 工作台">Accio Work</button><a href="https://www.accio-ai.com/" target="_blank" rel="noopener noreferrer">官网 ↗</a></div><div class="marq-tool"><button type="button" data-tool-article="tencent-lighthouse-ecommerce" title="腾讯 · 经营数据">腾讯灯塔</button><a href="https://beacon.qq.com/" target="_blank" rel="noopener noreferrer">官网 ↗</a></div><div class="marq-tool"><button type="button" data-tool-article="shengye-guanjia-pc-review" title="淘宝 · 推广分析">生意管家</button><a href="https://quick.taobao.com/" target="_blank" rel="noopener noreferrer">官网 ↗</a></div><div class="marq-tool"><button type="button" data-tool-article="qwen-office-ecommerce" title="电商版 · 双 11">千问办公</button><a href="https://qwenwork.cn/" target="_blank" rel="noopener noreferrer">官网 ↗</a></div><div class="marq-tool"><button type="button" data-tool-article="ego-browser-ecommerce" title="给 AI 用的浏览器">EGO 浏览器</button><a href="https://lite.ego.app/" target="_blank" rel="noopener noreferrer">官网 ↗</a></div></div></div></div><div class="marq-viewport marq-horizontal marq-reviews" aria-label="实测文章横向跑马灯"><div class="marq-track"><div class="marq-group"><article class="marq-card" data-article="doubao-buyer-insight"><div class="marq-cover fallback">想让商品被豆包推荐？我做了个开源 Skill，看看买家都在问什么</div><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · 数据工具与经营分析</p><h3>想让商品被豆包推荐？我做了个开源 Skill，看看买家都在问什么</h3><p class="marq-description">想让自己的商品出现在豆包推荐里，商品信息该怎么写？我拿到一份抖店豆包用户问询看板，做成开源 Skill，用高筋面粉跑了一遍：怎么查买家原话、看维度分布、整理行动清单，再对照商品页补信息。</p><a class="marq-link" href="https://mp.weixin.qq.com/s/O58ZWtcKKUdrGWpY2i8aaw" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：想让商品被豆包推荐？我做了个开源 Skill，看看买家都在问什么">读公众号原文 ↗</a></div></article><article class="marq-card" data-article="accio-work"><div class="marq-cover fallback">阿里这个主打电商的AI工作台，我拿真实淘宝店铺试了一遍</div><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · 数据工具与经营分析</p><h3>阿里这个主打电商的AI工作台，我拿真实淘宝店铺试了一遍</h3><p class="marq-description">阿里的 Accio Work 直接把电商放在主打位置。我拿自己的淘宝店铺跑了经营分析、广告投放分析，又问了高筋面粉的选品方向。它确实给出了本地 Excel 和 HTML 报告，也把值得继续查的问题列了出来——但拿到一份排版完整的报告，和可以照着报告调整店铺，中间还有一段距离。</p><a class="marq-link" href="https://mp.weixin.qq.com/s?__biz=MzY4MjM4NzcwMA==&amp;mid=2247484647&amp;idx=1&amp;sn=3ee3784e04593a90dc9b856c5e244fdf&amp;chksm=f26cd4717c21ba2e7efb68c3419078597b6602211da0f0b2cdcb5fb465056138468ce5e50bac" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：阿里这个主打电商的AI工作台，我拿真实淘宝店铺试了一遍">读公众号原文 ↗</a></div></article><article class="marq-card" data-article="tencent-lighthouse-ecommerce"><div class="marq-cover fallback">腾讯灯塔AI公测：我拿生意参谋搜索词报表试了一下，实测惊艳</div><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · 数据工具与经营分析</p><h3>腾讯灯塔AI公测：我拿生意参谋搜索词报表试了一下，实测惊艳</h3><p class="marq-description">拿一份生意参谋搜索词报表，试试腾讯灯塔AI如何生成分析看板，从搜索词表现到图表展示，看看它怎样接进电商运营的日常分析，以及哪些结果仍需自己核对。</p><a class="marq-link" href="https://mp.weixin.qq.com/s/zw0fIqTWrVlBMBX3iemY9A" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：腾讯灯塔AI公测：我拿生意参谋搜索词报表试了一下，实测惊艳">读公众号原文 ↗</a></div></article><article class="marq-card" data-article="shengye-guanjia-pc-review"><div class="marq-cover fallback">生意管家PC版，我拿真实店铺试了推广分析和潜力商品筛选</div><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · 数据工具与经营分析</p><h3>生意管家PC版，我拿真实店铺试了推广分析和潜力商品筛选</h3><p class="marq-description">取数、分析，一句话安排。我拿真实店铺试了生意管家PC版，从推广日报追问到近30天表现，再用自己的话筛选潜力商品，看看报告和清单怎样帮助运营少做整理、多做判断。</p><a class="marq-link" href="https://mp.weixin.qq.com/s/HlcG-a3JWM08oNV3XQQKMA" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：生意管家PC版，我拿真实店铺试了推广分析和潜力商品筛选">读公众号原文 ↗</a></div></article><article class="marq-card" data-article="qwen-office-ecommerce"><div class="marq-cover fallback">原页未配封面</div><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · AI工作流与知识管理</p><h3>今年双11电商经营的新变化，千问办公-电商版</h3><p class="marq-description">双11前，看经营、盯投放、找选题、备素材都挤在一起。我用真实淘宝店铺体验千问办公电商版，并结合四项功能介绍，看看经营看板、预算监控、热点追踪和AI表格怎样接进日常工作。</p><a class="marq-link" href="https://mp.weixin.qq.com/s/5aQo7KDzmZ1JQCDbZ5dXWQ" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：今年双11电商经营的新变化，千问办公-电商版">读公众号原文 ↗</a></div></article><article class="marq-card" data-article="ego-browser-ecommerce"><div class="marq-cover fallback">专门给 AI 用的浏览器，能帮电商人干什么？EGO 4个场景实测</div><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · AI工作流与知识管理</p><h3>专门给 AI 用的浏览器，能帮电商人干什么？EGO 4个场景实测</h3><p class="marq-description">用 EGO 实测淘宝、小红书、抖音和 BOSS 直聘，看 AI 浏览器如何搜索、整理内容并生成表格。</p><a class="marq-link" href="https://mp.weixin.qq.com/s/OnO_Cr3acCeYvA5dlxMgCQ" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：专门给 AI 用的浏览器，能帮电商人干什么？EGO 4个场景实测">读公众号原文 ↗</a></div></article></div></div></div></div><div class="marq-archive" id="allReviews" hidden><article class="marq-card" data-article="doubao-buyer-insight"><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · 数据工具与经营分析</p><h3>想让商品被豆包推荐？我做了个开源 Skill，看看买家都在问什么</h3><p class="marq-description">想让自己的商品出现在豆包推荐里，商品信息该怎么写？我拿到一份抖店豆包用户问询看板，做成开源 Skill，用高筋面粉跑了一遍：怎么查买家原话、看维度分布、整理行动清单，再对照商品页补信息。</p><a class="marq-link" href="https://mp.weixin.qq.com/s/O58ZWtcKKUdrGWpY2i8aaw" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：想让商品被豆包推荐？我做了个开源 Skill，看看买家都在问什么">读公众号原文 ↗</a></div></article><article class="marq-card" data-article="accio-work"><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · 数据工具与经营分析</p><h3>阿里这个主打电商的AI工作台，我拿真实淘宝店铺试了一遍</h3><p class="marq-description">阿里的 Accio Work 直接把电商放在主打位置。我拿自己的淘宝店铺跑了经营分析、广告投放分析，又问了高筋面粉的选品方向。它确实给出了本地 Excel 和 HTML 报告，也把值得继续查的问题列了出来——但拿到一份排版完整的报告，和可以照着报告调整店铺，中间还有一段距离。</p><a class="marq-link" href="https://mp.weixin.qq.com/s?__biz=MzY4MjM4NzcwMA==&amp;mid=2247484647&amp;idx=1&amp;sn=3ee3784e04593a90dc9b856c5e244fdf&amp;chksm=f26cd4717c21ba2e7efb68c3419078597b6602211da0f0b2cdcb5fb465056138468ce5e50bac" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：阿里这个主打电商的AI工作台，我拿真实淘宝店铺试了一遍">读公众号原文 ↗</a></div></article><article class="marq-card" data-article="tencent-lighthouse-ecommerce"><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · 数据工具与经营分析</p><h3>腾讯灯塔AI公测：我拿生意参谋搜索词报表试了一下，实测惊艳</h3><p class="marq-description">拿一份生意参谋搜索词报表，试试腾讯灯塔AI如何生成分析看板，从搜索词表现到图表展示，看看它怎样接进电商运营的日常分析，以及哪些结果仍需自己核对。</p><a class="marq-link" href="https://mp.weixin.qq.com/s/zw0fIqTWrVlBMBX3iemY9A" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：腾讯灯塔AI公测：我拿生意参谋搜索词报表试了一下，实测惊艳">读公众号原文 ↗</a></div></article><article class="marq-card" data-article="shengye-guanjia-pc-review"><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · 数据工具与经营分析</p><h3>生意管家PC版，我拿真实店铺试了推广分析和潜力商品筛选</h3><p class="marq-description">取数、分析，一句话安排。我拿真实店铺试了生意管家PC版，从推广日报追问到近30天表现，再用自己的话筛选潜力商品，看看报告和清单怎样帮助运营少做整理、多做判断。</p><a class="marq-link" href="https://mp.weixin.qq.com/s/HlcG-a3JWM08oNV3XQQKMA" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：生意管家PC版，我拿真实店铺试了推广分析和潜力商品筛选">读公众号原文 ↗</a></div></article><article class="marq-card" data-article="qwen-office-ecommerce"><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · AI工作流与知识管理</p><h3>今年双11电商经营的新变化，千问办公-电商版</h3><p class="marq-description">双11前，看经营、盯投放、找选题、备素材都挤在一起。我用真实淘宝店铺体验千问办公电商版，并结合四项功能介绍，看看经营看板、预算监控、热点追踪和AI表格怎样接进日常工作。</p><a class="marq-link" href="https://mp.weixin.qq.com/s/5aQo7KDzmZ1JQCDbZ5dXWQ" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：今年双11电商经营的新变化，千问办公-电商版">读公众号原文 ↗</a></div></article><article class="marq-card" data-article="ego-browser-ecommerce"><div class="marq-copy"><p class="marq-meta">电商腿毛哥 · AI工作流与知识管理</p><h3>专门给 AI 用的浏览器，能帮电商人干什么？EGO 4个场景实测</h3><p class="marq-description">用 EGO 实测淘宝、小红书、抖音和 BOSS 直聘，看 AI 浏览器如何搜索、整理内容并生成表格。</p><a class="marq-link" href="https://mp.weixin.qq.com/s/OnO_Cr3acCeYvA5dlxMgCQ" target="_blank" rel="noopener noreferrer" aria-label="读公众号原文：专门给 AI 用的浏览器，能帮电商人干什么？EGO 4个场景实测">读公众号原文 ↗</a></div></article></div></section>
+
+</section>
+<section class="site-page market-page community-page" data-site-page="community" hidden aria-labelledby="community-title">
+<header class="page-top"><p class="eyebrow">电商腿毛哥 · 社区推荐</p><h1 id="community-title" tabindex="-1">社区精选项目</h1><p>这些项目来自社区作者。按运营任务和用途找项目，点开看详情，保留原作者和仓库。</p></header>
+<section class="market-block" data-market="community" aria-labelledby="community-featured">
+<div class="market-head"><div><h2 id="community-featured">滑着逛一逛</h2><p>跑马灯只放精选，完整项目到下面按分类找。</p></div><div class="marq-controls"><button data-marq-pause type="button" aria-pressed="false">暂停滚动</button><button id="jumpCommunityLibrary" type="button">按分类找 ↓</button></div></div>
+<div class="marq-display"><div class="marq-viewport marq-horizontal marq-community" aria-label="精选项目跑马灯"><div class="marq-track"><div class="marq-group"><article class="marq-card" data-project="light-c"><div class="marq-cover fallback">LightC</div><div class="marq-copy"><p class="marq-meta">Chunyu33 · 电脑工具 · 源码可见</p><h3>LightC</h3><p class="marq-description">用于排查 Windows C 盘空间占用，可查看大文件和可清理项目。先用清单判断占用来源，再决定处理哪些文件。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：LightC">查看项目详情 →</button></div></article><article class="marq-card" data-project="argus"><div class="marq-cover fallback">Argus</div><div class="marq-copy"><p class="marq-meta">Ray-lea · 电脑工具</p><h3>Argus</h3><p class="marq-description">Windows 任务管理与性能监控工具。可以观察 CPU、内存、GPU 等指标，并回看性能历史，排查系统什么时候开始卡顿。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：Argus">查看项目详情 →</button></div></article><article class="marq-card" data-project="tracememo"><div class="marq-cover fallback">TraceMemo（迹忆）</div><div class="marq-copy"><p class="marq-meta">Wxw-Gu · 效率工具 · 隐私提醒</p><h3>TraceMemo（迹忆）</h3><p class="marq-description">本地微信知识工作台。可检索授权范围内的聊天历史、归纳群聊要点，也可以回到原消息核对。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：TraceMemo（迹忆）">查看项目详情 →</button></div></article><article class="marq-card" data-project="ai-cross-border-ecommerce-agent-toolkit"><div class="marq-cover fallback">AI 跨境电商运营智能体工具箱</div><div class="marq-copy"><p class="marq-meta">heqiangdiao-wq · 运营工作流</p><h3>AI 跨境电商运营智能体工具箱</h3><p class="marq-description">把跨境电商 SOP 拆成市场调研、选品、Listing、素材、广告与评价等 7 类可复用 Agent 工作流，附 Prompt、模板与案例。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：AI 跨境电商运营智能体工具箱">查看项目详情 →</button></div></article><article class="marq-card" data-project="skill-buddy"><div class="marq-cover fallback">SkillBuddy</div><div class="marq-copy"><p class="marq-meta">konnga · 效率工具</p><h3>SkillBuddy</h3><p class="marq-description">把散落在不同 AI 工具里的 Skills、MCP 和规则文件集中管理，方便盘点安装位置、比较副本和同步更新。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：SkillBuddy">查看项目详情 →</button></div></article><article class="marq-card" data-project="creatorhub"><div class="marq-cover fallback">CreatorHub</div><div class="marq-copy"><p class="marq-meta">3441293738 · 效率工具 · 使用有附加条件</p><h3>CreatorHub</h3><p class="marq-description">本地多平台内容工作台，支持账号矩阵、监控、采集、发布与互动。源码公开、非 OSI 协议；商业使用须作者书面确认。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：CreatorHub">查看项目详情 →</button></div></article><article class="marq-card" data-project="hypit"><div class="marq-cover fallback">Hypit</div><div class="marq-copy"><p class="marq-meta">hypit-ai · 内容创作 · 使用有附加条件</p><h3>Hypit</h3><p class="marq-description">把参考视频拆成画面、字幕、B-roll 与特效，生成可复刻工作流。采用带附加条件的 Apache 2.0，多租户与商业再分发需另行授权。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：Hypit">查看项目详情 →</button></div></article><article class="marq-card" data-project="openscreen"><div class="marq-cover fallback">OpenScreen</div><div class="marq-copy"><p class="marq-meta">getopenscreen · 内容创作</p><h3>OpenScreen</h3><p class="marq-description">免费开源的桌面录屏与剪辑工具，支持跟随缩放、本地字幕、按文字剪辑和 AI 时间线编辑，适合制作产品演示。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：OpenScreen">查看项目详情 →</button></div></article></div></div></div></div>
+<section class="community-library" id="communityLibrary" aria-labelledby="community-library-title">
+<h2 id="community-library-title">全部项目</h2><p class="library-sub">按用途筛选，也能搜项目名、作者或关键词。</p>
+<input class="community-search" id="communitySearch" type="search" aria-label="搜索社区项目" placeholder="搜项目名、作者或用途…" autocomplete="off">
+<div class="community-categories" id="communityCategories" role="group" aria-label="项目分类"></div>
+<p class="community-count" id="communityCount" aria-live="polite"></p><div class="marq-archive" id="allCommunity"><article class="marq-card" data-project="light-c"><div class="marq-cover fallback">LightC</div><div class="marq-copy"><p class="marq-meta">Chunyu33 · 电脑工具 · 源码可见</p><h3>LightC</h3><p class="marq-description">用于排查 Windows C 盘空间占用，可查看大文件和可清理项目。先用清单判断占用来源，再决定处理哪些文件。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：LightC">查看项目详情 →</button></div></article><article class="marq-card" data-project="argus"><div class="marq-cover fallback">Argus</div><div class="marq-copy"><p class="marq-meta">Ray-lea · 电脑工具</p><h3>Argus</h3><p class="marq-description">Windows 任务管理与性能监控工具。可以观察 CPU、内存、GPU 等指标，并回看性能历史，排查系统什么时候开始卡顿。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：Argus">查看项目详情 →</button></div></article><article class="marq-card" data-project="tracememo"><div class="marq-cover fallback">TraceMemo（迹忆）</div><div class="marq-copy"><p class="marq-meta">Wxw-Gu · 效率工具 · 隐私提醒</p><h3>TraceMemo（迹忆）</h3><p class="marq-description">本地微信知识工作台。可检索授权范围内的聊天历史、归纳群聊要点，也可以回到原消息核对。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：TraceMemo（迹忆）">查看项目详情 →</button></div></article><article class="marq-card" data-project="ai-cross-border-ecommerce-agent-toolkit"><div class="marq-cover fallback">AI 跨境电商运营智能体工具箱</div><div class="marq-copy"><p class="marq-meta">heqiangdiao-wq · 运营工作流</p><h3>AI 跨境电商运营智能体工具箱</h3><p class="marq-description">把跨境电商 SOP 拆成市场调研、选品、Listing、素材、广告与评价等 7 类可复用 Agent 工作流，附 Prompt、模板与案例。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：AI 跨境电商运营智能体工具箱">查看项目详情 →</button></div></article><article class="marq-card" data-project="skill-buddy"><div class="marq-cover fallback">SkillBuddy</div><div class="marq-copy"><p class="marq-meta">konnga · 效率工具</p><h3>SkillBuddy</h3><p class="marq-description">把散落在不同 AI 工具里的 Skills、MCP 和规则文件集中管理，方便盘点安装位置、比较副本和同步更新。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：SkillBuddy">查看项目详情 →</button></div></article><article class="marq-card" data-project="creatorhub"><div class="marq-cover fallback">CreatorHub</div><div class="marq-copy"><p class="marq-meta">3441293738 · 效率工具 · 使用有附加条件</p><h3>CreatorHub</h3><p class="marq-description">本地多平台内容工作台，支持账号矩阵、监控、采集、发布与互动。源码公开、非 OSI 协议；商业使用须作者书面确认。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：CreatorHub">查看项目详情 →</button></div></article><article class="marq-card" data-project="hypit"><div class="marq-cover fallback">Hypit</div><div class="marq-copy"><p class="marq-meta">hypit-ai · 内容创作 · 使用有附加条件</p><h3>Hypit</h3><p class="marq-description">把参考视频拆成画面、字幕、B-roll 与特效，生成可复刻工作流。采用带附加条件的 Apache 2.0，多租户与商业再分发需另行授权。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：Hypit">查看项目详情 →</button></div></article><article class="marq-card" data-project="openscreen"><div class="marq-cover fallback">OpenScreen</div><div class="marq-copy"><p class="marq-meta">getopenscreen · 内容创作</p><h3>OpenScreen</h3><p class="marq-description">免费开源的桌面录屏与剪辑工具，支持跟随缩放、本地字幕、按文字剪辑和 AI 时间线编辑，适合制作产品演示。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：OpenScreen">查看项目详情 →</button></div></article><article class="marq-card" data-project="understand-anything"><div class="marq-cover fallback">Understand-Anything</div><div class="marq-copy"><p class="marq-meta">Egonex-AI · 效率工具</p><h3>Understand-Anything</h3><p class="marq-description">把代码库、知识库、文档和 Figma 设计稿转成交互式知识图谱，适合接手电商工具、梳理业务逻辑和定位改动影响。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：Understand-Anything">查看项目详情 →</button></div></article><article class="marq-card" data-project="rea-video"><div class="marq-cover fallback">REA Video</div><div class="marq-copy"><p class="marq-meta">JuneYaooo · 内容创作</p><h3>REA Video</h3><p class="marq-description">逐镜头识别实拍、AI、3D、录屏与模板渲染，输出视频复刻方案；适合拆解商品演示和产品宣传片。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：REA Video">查看项目详情 →</button></div></article><article class="marq-card" data-project="browserskill"><div class="marq-cover fallback">BrowserSkill</div><div class="marq-copy"><p class="marq-meta">Tencent · 浏览器自动化</p><h3>BrowserSkill</h3><p class="marq-description">记录并复放浏览器操作，导出结构化步骤，可辅助电商后台、选品与素材流程。MIT；注意浏览器权限、Cookie 与平台规则。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：BrowserSkill">查看项目详情 →</button></div></article><article class="marq-card" data-project="xhs-downloader"><div class="marq-cover fallback">XHS-Downloader</div><div class="marq-copy"><p class="marq-meta">JoeanAmier · 运营工作流</p><h3>XHS-Downloader</h3><p class="marq-description">小红书作品批量下载与采集工具，支持链接解析、批量任务和下载记录。GPL-3.0；下载不等于获得内容商用权，注意 Cookie 与平台规则。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：XHS-Downloader">查看项目详情 →</button></div></article><article class="marq-card" data-project="douyin-downloader"><div class="marq-cover fallback">douyin-downloader</div><div class="marq-copy"><p class="marq-meta">jiji262 · 运营工作流</p><h3>douyin-downloader</h3><p class="marq-description">命令行批量下载抖音作品；桌面 0.15.3 由 Douzy 提供，CLI 本身未发布 Release。MIT；注意版权、肖像权和平台规则。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：douyin-downloader">查看项目详情 →</button></div></article><article class="marq-card" data-project="winshun"><div class="marq-cover fallback">WinShun</div><div class="marq-copy"><p class="marq-meta">LingCore · 效率工具</p><h3>WinShun</h3><p class="marq-description">Windows 本地文件与全文搜索、预览、OCR、便携运行和剪贴板历史。MIT；注意本地文件隐私与未签名安装包。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：WinShun">查看项目详情 →</button></div></article><article class="marq-card" data-project="mimik"><div class="marq-cover fallback">mimik</div><div class="marq-copy"><p class="marq-meta">westpoint-io · 运营工作流</p><h3>mimik</h3><p class="marq-description">自动记录浏览器点击与操作，生成带截图标注的分步指南，可导出多种格式。MIT；注意截图、AI 与语音功能的数据上传。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：mimik">查看项目详情 →</button></div></article><article class="marq-card" data-project="qiaomu-clipper"><div class="marq-cover fallback">乔木剪藏</div><div class="marq-copy"><p class="marq-meta">joeseesun · 效率工具</p><h3>乔木剪藏</h3><p class="marq-description">Obsidian 网页剪藏扩展，可整理正文、视频学习、RSS 与 AI 问答。MIT + OFL；注意媒体、AI 与 RSS 隐私。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：乔木剪藏">查看项目详情 →</button></div></article><article class="marq-card" data-project="maitian"><div class="marq-cover fallback">麦田</div><div class="marq-copy"><p class="marq-meta">CzzzzzzJ · 运营工作流</p><h3>麦田</h3><p class="marq-description">Agent 驱动的自媒体多平台发布中控，支持 B站、抖音、小红书、视频号、YouTube、X 的分发计划、数据监控、飞书通知与数据大屏。MIT；暂无软件 Release，注意平台登录态、浏览器权限与数据隐私。</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：麦田">查看项目详情 →</button></div></article></div>
+<p id="communityEmpty" hidden>没找到符合条件的项目。试试切回「全部」或换个关键词。</p>
+</section>
+</section></section>
+
+<div id="catalogContent">
+      <section class="hero">
+  <div class="hero-head">
+    <div class="hero-copy">
+      <div class="kicker">电商腿毛哥 · 开源目录</div>
+      <h1>电商 Skill <span>与开源工具</span></h1>
+      <p>查竞品、改主图、看投放。按平台和手头的任务，找合适的工具。</p>
+    </div>
+    <div class="stats" aria-label="目录规模">
+      <div class="stat"><b id="sSkills"></b><span>条 Skill</span></div>
+      <div class="stat"><b id="sPlats"></b><span>平台与场景</span></div>
+      <div class="stat"><b id="sRepos"></b><span>来源仓库</span></div>
+    </div>
+  </div>
+  <div class="hero-foot"><span>按平台找</span><div class="logos" id="heroLogos"></div></div>
+</section>
+
+      <nav class="editorial-access" aria-label="文章与项目"><a href="#reviews">平台工具实测 →</a><a href="#community">社区精选项目 →</a></nav>
+      <section id="viewAll">
+        <div class="bar">
+          <label class="search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" aria-label="搜索 Skill、平台或运营任务" placeholder="搜索 Skill、平台或运营任务…" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="catalog-status"><div class="count" id="count" aria-live="polite"></div><label class="catalog-origin">来源 <select id="catalogOrigin"><option value="">全部来源</option><option value="reference">开源参考库</option><option value="reviewed">已核对入口</option><option value="own">本站自有 Skill</option></select></label><button type="button" class="chip catalog-new" id="onlyNew" aria-pressed="false" hidden>只看本批新增 <i id="newCount"></i></button></div>
+        <div class="grid" id="grid"></div>
+        <button class="more" id="more" hidden>再显示一批</button>
+      </section>
+
+      <section id="viewFlow" hidden>
+        <div class="flowhead"><h2 id="flowTitle"></h2><p>从找货到复盘，一家店要干的活按顺序排好，每一步列出能用的 Skill，不限平台的通用 Skill 也算在里面。左边换平台，这里跟着变。</p></div>
+        <div class="flow" id="flow"></div>
+      </section>
+
+      <footer id="foot"></footer>
+      <details style="margin:12px 0 28px;font-size:13px;color:inherit"><summary>来源与许可</summary><p>站点由电商腿毛哥独立维护。部分页面代码与初始参考索引源自 <a href="https://github.com/aslanyushengjiang-coder/jiang-ecom-skills" target="_blank" rel="noopener noreferrer">余生姜 / jiang-ecom-skills</a>（MIT）；上游目录引用及平台标识归属见 <a href="https://github.com/aslanyushengjiang-coder/jiang-ecom-skills/blob/main/NOTICE.md" target="_blank" rel="noopener noreferrer">原项目来源说明</a>。各 Skill 的权利归各自作者，实际服务或依赖不一定免费。</p></details>
+</div>
+    </div>
+  </main>
+</div>
+<div class="mask" id="mask" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true" inert>
+  <div class="dhead"><div class="detail-crumb"><span id="dKind">Skill 详情</span><span aria-hidden="true">/</span><span class="cat" id="dCat"></span></div><button class="x" id="dx" aria-label="关闭详情">×</button></div>
+  <div class="dbody" id="dBody"></div>
+  <div class="detail-actions" id="dActions"></div>
+</aside>
+
+<script id="community-feed" type="application/json">[{"id": "light-c", "title": "LightC", "owner": "Chunyu33", "cat": "电脑工具", "summary": "用于排查 Windows C 盘空间占用，可查看大文件和可清理项目。先用清单判断占用来源，再决定处理哪些文件。", "repo": "https://github.com/Chunyu33/light-c", "use": "C 盘突然变满时，先找出占用来源，不急着清理。", "system": "Windows", "license": "LightC Source Available License v1.0（源码可见）", "limit": "作者使用自定义许可，不按标准开源许可收录。永久清理前逐项确认，重要数据先备份。", "badge": "源码可见", "installMode": "desktop-no-cleanup", "source": "https://x.com/fhwofjow51260/status/2131378451336884472", "sourceName": "娜美知识库", "featured": true, "addedOn": "2026-12-13", "coverSource": "https://github.com/Chunyu33/light-c/blob/main/src/assets/show1.png", "coverAlt": "作者提供的 LightC 界面截图"}, {"id": "argus", "title": "Argus", "owner": "Ray-lea", "cat": "电脑工具", "summary": "Windows 任务管理与性能监控工具。可以观察 CPU、内存、GPU 等指标，并回看性能历史，排查系统什么时候开始卡顿。", "repo": "https://github.com/Ray-lea/Argus", "use": "排查电脑间歇性卡顿，或者回看某个时间段的资源占用。", "system": "Windows 10 22H2 及以上（含 Windows 11），支持 x64 和 ARM64。", "license": "AGPL-3.0-or-later", "installMode": "desktop-no-replace", "source": "https://x.com/grgerwcwetwet/status/2130992565285781575", "sourceName": "周览资源", "featured": true, "addedOn": "2026-12-13", "coverSource": "https://github.com/Ray-lea/Argus/blob/main/docs/images/screenshot-light.png", "coverAlt": "作者提供的 Argus 界面截图"}, {"id": "tracememo", "title": "TraceMemo（迹忆）", "owner": "Wxw-Gu", "cat": "效率工具", "summary": "本地微信知识工作台。可检索授权范围内的聊天历史、归纳群聊要点，也可以回到原消息核对。", "repo": "https://github.com/Wxw-Gu/TraceMemo", "use": "回查客户反复问到的问题、整理工作群讨论和待办。", "system": "Windows x64；macOS Apple Silicon 与 Intel。", "license": "公开仓库；具体授权以作者声明为准", "limit": "只处理有权查看的对话。接入云端 AI 可能将所选内容发送给服务商，先确认隐私设置和数据范围。", "badge": "隐私提醒", "installMode": "desktop-no-data", "featured": true, "addedOn": "2026-12-13", "coverSource": "https://github.com/Wxw-Gu/TraceMemo/blob/main/public/ai-search-current.png", "coverAlt": "作者提供的 TraceMemo（迹忆） 界面截图（演示数据）"}, {"id": "ai-cross-border-ecommerce-agent-toolkit", "title": "AI 跨境电商运营智能体工具箱", "owner": "heqiangdiao-wq", "cat": "运营工作流", "summary": "把跨境电商 SOP 拆成市场调研、选品、Listing、素材、广告与评价等 7 类可复用 Agent 工作流，附 Prompt、模板与案例。", "repo": "https://github.com/heqiangdiao-wq/AI-Cross-Border-Ecommerce-Agent-Toolkit"}, {"id": "skill-buddy", "title": "SkillBuddy", "owner": "konnga", "cat": "效率工具", "summary": "把散落在不同 AI 工具里的 Skills、MCP 和规则文件集中管理，方便盘点安装位置、比较副本和同步更新。", "repo": "https://github.com/konnga/skill-buddy", "use": "同时用 Codex、Claude Code、Cursor，想弄清同一个 Skill 装在哪、不同副本有什么差别。", "system": "Windows、macOS、Linux。Windows 与 Linux 的 ARM64 构建仍为预览。", "license": "MIT"}, {"id": "creatorhub", "title": "CreatorHub", "owner": "3441293738", "cat": "效率工具", "summary": "本地多平台内容工作台，支持账号矩阵、监控、采集、发布与互动。源码公开、非 OSI 协议；商业使用须作者书面确认。", "repo": "https://github.com/3441293738/creatorhub", "limit": "源码公开，不等于允许商业使用。原收录注明商用须经作者书面确认。"}, {"id": "hypit", "title": "Hypit", "owner": "hypit-ai", "cat": "内容创作", "summary": "把参考视频拆成画面、字幕、B-roll 与特效，生成可复刻工作流。采用带附加条件的 Apache 2.0，多租户与商业再分发需另行授权。", "repo": "https://github.com/hypit-ai/hypit", "limit": "有附加许可条件，多租户和商业再分发请先核对原仓库的授权要求。"}, {"id": "openscreen", "title": "OpenScreen", "owner": "getopenscreen", "cat": "内容创作", "summary": "免费开源的桌面录屏与剪辑工具，支持跟随缩放、本地字幕、按文字剪辑和 AI 时间线编辑，适合制作产品演示。", "repo": "https://github.com/getopenscreen/openscreen"}, {"id": "understand-anything", "title": "Understand-Anything", "owner": "Egonex-AI", "cat": "效率工具", "summary": "把代码库、知识库、文档和 Figma 设计稿转成交互式知识图谱，适合接手电商工具、梳理业务逻辑和定位改动影响。", "repo": "https://github.com/Egonex-AI/Understand-Anything"}, {"id": "rea-video", "title": "REA Video", "owner": "JuneYaooo", "cat": "内容创作", "summary": "逐镜头识别实拍、AI、3D、录屏与模板渲染，输出视频复刻方案；适合拆解商品演示和产品宣传片。", "repo": "https://github.com/JuneYaooo/rea-video"}, {"id": "browserskill", "title": "BrowserSkill", "owner": "Tencent", "cat": "浏览器自动化", "summary": "记录并复放浏览器操作，导出结构化步骤，可辅助电商后台、选品与素材流程。MIT；注意浏览器权限、Cookie 与平台规则。", "repo": "https://github.com/Tencent/BrowserSkill"}, {"id": "xhs-downloader", "title": "XHS-Downloader", "owner": "JoeanAmier", "cat": "运营工作流", "summary": "小红书作品批量下载与采集工具，支持链接解析、批量任务和下载记录。GPL-3.0；下载不等于获得内容商用权，注意 Cookie 与平台规则。", "repo": "https://github.com/JoeanAmier/XHS-Downloader"}, {"id": "douyin-downloader", "title": "douyin-downloader", "owner": "jiji262", "cat": "运营工作流", "summary": "命令行批量下载抖音作品；桌面 0.15.3 由 Douzy 提供，CLI 本身未发布 Release。MIT；注意版权、肖像权和平台规则。", "repo": "https://github.com/jiji262/douyin-downloader"}, {"id": "winshun", "title": "WinShun", "owner": "LingCore", "cat": "效率工具", "summary": "Windows 本地文件与全文搜索、预览、OCR、便携运行和剪贴板历史。MIT；注意本地文件隐私与未签名安装包。", "repo": "https://github.com/LingCore/WinShun"}, {"id": "mimik", "title": "mimik", "owner": "westpoint-io", "cat": "运营工作流", "summary": "自动记录浏览器点击与操作，生成带截图标注的分步指南，可导出多种格式。MIT；注意截图、AI 与语音功能的数据上传。", "repo": "https://github.com/westpoint-io/mimik"}, {"id": "qiaomu-clipper", "title": "乔木剪藏", "owner": "joeseesun", "cat": "效率工具", "summary": "Obsidian 网页剪藏扩展，可整理正文、视频学习、RSS 与 AI 问答。MIT + OFL；注意媒体、AI 与 RSS 隐私。", "repo": "https://github.com/joeseesun/qiaomu-clipper"}, {"id": "maitian", "title": "麦田", "owner": "CzzzzzzJ", "cat": "运营工作流", "summary": "Agent 驱动的自媒体多平台发布中控，支持 B站、抖音、小红书、视频号、YouTube、X 的分发计划、数据监控、飞书通知与数据大屏。MIT；暂无软件 Release，注意平台登录态、浏览器权限与数据隐私。", "repo": "https://github.com/CzzzzzzJ/mdldm-maitian"}]</script>
+<script src="assets/catalog.js" defer></script>
+<script src="assets/navigation.js" defer></script>
+
+
+</body>
+</html>

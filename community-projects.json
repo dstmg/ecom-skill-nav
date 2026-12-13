@@ -1,0 +1,175 @@
+[
+  {
+    "id": "light-c",
+    "title": "LightC",
+    "owner": "Chunyu33",
+    "cat": "电脑工具",
+    "summary": "用于排查 Windows C 盘空间占用，可查看大文件和可清理项目。先用清单判断占用来源，再决定处理哪些文件。",
+    "repo": "https://github.com/Chunyu33/light-c",
+    "use": "C 盘突然变满时，先找出占用来源，不急着清理。",
+    "system": "Windows",
+    "license": "LightC Source Available License v1.0（源码可见）",
+    "limit": "作者使用自定义许可，不按标准开源许可收录。永久清理前逐项确认，重要数据先备份。",
+    "badge": "源码可见",
+    "installMode": "desktop-no-cleanup",
+    "source": "https://x.com/fhwofjow51260/status/2131378451336884472",
+    "sourceName": "娜美知识库",
+    "featured": true,
+    "addedOn": "2026-12-13",
+    "coverSource": "https://github.com/Chunyu33/light-c/blob/main/src/assets/show1.png",
+    "coverAlt": "作者提供的 LightC 界面截图"
+  },
+  {
+    "id": "argus",
+    "title": "Argus",
+    "owner": "Ray-lea",
+    "cat": "电脑工具",
+    "summary": "Windows 任务管理与性能监控工具。可以观察 CPU、内存、GPU 等指标，并回看性能历史，排查系统什么时候开始卡顿。",
+    "repo": "https://github.com/Ray-lea/Argus",
+    "use": "排查电脑间歇性卡顿，或者回看某个时间段的资源占用。",
+    "system": "Windows 10 22H2 及以上（含 Windows 11），支持 x64 和 ARM64。",
+    "license": "AGPL-3.0-or-later",
+    "installMode": "desktop-no-replace",
+    "source": "https://x.com/grgerwcwetwet/status/2130992565285781575",
+    "sourceName": "周览资源",
+    "featured": true,
+    "addedOn": "2026-12-13",
+    "coverSource": "https://github.com/Ray-lea/Argus/blob/main/docs/images/screenshot-light.png",
+    "coverAlt": "作者提供的 Argus 界面截图"
+  },
+  {
+    "id": "tracememo",
+    "title": "TraceMemo（迹忆）",
+    "owner": "Wxw-Gu",
+    "cat": "效率工具",
+    "summary": "本地微信知识工作台。可检索授权范围内的聊天历史、归纳群聊要点，也可以回到原消息核对。",
+    "repo": "https://github.com/Wxw-Gu/TraceMemo",
+    "use": "回查客户反复问到的问题、整理工作群讨论和待办。",
+    "system": "Windows x64；macOS Apple Silicon 与 Intel。",
+    "license": "公开仓库；具体授权以作者声明为准",
+    "limit": "只处理有权查看的对话。接入云端 AI 可能将所选内容发送给服务商，先确认隐私设置和数据范围。",
+    "badge": "隐私提醒",
+    "installMode": "desktop-no-data",
+    "featured": true,
+    "addedOn": "2026-12-13",
+    "coverSource": "https://github.com/Wxw-Gu/TraceMemo/blob/main/public/ai-search-current.png",
+    "coverAlt": "作者提供的 TraceMemo（迹忆） 界面截图（演示数据）"
+  },
+  {
+    "id": "ai-cross-border-ecommerce-agent-toolkit",
+    "title": "AI 跨境电商运营智能体工具箱",
+    "owner": "heqiangdiao-wq",
+    "cat": "运营工作流",
+    "summary": "把跨境电商 SOP 拆成市场调研、选品、Listing、素材、广告与评价等 7 类可复用 Agent 工作流，附 Prompt、模板与案例。",
+    "repo": "https://github.com/heqiangdiao-wq/AI-Cross-Border-Ecommerce-Agent-Toolkit"
+  },
+  {
+    "id": "skill-buddy",
+    "title": "SkillBuddy",
+    "owner": "konnga",
+    "cat": "效率工具",
+    "summary": "把散落在不同 AI 工具里的 Skills、MCP 和规则文件集中管理，方便盘点安装位置、比较副本和同步更新。",
+    "repo": "https://github.com/konnga/skill-buddy",
+    "use": "同时用 Codex、Claude Code、Cursor，想弄清同一个 Skill 装在哪、不同副本有什么差别。",
+    "system": "Windows、macOS、Linux。Windows 与 Linux 的 ARM64 构建仍为预览。",
+    "license": "MIT"
+  },
+  {
+    "id": "creatorhub",
+    "title": "CreatorHub",
+    "owner": "3441293738",
+    "cat": "效率工具",
+    "summary": "本地多平台内容工作台，支持账号矩阵、监控、采集、发布与互动。源码公开、非 OSI 协议；商业使用须作者书面确认。",
+    "repo": "https://github.com/3441293738/creatorhub",
+    "limit": "源码公开，不等于允许商业使用。原收录注明商用须经作者书面确认。"
+  },
+  {
+    "id": "hypit",
+    "title": "Hypit",
+    "owner": "hypit-ai",
+    "cat": "内容创作",
+    "summary": "把参考视频拆成画面、字幕、B-roll 与特效，生成可复刻工作流。采用带附加条件的 Apache 2.0，多租户与商业再分发需另行授权。",
+    "repo": "https://github.com/hypit-ai/hypit",
+    "limit": "有附加许可条件，多租户和商业再分发请先核对原仓库的授权要求。"
+  },
+  {
+    "id": "openscreen",
+    "title": "OpenScreen",
+    "owner": "getopenscreen",
+    "cat": "内容创作",
+    "summary": "免费开源的桌面录屏与剪辑工具，支持跟随缩放、本地字幕、按文字剪辑和 AI 时间线编辑，适合制作产品演示。",
+    "repo": "https://github.com/getopenscreen/openscreen"
+  },
+  {
+    "id": "understand-anything",
+    "title": "Understand-Anything",
+    "owner": "Egonex-AI",
+    "cat": "效率工具",
+    "summary": "把代码库、知识库、文档和 Figma 设计稿转成交互式知识图谱，适合接手电商工具、梳理业务逻辑和定位改动影响。",
+    "repo": "https://github.com/Egonex-AI/Understand-Anything"
+  },
+  {
+    "id": "rea-video",
+    "title": "REA Video",
+    "owner": "JuneYaooo",
+    "cat": "内容创作",
+    "summary": "逐镜头识别实拍、AI、3D、录屏与模板渲染，输出视频复刻方案；适合拆解商品演示和产品宣传片。",
+    "repo": "https://github.com/JuneYaooo/rea-video"
+  },
+  {
+    "id": "browserskill",
+    "title": "BrowserSkill",
+    "owner": "Tencent",
+    "cat": "浏览器自动化",
+    "summary": "记录并复放浏览器操作，导出结构化步骤，可辅助电商后台、选品与素材流程。MIT；注意浏览器权限、Cookie 与平台规则。",
+    "repo": "https://github.com/Tencent/BrowserSkill"
+  },
+  {
+    "id": "xhs-downloader",
+    "title": "XHS-Downloader",
+    "owner": "JoeanAmier",
+    "cat": "运营工作流",
+    "summary": "小红书作品批量下载与采集工具，支持链接解析、批量任务和下载记录。GPL-3.0；下载不等于获得内容商用权，注意 Cookie 与平台规则。",
+    "repo": "https://github.com/JoeanAmier/XHS-Downloader"
+  },
+  {
+    "id": "douyin-downloader",
+    "title": "douyin-downloader",
+    "owner": "jiji262",
+    "cat": "运营工作流",
+    "summary": "命令行批量下载抖音作品；桌面 0.15.3 由 Douzy 提供，CLI 本身未发布 Release。MIT；注意版权、肖像权和平台规则。",
+    "repo": "https://github.com/jiji262/douyin-downloader"
+  },
+  {
+    "id": "winshun",
+    "title": "WinShun",
+    "owner": "LingCore",
+    "cat": "效率工具",
+    "summary": "Windows 本地文件与全文搜索、预览、OCR、便携运行和剪贴板历史。MIT；注意本地文件隐私与未签名安装包。",
+    "repo": "https://github.com/LingCore/WinShun"
+  },
+  {
+    "id": "mimik",
+    "title": "mimik",
+    "owner": "westpoint-io",
+    "cat": "运营工作流",
+    "summary": "自动记录浏览器点击与操作，生成带截图标注的分步指南，可导出多种格式。MIT；注意截图、AI 与语音功能的数据上传。",
+    "repo": "https://github.com/westpoint-io/mimik"
+  },
+  {
+    "id": "qiaomu-clipper",
+    "title": "乔木剪藏",
+    "owner": "joeseesun",
+    "cat": "效率工具",
+    "summary": "Obsidian 网页剪藏扩展，可整理正文、视频学习、RSS 与 AI 问答。MIT + OFL；注意媒体、AI 与 RSS 隐私。",
+    "repo": "https://github.com/joeseesun/qiaomu-clipper"
+  },
+  {
+    "id": "maitian",
+    "title": "麦田",
+    "owner": "CzzzzzzJ",
+    "cat": "运营工作流",
+    "summary": "Agent 驱动的自媒体多平台发布中控，支持 B站、抖音、小红书、视频号、YouTube、X 的分发计划、数据监控、飞书通知与数据大屏。MIT；暂无软件 Release，注意平台登录态、浏览器权限与数据隐私。",
+    "repo": "https://github.com/CzzzzzzJ/mdldm-maitian"
+  }
+]
