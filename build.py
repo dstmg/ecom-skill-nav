@@ -20,11 +20,17 @@ def card(r,cover):
  note=(' · '+e(r.get('badge','使用有附加条件'))) if r.get('limit') else ''
  return f'<article class="marq-card" data-project="{e(i,quote=True)}">{preview}<div class="marq-copy"><p class="marq-meta">{e(owner)} · {e(cat)}{note}</p><h3>{e(title)}</h3><p class="marq-description">{e(summary)}</p><button type="button" class="marq-link" data-project-open aria-haspopup="dialog" aria-label="查看项目详情：{e(title,quote=True)}">查看项目详情 →</button></div></article>'
 for r in items:
- u=urlparse(r['repo'])
- path=u.path.strip('/').lower().removesuffix('.git')
- assert u.scheme=='https' and u.hostname=='github.com' and len(path.split('/'))==2 and not u.query
- assert path not in seen and r['id'], path
- seen.add(path)
+ assert bool(r.get('repo')) != bool(r.get('store')), r['id']
+ if r.get('store'):
+  assert re.fullmatch(r'https://chromewebstore[.]google[.]com/detail/[a-z0-9-]+/[a-p]{32}',r['store']),r['store']
+  key='chrome:'+r['store'].rsplit('/',1)[1]
+ else:
+  u=urlparse(r['repo'])
+  path=u.path.strip('/').lower().removesuffix('.git')
+  assert u.scheme=='https' and u.hostname=='github.com' and len(path.split('/'))==2 and not u.query
+  key='github:'+path
+ assert key not in seen and r['id'], key
+ seen.add(key)
 assert len(set(r['id'] for r in items))==len(items)
 featured=[r for r in items if r.get('featured') is True]
 featured+= [r for r in items if 'featured' not in r]

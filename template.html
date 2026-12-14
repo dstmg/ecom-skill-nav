@@ -1190,7 +1190,13 @@ $('catalog-copy').addEventListener('click',async()=>{
 });
 renderSection();
 const communityEntries = new Map(JSON.parse($('community-feed').textContent).map(s=>[s.id,s]));
-function communityInstallPrompt(p,repo){
+function communityStoreLink(value){
+ return /^https:\/\/chromewebstore[.]google[.]com\/detail\/[a-z0-9-]+\/[a-p]{32}$/.test(value||'') ? value : '';
+}
+function communityInstallPrompt(p,repo,store){
+ if (store) return `请指导我从 Chrome 应用商店安装「${p.title}」：
+${store}
+这是浏览器插件，不要放进 Skill 目录。先说明需要的浏览器权限，再让我在商店确认安装；不从其他来源下载。用公开示例页试一次「提取风格」，检查是否得到 DESIGN.md，再把它作为 Agent 的设计参考。不要读取店铺后台或导出敏感页面。`;
  const desktop = p.owner==='konnga' && p.title==='SkillBuddy';
  if (p.installMode==='desktop-no-cleanup' || p.installMode==='desktop-no-replace'){
   const limit=p.installMode==='desktop-no-cleanup'?'只准备官方应用，不扫描或删除文件，不清理缓存、驱动或注册表。任何清理必须另外确认。':'只安装和确认应用能打开，不替换 Windows 默认任务管理器、不终止进程、不启动后台监控。';
@@ -1225,26 +1231,26 @@ function connectCommunityCopy(value){
 
 function openCommunity(card,trigger){
  const p=communityEntries.get(card.dataset.project); if(!p)return;
- const repo=githubLink(p.repo); if(!repo)return;
+ const repo=githubLink(p.repo), store=communityStoreLink(p.store); if(!repo&&!store)return;
  const coverSource=githubLink(p.coverSource);
  const post=/^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/[0-9]+$/.test(p.source||'')?p.source:'';
- const prompt=communityInstallPrompt(p,repo);
+ const prompt=communityInstallPrompt(p,repo,store);
  const img=(card.querySelector('.marq-cover')?.getAttribute('src') || card.querySelector('.marq-cover')?.dataset.pageSrc) ||
    document.querySelector('[data-market="community"] .marq-track [data-project="'+CSS.escape(p.id)+'"] img')?.getAttribute('src');
  const safeImg = typeof img==='string'&&(/^(?:data:image\/(?:png|webp|svg\+xml);base64,[A-Za-z0-9+/=]+|assets\/[A-Za-z0-9._-]+\.(?:png|webp|svg))$/.test(img));
  $('dKind').textContent='项目详情';
  $('dCat').textContent=p.cat;
  $('dBody').innerHTML=`<div class="detail-intro"><h2 id="dTitle" tabindex="-1">${esc(p.title)}</h2>
-  <code class="n">${esc(p.owner)} · 第三方社区项目</code>
+  <code class="n">${esc(p.owner)} · ${store?'Chrome 扩展':'第三方社区项目'}</code>
   <p class="s">${esc(p.summary)}</p></div>
   ${(p.use||p.system)?`<dl class="detail-usage">${p.use?`<div><dt>适合用来</dt><dd>${esc(p.use)}</dd></div>`:''}${p.system?`<div><dt>支持系统</dt><dd>${esc(p.system)}</dd></div>`:''}</dl>`:''}
   ${safeImg?`<img class="community-preview" src="${img}" alt="${esc(p.coverAlt||'项目预览图')}">`:''}
   <section class="detail-source" aria-labelledby="dSource">
    <h3 class="detail-title" id="dSource">来源与许可</h3>
-   <dl><dt>原作者</dt><dd>${esc(p.owner)}</dd><dt>项目许可</dt><dd>${esc(p.license||'以原仓库声明为准')}</dd>${post?`<dt>分享来源</dt><dd><a href="${esc(post)}" target="_blank" rel="noopener noreferrer">${esc(p.sourceName||'X 原帖')}</a></dd>`:''}${coverSource?`<dt>封面来源</dt><dd><a href="${esc(coverSource)}" target="_blank" rel="noopener noreferrer">作者仓库原图</a></dd>`:''}</dl>
+   <dl><dt>原作者</dt><dd>${esc(p.owner)}</dd><dt>${store?'获取与授权':'项目许可'}</dt><dd>${esc(p.license||'以原仓库声明为准')}</dd>${post?`<dt>分享来源</dt><dd><a href="${esc(post)}" target="_blank" rel="noopener noreferrer">${esc(p.sourceName||'X 原帖')}</a></dd>`:''}${coverSource?`<dt>封面来源</dt><dd><a href="${esc(coverSource)}" target="_blank" rel="noopener noreferrer">作者仓库原图</a></dd>`:''}</dl>
    ${p.limit?`<p class="orig">${esc(p.limit)}</p>`:''}
   </section><details class="detail-disclose community-install-details" id="communityInstallDetails"><summary>查看安装提示词${chevronMark}</summary><div class="detail-prompts"><pre class="prompt" id="communityInstallPrompt">${esc(prompt)}</pre></div></details>`;
- $('dActions').innerHTML=`<div class="community-actions"><button type="button" class="copy detail-install" id="copyCommunityInstall">${copyMark}<span>复制安装提示词</span></button><a href="${esc(repo)}" target="_blank" rel="noopener noreferrer">查看 GitHub${extMark}</a></div><p class="detail-copy-status" id="communityCopyStatus" role="status">复制后粘贴到你的 AI，本站不会直接安装。</p>`;
+ $('dActions').innerHTML=`<div class="community-actions"><button type="button" class="copy detail-install" id="copyCommunityInstall">${copyMark}<span>复制安装提示词</span></button><a href="${esc(store||repo)}" target="_blank" rel="noopener noreferrer">${store?'打开 Chrome 应用商店':'查看 GitHub'}${extMark}</a></div><p class="detail-copy-status" id="communityCopyStatus" role="status">复制后粘贴到你的 AI，本站不会直接安装。</p>`;
  $('dActions').hidden=false;
  connectCommunityCopy(prompt);
  setItem('community',p.id); addShare($('dBody')); revealDetail(trigger.closest('[data-clone]') ? card.closest('.market-block').querySelector('[data-marq-list]') : trigger);

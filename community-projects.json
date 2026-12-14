@@ -1,5 +1,20 @@
 [
   {
+    "id": "spacedesign",
+    "title": "SpaceDesign",
+    "owner": "SpaceDesign",
+    "cat": "浏览器自动化",
+    "summary": "Chrome 设计参考插件。把网页的 HTML 快照、截图和元数据保存到本地，或提取配色、字体层级和组件样式，生成 DESIGN.md 与可交给 Agent 的提示词。",
+    "store": "https://chromewebstore.google.com/detail/spacedesign/flmhbeeeodghhdhcogilcgfpmcobofel",
+    "use": "做新的电商工具或改现有工作台时，先给 Codex 一份可读的设计参考，只借鉴视觉规则，保留自己的功能和数据。",
+    "system": "Chrome；不装桌面客户端也可本地导出。",
+    "license": "Chrome 扩展可免费安装；未核实插件源码许可。",
+    "limit": "插件给出 DESIGN.md 或提示词，不等于可直接安装的 SKILL.md。桌面客户端另有付费功能。快照仅用于有权使用的页面作参考；导出店铺后台前先确认没有敏感信息。",
+    "badge": "Chrome 插件",
+    "featured": false,
+    "addedOn": "2026-12-14"
+  },
+  {
     "id": "light-c",
     "title": "LightC",
     "owner": "Chunyu33",
